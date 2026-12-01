@@ -1,5 +1,11 @@
 # Verificación de Neural AI
 
+## Angular Native 0.30.0 · skills Native 0.1.9 y Charts Native 0.1.7 · MCP 0.5.1
+
+- Neural Native beta.14 y Charts Native beta.15 se validaron con Angular Native 0.30.0. No se detectaron cambios en los contratos públicos de los catálogos. El consumidor conjunto mantiene Charts Core 0.1.5.
+- En Android API 35 e iOS 27.2 se probaron VirtualList, SectionList y DataView en la aplicación independiente de Neural Native. Charts Native pasó convivencia y navegador de rangos en Android, y selección táctil, navegador de rangos y rotación con selección en iOS.
+- En la distribución de Neural AI pasaron los doce recorridos de navegador de Neural Native, los seis ejemplos Angular estrictos de Charts Native y las dieciséis pruebas del servidor MCP.
+
 ## Charts Vue 1.0.0 · skill Charts Web 0.2.0 · MCP 0.5.0
 
 - El consumidor instala Vue desde npm junto con las versiones fijadas de Charts Web, Angular y React. El catálogo del MCP se comprueba contra las declaraciones públicas de `@neural-charts/vue@1.0.0`.
