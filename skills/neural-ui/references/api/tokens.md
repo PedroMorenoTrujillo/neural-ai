@@ -1,6 +1,6 @@
 # Public design tokens
 
-Generated from @neural-ui/core@2.1.0/token-manifest.json.
+Generated from @neural-ui/core@2.3.2/token-manifest.json.
 
 | Token | Category | Default |
 | --- | --- | --- |
@@ -34,6 +34,10 @@ Generated from @neural-ui/core@2.1.0/token-manifest.json.
 | `--neu-button-background-hover` | component | `var(--neu-primary-solid-hover)` |
 | `--neu-button-border` | component | `var(--neu-primary-solid)` |
 | `--neu-button-foreground` | component | `var(--neu-primary-solid-fg)` |
+| `--neu-button-solid-bg` | component | `var(--_nb-tone-fill)` |
+| `--neu-button-solid-border` | component | `var(--_nb-tone-fill)` |
+| `--neu-button-solid-fg` | component | `var(--_nb-tone-fg)` |
+| `--neu-button-solid-hover-bg` | component | `color-mix(in srgb, var(--_nb-tone-fill) 88%, black)` |
 | `--neu-cmd-bg` | component | `var(--neu-surface)` |
 | `--neu-cmd-highlight` | component | `var(--neu-primary-50)` |
 | `--neu-cmd-radius` | component | `var(--neu-radius-xl)` |
@@ -84,6 +88,7 @@ Generated from @neural-ui/core@2.1.0/token-manifest.json.
 | `--neu-focus-ring-width` | semantic | `3px` |
 | `--neu-font-mono` | foundation | `'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace` |
 | `--neu-font-sans` | foundation | `'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif` |
+| `--neu-font-weight-semibold` | foundation | `600` |
 | `--neu-header-height` | semantic | `64px` |
 | `--neu-image-viewer-arrow-bg` | component | `rgb(255 255 255 / 0.12)` |
 | `--neu-image-viewer-arrow-hover` | component | `rgb(255 255 255 / 0.25)` |
@@ -150,6 +155,7 @@ Generated from @neural-ui/core@2.1.0/token-manifest.json.
 | `--neu-radius-2xl` | foundation | `24px` |
 | `--neu-radius-full` | foundation | `9999px` |
 | `--neu-radius-lg` | foundation | `12px` |
+| `--neu-radius-md` | foundation | `0.5rem` |
 | `--neu-radius-sm` | foundation | `6px` |
 | `--neu-radius-xl` | foundation | `16px` |
 | `--neu-radius-xs` | foundation | `2px` |

@@ -1,8 +1,20 @@
 # @neural-ui/core/toolbar
 
-Verified against @neural-ui/core@2.1.0. Generated; do not edit.
+Verified against @neural-ui/core@2.3.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
+
+## NeuToolbarAction
+
+```typescript
+export interface NeuToolbarAction {
+    readonly id: string;
+    readonly label: string;
+    readonly priority?: number;
+    readonly disabled?: boolean;
+    readonly variant?: NeuButtonVariant;
+}
+```
 
 ## NeuToolbarComponent
 
@@ -17,9 +29,12 @@ Selector: `neu-toolbar`
 | wrap | no | `import("@angular/core").InputSignal<NeuToolbarWrap>` |
 | tone | no | `import("@angular/core").InputSignal<NeuToolbarTone>` |
 | variant | no | `import("@angular/core").InputSignal<NeuToolbarVariant>` |
+| actions | no | `import("@angular/core").InputSignal<readonly NeuToolbarAction[]>` |
+| moreActionsLabel | no | `import("@angular/core").InputSignal<string>` |
 
 | Output | Type |
 | --- | --- |
+| actionSelected | `import("@angular/core").OutputEmitterRef<NeuToolbarAction>` |
 
 ## NeuToolbarSize
 

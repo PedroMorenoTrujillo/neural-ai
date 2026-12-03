@@ -1,6 +1,6 @@
 # @neural-ui/core/date-input
 
-Verified against @neural-ui/core@2.1.0. Generated; do not edit.
+Verified against @neural-ui/core@2.3.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -82,6 +82,15 @@ export type LocalDateTime = string & {
 };
 ```
 
+## LocalDateTimeRange
+
+```typescript
+export interface LocalDateTimeRange {
+    readonly start: LocalDateTime | null;
+    readonly end: LocalDateTime | null;
+}
+```
+
 ## localTime
 
 ```typescript
@@ -134,7 +143,7 @@ Selector: `neu-date-input`
 | showMonthYearPicker | no | `import("@angular/core").InputSignal<boolean>` |
 | yearRange | no | `import("@angular/core").InputSignal<number>` |
 | placeholder | no | `import("@angular/core").InputSignal<string>` |
-| dateFormat | no | `import("@angular/core").InputSignal<"short" \| "medium" \| "long" \| "full" \| "numeric">` |
+| dateFormat | no | `import("@angular/core").InputSignal<"short" \| "long" \| "numeric" \| "medium" \| "full">` |
 | floatingLabel | no | `import("@angular/core").InputSignal<boolean>` |
 | presets | no | `import("@angular/core").InputSignal<readonly NeuDatePreset[]>` |
 | firstDayOfWeek | no | `import("@angular/core").InputSignal<number>` |
@@ -177,6 +186,35 @@ interface NeuDatePreset {
     readonly range: CivilDateRange | (() => CivilDateRange);
 }
 ```
+
+## NeuDateTimeRangeInputComponent
+
+Selector: `neu-date-time-range-input`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| value | no | `import("@angular/core").ModelSignal<LocalDateTimeRange>` |
+| label | no | `import("@angular/core").InputSignal<string>` |
+| startLabel | no | `import("@angular/core").InputSignal<string>` |
+| endLabel | no | `import("@angular/core").InputSignal<string>` |
+| earliest | no | `import("@angular/core").InputSignal<LocalDateTime \| undefined>` |
+| latest | no | `import("@angular/core").InputSignal<LocalDateTime \| undefined>` |
+| step | no | `import("@angular/core").InputSignal<number>` |
+| locale | no | `import("@angular/core").InputSignal<string \| null>` |
+| floatingLabel | no | `import("@angular/core").InputSignal<boolean>` |
+| required | no | `import("@angular/core").InputSignal<boolean>` |
+| readonly | no | `import("@angular/core").InputSignal<boolean>` |
+| disabled | no | `import("@angular/core").InputSignal<boolean>` |
+| hidden | no | `import("@angular/core").InputSignal<boolean>` |
+| pending | no | `import("@angular/core").InputSignal<boolean>` |
+| invalid | no | `import("@angular/core").InputSignal<boolean>` |
+| errors | no | `import("@angular/core").InputSignal<readonly ValidationError.WithOptionalFieldTree[]>` |
+| errorMessage | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| valueChange | `import("@angular/core").ModelSignal<LocalDateTimeRange>` |
+| touch | `import("@angular/core").OutputEmitterRef<void>` |
 
 ## NeuDateValue
 

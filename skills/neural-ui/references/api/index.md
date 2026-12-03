@@ -1,4 +1,4 @@
-# Public API — @neural-ui/core@2.1.0
+# Public API — @neural-ui/core@2.3.2
 
 Generated from the installed npm declarations, filtered by the reviewed upstream support policy. Read only the relevant entrypoint. Angular metadata and private implementation methods are excluded.
 
@@ -23,7 +23,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/cascade-select](cascade-select.md) | 14 |
 | [@neural-ui/core/checkbox](checkbox.md) | 1 |
 | [@neural-ui/core/chip](chip.md) | 3 |
-| [@neural-ui/core/code-block](code-block.md) | 1 |
+| [@neural-ui/core/code-block](code-block.md) | 3 |
 | [@neural-ui/core/color-picker](color-picker.md) | 2 |
 | [@neural-ui/core/command-palette](command-palette.md) | 16 |
 | [@neural-ui/core/compare](compare.md) | 6 |
@@ -32,7 +32,8 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/context-menu](context-menu.md) | 4 |
 | [@neural-ui/core/dashboard-grid](dashboard-grid.md) | 2 |
 | [@neural-ui/core/data-view](data-view.md) | 8 |
-| [@neural-ui/core/date-input](date-input.md) | 22 |
+| [@neural-ui/core/date-input](date-input.md) | 24 |
+| [@neural-ui/core/detail-list](detail-list.md) | 2 |
 | [@neural-ui/core/divider](divider.md) | 1 |
 | [@neural-ui/core/dock](dock.md) | 5 |
 | [@neural-ui/core/drag-drop](drag-drop.md) | 16 |
@@ -40,9 +41,10 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/filter-bar](filter-bar.md) | 2 |
 | [@neural-ui/core/filter-builder](filter-builder.md) | 4 |
 | [@neural-ui/core/focus-trap](focus-trap.md) | 1 |
-| [@neural-ui/core/form-field](form-field.md) | 3 |
+| [@neural-ui/core/form-field](form-field.md) | 5 |
 | [@neural-ui/core/foundation](foundation.md) | 25 |
 | [@neural-ui/core/gallery](gallery.md) | 6 |
+| [@neural-ui/core/image-cropper](image-cropper.md) | 11 |
 | [@neural-ui/core/image-viewer](image-viewer.md) | 2 |
 | [@neural-ui/core/inline-editor](inline-editor.md) | 8 |
 | [@neural-ui/core/input](input.md) | 2 |
@@ -58,7 +60,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/menu](menu.md) | 6 |
 | [@neural-ui/core/meter-group](meter-group.md) | 2 |
 | [@neural-ui/core/modal](modal.md) | 5 |
-| [@neural-ui/core/nav](nav.md) | 2 |
+| [@neural-ui/core/nav](nav.md) | 3 |
 | [@neural-ui/core/notification-center](notification-center.md) | 5 |
 | [@neural-ui/core/number-input](number-input.md) | 6 |
 | [@neural-ui/core/option-api](option-api.md) | 36 |
@@ -73,7 +75,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/rating](rating.md) | 1 |
 | [@neural-ui/core/rich-text-editor](rich-text-editor.md) | 5 |
 | [@neural-ui/core/ripple](ripple.md) | 1 |
-| [@neural-ui/core/scheduler](scheduler.md) | 5 |
+| [@neural-ui/core/scheduler](scheduler.md) | 9 |
 | [@neural-ui/core/scroll-top](scroll-top.md) | 4 |
 | [@neural-ui/core/select](select.md) | 36 |
 | [@neural-ui/core/sidebar](sidebar.md) | 1 |
@@ -86,17 +88,17 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/stats-card](stats-card.md) | 2 |
 | [@neural-ui/core/stepper](stepper.md) | 2 |
 | [@neural-ui/core/switch](switch.md) | 1 |
-| [@neural-ui/core/table](table.md) | 164 |
+| [@neural-ui/core/table](table.md) | 168 |
 | [@neural-ui/core/tabs](tabs.md) | 6 |
 | [@neural-ui/core/tag](tag.md) | 4 |
 | [@neural-ui/core/terminal](terminal.md) | 4 |
-| [@neural-ui/core/testing](testing.md) | 23 |
+| [@neural-ui/core/testing](testing.md) | 27 |
 | [@neural-ui/core/textarea](textarea.md) | 1 |
 | [@neural-ui/core/timeline](timeline.md) | 8 |
 | [@neural-ui/core/timeline-grid](timeline-grid.md) | 6 |
-| [@neural-ui/core/toast](toast.md) | 6 |
+| [@neural-ui/core/toast](toast.md) | 7 |
 | [@neural-ui/core/toggle-button-group](toggle-button-group.md) | 8 |
-| [@neural-ui/core/toolbar](toolbar.md) | 5 |
+| [@neural-ui/core/toolbar](toolbar.md) | 6 |
 | [@neural-ui/core/tooltip](tooltip.md) | 2 |
 | [@neural-ui/core/tour](tour.md) | 2 |
 | [@neural-ui/core/tree](tree.md) | 33 |

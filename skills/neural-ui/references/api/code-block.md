@@ -1,6 +1,6 @@
 # @neural-ui/core/code-block
 
-Verified against @neural-ui/core@2.1.0. Generated; do not edit.
+Verified against @neural-ui/core@2.3.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -22,4 +22,22 @@ Selector: `neu-code-block`
 
 | Output | Type |
 | --- | --- |
+
+## NeuCopyTextDirective
+
+Selector: `button[neuCopyText]`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| neuCopyText | yes | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| neuCopyTextResult | `import("@angular/core").OutputEmitterRef<NeuCopyTextResult>` |
+
+## NeuCopyTextResult
+
+```typescript
+export type NeuCopyTextResult = 'copied' | 'failed';
+```
 

@@ -1,6 +1,6 @@
 # @neural-ui/core/virtual-list
 
-Verified against @neural-ui/core@2.1.0. Generated; do not edit.
+Verified against @neural-ui/core@2.3.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -38,6 +38,7 @@ Selector: `neu-virtual-list`
 | visibleRows | no | `import("@angular/core").InputSignal<number>` |
 | itemKey | yes | `import("@angular/core").InputSignal<(item: T) => K>` |
 | emptyLabel | no | `import("@angular/core").InputSignal<string>` |
+| variableHeight | no | `import("@angular/core").InputSignal<boolean>` |
 
 | Output | Type |
 | --- | --- |

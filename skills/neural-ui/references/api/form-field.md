@@ -1,8 +1,26 @@
 # @neural-ui/core/form-field
 
-Verified against @neural-ui/core@2.1.0. Generated; do not edit.
+Verified against @neural-ui/core@2.3.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
+
+## NeuFormErrorSummaryComponent
+
+Selector: `neu-form-error-summary`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| errors | no | `import("@angular/core").InputSignal<readonly NeuFormSummaryError[]>` |
+| title | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+
+Supported imperative members:
+
+```typescript
+focus(): void;
+```
 
 ## NeuFormFieldComponent
 
@@ -32,6 +50,16 @@ mergeDescribedBy(...ids: Array<string | null | undefined>): string;
 
 ```typescript
 export type NeuFormFieldSize = 'sm' | 'md' | 'lg';
+```
+
+## NeuFormSummaryError
+
+```typescript
+export interface NeuFormSummaryError {
+    readonly controlId: string;
+    readonly message: string;
+    readonly reveal?: () => void | Promise<void>;
+}
 ```
 
 ## NeuInputGroupComponent

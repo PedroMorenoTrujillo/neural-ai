@@ -1,6 +1,6 @@
 # @neural-ui/core/testing
 
-Verified against @neural-ui/core@2.1.0. Generated; do not edit.
+Verified against @neural-ui/core@2.3.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -108,6 +108,12 @@ getBodyText(): Promise<string | null>;
 close(): Promise<void>;
 ```
 
+## NeuFilterBuilderConditionHarness
+
+## NeuFilterBuilderGroupHarness
+
+## NeuFilterBuilderHarness
+
 ## NeuHydrationElementSnapshot
 
 ```typescript
@@ -130,6 +136,8 @@ export interface NeuHydrationSnapshot {
     readonly elements: readonly NeuHydrationElementSnapshot[];
 }
 ```
+
+## NeuImageCropperHarness
 
 ## NeuInputHarness
 
