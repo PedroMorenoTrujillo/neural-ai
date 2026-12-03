@@ -1,6 +1,6 @@
 # @neural-ui/core/nav
 
-Verified against @neural-ui/core@2.1.0. Generated; do not edit.
+Verified against @neural-ui/core@2.3.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -36,5 +36,24 @@ export interface NeuNavItem {
     disabled?: boolean;
     active?: boolean;
 }
+```
+
+## NeuSectionNavDirective
+
+Selector: `nav[neuSectionNav]`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| neuSectionNav | yes | `import("@angular/core").InputSignal<readonly string[]>` |
+| sectionScrollRoot | no | `import("@angular/core").InputSignal<HTMLElement \| null>` |
+| sectionOffset | no | `import("@angular/core").InputSignal<number>` |
+
+| Output | Type |
+| --- | --- |
+
+Supported imperative members:
+
+```typescript
+readonly activeSection: import("@angular/core").Signal<string | null>;
 ```
 

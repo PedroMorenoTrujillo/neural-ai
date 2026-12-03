@@ -1,15 +1,57 @@
 {
   "scopes": [
+    "web",
     "native",
     "charts-native"
   ],
   "frameworkVersionsChanged": true,
   "updates": {
+    "web": {
+      "package": "@neural-ui/core",
+      "from": "2.1.0",
+      "to": "2.3.2",
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/46926080430",
+      "api": {
+        "added": [
+          "New export @neural-ui/core/code-block#NeuCopyTextDirective",
+          "New export @neural-ui/core/code-block#NeuCopyTextResult",
+          "New export @neural-ui/core/date-input#LocalDateTimeRange",
+          "New export @neural-ui/core/date-input#NeuDateTimeRangeInputComponent",
+          "New entrypoint @neural-ui/core/detail-list",
+          "New export @neural-ui/core/form-field#NeuFormErrorSummaryComponent",
+          "New export @neural-ui/core/form-field#NeuFormSummaryError",
+          "New entrypoint @neural-ui/core/image-cropper",
+          "New export @neural-ui/core/nav#NeuSectionNavDirective",
+          "New export @neural-ui/core/scheduler#NeuSchedulerItemContext",
+          "New export @neural-ui/core/scheduler#NeuSchedulerItemDirective",
+          "New export @neural-ui/core/scheduler#NeuSchedulerOccurrenceOverride",
+          "New export @neural-ui/core/scheduler#NeuSchedulerSeries",
+          "New export @neural-ui/core/scheduler#NeuSchedulerSeriesProposal",
+          "New export @neural-ui/core/table#captureNeuTableView",
+          "New export @neural-ui/core/table#NeuTableSavedView",
+          "New export @neural-ui/core/table#NeuTableViewState",
+          "New export @neural-ui/core/table#restoreNeuTableView",
+          "New export @neural-ui/core/testing#NeuFilterBuilderConditionHarness",
+          "New export @neural-ui/core/testing#NeuFilterBuilderGroupHarness",
+          "New export @neural-ui/core/testing#NeuFilterBuilderHarness",
+          "New export @neural-ui/core/testing#NeuImageCropperHarness",
+          "New export @neural-ui/core/toast#NeuToastAction",
+          "New export @neural-ui/core/toolbar#NeuToolbarAction"
+        ],
+        "breaking": [
+          "Changed inputs @neural-ui/core/date-input#NeuDateInputControl.dateFormat",
+          "Changed declaration @neural-ui/core/foundation#NeuTokenName",
+          "Removed @neural-ui/core/scheduler#Draft",
+          "Changed declaration @neural-ui/core/toast#NeuToastItem",
+          "Changed declaration @neural-ui/core/toast#NeuToastOptions"
+        ]
+      }
+    },
     "native": {
       "package": "@neural-ui/native",
-      "from": "0.1.0-beta.13",
-      "to": "0.1.0-beta.14",
-      "publication": "https://github.com/PedroMorenoTrujillo/neural-native/actions/runs/46540932215",
+      "from": "0.1.0-beta.14",
+      "to": "0.1.0-beta.16",
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-native/actions/runs/46847082392",
       "api": {
         "added": [],
         "breaking": []
@@ -17,9 +59,9 @@
     },
     "charts-native": {
       "package": "@neural-charts/native",
-      "from": "0.1.0-beta.14",
-      "to": "0.1.0-beta.15",
-      "publication": "https://github.com/PedroMorenoTrujillo/neural-charts-native-library/actions/runs/46543105448",
+      "from": "0.1.0-beta.15",
+      "to": "0.1.0-beta.17",
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-charts-native-library/actions/runs/46850120478",
       "api": {
         "added": [],
         "breaking": []

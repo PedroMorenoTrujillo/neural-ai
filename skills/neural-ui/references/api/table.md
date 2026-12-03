@@ -1,6 +1,6 @@
 # @neural-ui/core/table
 
-Verified against @neural-ui/core@2.1.0. Generated; do not edit.
+Verified against @neural-ui/core@2.3.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -44,6 +44,12 @@ declare function areNeuTableSelectionsEqual<K extends NeuTableKey, F extends str
 
 ```typescript
 declare function buildNeuTableEditCommit<T extends object, K extends NeuTableKey, F extends string>(session: NeuTableEditSession<T, K, F>): NeuTableEditCommit<T, K, F>;
+```
+
+## captureNeuTableView
+
+```typescript
+export declare function captureNeuTableView<F extends string>(query: NeuTableQuery<F>, layout: NeuTableLayoutState): NeuTableSavedView<F>;
 ```
 
 ## classifyNeuTableRemoteCorrelation
@@ -1153,6 +1159,14 @@ export interface NeuTableRowOptions<T, K extends NeuTableKey> {
 }
 ```
 
+## NeuTableSavedView
+
+```typescript
+export interface NeuTableSavedView<F extends string> extends NeuTableViewState<F> {
+    readonly version: 1;
+}
+```
+
 ## NeuTableSelection
 
 ```typescript
@@ -1317,6 +1331,15 @@ interface NeuTableViewportGeometry {
     readonly measured: boolean;
     readonly scrollTop: number;
     readonly viewportSize: number;
+}
+```
+
+## NeuTableViewState
+
+```typescript
+export interface NeuTableViewState<F extends string> {
+    readonly query: NeuTableQuery<F>;
+    readonly layout: NeuTableLayoutState;
 }
 ```
 
@@ -1532,6 +1555,12 @@ declare function readNeuTableEditValue<T extends object, F extends string>(row: 
 
 ```typescript
 declare function reconcileNeuTableEditSource<T extends object, K extends NeuTableKey, F extends string>(session: NeuTableEditSession<T, K, F>, row: T, columns: readonly NeuTableColumn<T, F>[], equals?: (left: unknown, right: unknown) => boolean): NeuTableEditReconciliation;
+```
+
+## restoreNeuTableView
+
+```typescript
+export declare function restoreNeuTableView<T, F extends string>(snapshot: unknown, columns: readonly NeuTableColumn<T, F>[]): NeuTableViewState<F> | null;
 ```
 
 ## runNeuTableClientPipeline

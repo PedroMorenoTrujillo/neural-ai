@@ -103,6 +103,9 @@
       "remove",
       "unreadCount"
     ],
+    "NeuSectionNavDirective": [
+      "activeSection"
+    ],
     "NeuSelectHarness": [
       "close",
       "getOptions",
@@ -162,6 +165,9 @@
     "NeuContextMenuDirective": [
       "close",
       "openAt"
+    ],
+    "NeuFormErrorSummaryComponent": [
+      "focus"
     ],
     "NeuFormFieldComponent": [
       "mergeDescribedBy"

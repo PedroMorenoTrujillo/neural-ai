@@ -1,8 +1,17 @@
 # @neural-ui/core/toast
 
-Verified against @neural-ui/core@2.1.0. Generated; do not edit.
+Verified against @neural-ui/core@2.3.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
+
+## NeuToastAction
+
+```typescript
+export interface NeuToastAction {
+    readonly label: string;
+    readonly onAction: () => void | Promise<void>;
+}
+```
 
 ## NeuToastContainerComponent
 
@@ -17,9 +26,10 @@ Selector: `neu-toast-container`
 ## NeuToastItem
 
 ```typescript
-export interface NeuToastItem extends Required<Omit<NeuToastOptions, "title">> {
+export interface NeuToastItem extends Required<Omit<NeuToastOptions, "title" | "action">> {
     id: string;
     title: string;
+    action?: NeuToastAction;
 }
 ```
 
@@ -31,6 +41,7 @@ export interface NeuToastOptions {
     tone?: NeuToastTone;
     duration?: number;
     title?: string;
+    action?: NeuToastAction;
 }
 ```
 

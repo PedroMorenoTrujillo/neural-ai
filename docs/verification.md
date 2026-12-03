@@ -1,5 +1,11 @@
 # Verificación de Neural AI
 
+## Core 2.3.2 y Angular Native 0.32.0 · MCP 0.5.2
+
+- La skill Web 0.1.7 usa Core 2.3.2. La verificación cubrió ocho recorridos de Chromium, incluido SSR, y la instalación de la skill con su CLI en una aplicación Angular limpia.
+- La skill Native 0.1.10 usa Neural Native beta.16. Pasaron doce recorridos del renderer de navegador. La skill Charts Native 0.1.8 usa Charts Native beta.17. Sus seis ejemplos compilaron con plantillas Angular estrictas en el consumidor que instala las dos librerías con Angular Native 0.32.0.
+- Pasaron las dieciséis pruebas del MCP y la comprobación del tarball con un cliente stdio instalado en un consumidor aislado. Se volvió a comprobar la compatibilidad de los catálogos de Charts Web, Angular, React y Vue con sus ejemplos en Chromium.
+
 ## Angular Native 0.30.0 · skills Native 0.1.9 y Charts Native 0.1.7 · MCP 0.5.1
 
 - Neural Native beta.14 y Charts Native beta.15 se validaron con Angular Native 0.30.0. No se detectaron cambios en los contratos públicos de los catálogos. El consumidor conjunto mantiene Charts Core 0.1.5.

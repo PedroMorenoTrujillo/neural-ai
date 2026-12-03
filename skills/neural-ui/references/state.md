@@ -17,11 +17,17 @@ Use the compiled [table.ts](../examples/table.ts) and [table API](api/table.md).
 
 The canonical query includes page (zero-based), pageSize, search, sort and filters. Do not revive fragmented v1 paging/sort inputs. Read the exported query and selection types before adding a feature; all-matching selection is a separate discriminated variant, not a list of loaded rows.
 
+Save query and layout with `captureNeuTableView(query, layout)`. Restore saved data through `restoreNeuTableView(snapshot, columns)` and handle a `null` result before applying the restored state. Read the [table API](api/table.md) for the returned state shape.
+
 Remote mode is application-owned orchestration. Inspect NeuTableDataRequest and NeuTableMetadata: requestId, queryRevision and appliedRequestId describe which data belongs to which request. Preserve this provenance, ignore stale responses and update metadata consistently with applied data. Do not label the client-only example as a tested remote implementation. This repository adds no backend or network data source.
 
 ## Navigation
 
 The compiled [navigation.ts](../examples/navigation.ts) uses controlled Tabs: activeId comes from one signal and activeIdChange proposes a tab ID or null. Keep tabId values aligned with tab IDs. An initialActiveId seed belongs to an uncontrolled setup; do not switch ownership mid-lifecycle. Check each other navigation component's own state contract; Tabs is not automatically a router. Angular Router owns application URLs and routes.
+
+## Scheduling
+
+Use the [scheduler contract](api/scheduler.md) for recurring series and `seriesChange` proposals. When customizing an item with `ng-template[neuSchedulerItem]`, read `NeuSchedulerItemContext` to choose content based on the item being rendered.
 
 ## Overlays
 
