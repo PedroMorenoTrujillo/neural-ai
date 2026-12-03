@@ -1,6 +1,6 @@
 # @neural-ui/core/mention
 
-Verified against @neural-ui/core@2.3.2. Generated; do not edit.
+Verified against @neural-ui/core@2.3.3. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 

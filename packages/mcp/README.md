@@ -1,6 +1,6 @@
 # neural-ui-mcp
 
-Servidor MCP local, de solo lectura, para Neural UI, Neural Native y Neural Charts. La versión **0.5.3** actualiza el catálogo Web a Core 2.3.2 y los catálogos Native y Charts Native a Angular Native 0.33.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
+Servidor MCP local, de solo lectura, para Neural UI, Neural Native y Neural Charts. La versión **0.5.4** actualiza el catálogo Web a Core 2.3.3. Los catálogos Native y Charts Native usan Angular Native 0.33.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
 
 El servidor funciona sin backend ni conexión de red durante la ejecución. La descarga de dependencias sí usa npm. El cliente de IA que elijas mantiene sus propias condiciones de uso.
 
@@ -9,10 +9,10 @@ El servidor funciona sin backend ni conexión de red durante la ejecución. La d
 Puedes iniciar el servidor desde npm con este comando.
 
 ```sh
-npx --yes neural-ui-mcp@0.5.3
+npx --yes neural-ui-mcp@0.5.4
 ```
 
-El proceso espera mensajes MCP en stdin. Para instalarlo como dependencia de tu proyecto usa `npm install --save-dev --save-exact neural-ui-mcp@0.5.3`. La instalación, el binario y el arranque con npx se comprueban con un cliente MCP real. [Publicaciones y artefactos verificados](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
+El proceso espera mensajes MCP en stdin. Para instalarlo como dependencia de tu proyecto usa `npm install --save-dev --save-exact neural-ui-mcp@0.5.4`. La instalación, el binario y el arranque con npx se comprueban con un cliente MCP real. [Publicaciones y artefactos verificados](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
 
 ## Instalar el tarball verificado
 
@@ -22,7 +22,7 @@ Desde una copia del repositorio [Neural AI](https://github.com/PedroMorenoTrujil
 npm ci
 npm ci --prefix packages/mcp
 npm run verify:mcp
-npm install --prefix /ruta/absoluta/neural-mcp-local ./dist/mcp/neural-ui-mcp-0.5.3.tgz
+npm install --prefix /ruta/absoluta/neural-mcp-local ./dist/mcp/neural-ui-mcp-0.5.4.tgz
 ```
 
 El último comando instala el paquete local preparado por las pruebas. Comprueba su SHA-256 con `dist/mcp/SHA256SUMS`. También puedes ejecutar directamente `node /ruta/absoluta/neural-ai/packages/mcp/dist/cli.js` después de compilarlo. El proceso espera a un cliente en stdin.
@@ -34,8 +34,8 @@ Usa un Node compatible disponible para el cliente.
 Para usar directamente la versión publicada:
 
 ```sh
-codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.5.3
-claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.5.3
+codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.5.4
+claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.5.4
 ```
 
 Para una instalación local del tarball:
@@ -82,7 +82,7 @@ En cada llamada, `version` es opcional y debe coincidir con el catálogo selecci
 
 | `library` | Paquete | Versión |
 | --- | --- | --- |
-| `web` | `@neural-ui/core` | 2.3.2 |
+| `web` | `@neural-ui/core` | 2.3.3 |
 | `native` | `@neural-ui/native` | 0.1.0-beta.17 |
 | `charts-native` | `@neural-charts/native` | 0.1.0-beta.18 |
 | `charts-web` | `@neural-charts/web` | 1.2.2 |
