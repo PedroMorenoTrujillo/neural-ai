@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { connect, call, assertConsumer, assertChartsNative, assertChartsBrowser } from '../tests/mcp/helpers.mjs';
+import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser } from '../tests/mcp/helpers.mjs';
 import { CHARTS_BROWSER_VERSIONS, NATIVE_VERSION } from './release-state.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -39,6 +39,7 @@ try {
   connection = await connect(join(installed, 'dist/cli.js'), { command: join(consumer, 'node_modules/.bin/neural-ui-mcp'), args: [], cwd: consumer, env: { PATH: process.env.PATH, NODE_OPTIONS: `--require=${guard}` } });
   const { client } = connection;
   await assertConsumer(client);
+  await assertBatchConsumer(client);
   const nativeScope = { library: 'native', version: NATIVE_VERSION };
   assert.equal((await call(client, 'get_api', { ...nativeScope, entrypoint: '@neural-ui/native/button', symbol: 'NeuButtonComponent' })).contract.selector, 'neu-button');
   assert.ok((await call(client, 'list_components', { ...nativeScope })).total > 0);
@@ -65,7 +66,7 @@ try {
   mkdirSync(join(root, 'evidence/mcp'), { recursive: true });
   const report = { testedAt: new Date().toISOString(), package: packed.name, version: packed.version,
     filename: packed.filename, sha256, packedFiles: packed.files.length, unpackedBytes: packed.unpackedSize,
-    cleanInstall: true, installedBinExecuted: true, officialSdkClient: '2.3.1', protocol: '2026-07-28', allFiveTools: true, resources: true,
+    cleanInstall: true, installedBinExecuted: true, officialSdkClient: '2.3.1', protocol: '2026-07-28', allFiveTools: true, batchUsage: true, resources: true,
     runtimeNetworkBlocked: true, stdoutProtocolOnly: true, corruptDataFailsClosed: true,
     nativeCatalogue: NATIVE_VERSION, nativeAllFiveTools: true,
     publishedToNpm: false, hostAgentSessionsTested: [] };

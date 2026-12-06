@@ -97,10 +97,12 @@ export async function assertChartsNative(client) {
   ]) assert.equal((await client.callTool({ name, arguments: args })).isError, true);
 }
 
-export async function assertConsumer(client, webVersion = WEB_VERSION) {
+export async function assertConsumer(client, webVersion = WEB_VERSION, batch = true) {
   const webCall = (name, args = {}) => call(client, name, { version: webVersion, ...args });
   assert.equal(client.getNegotiatedProtocolVersion(), '2026-07-28');
-  assert.equal((await client.listTools()).tools.length, 5);
+  const names = ['get_api', 'get_example', 'list_components', 'search_documentation', 'validate_usage'];
+  if (batch) names.push('validate_usage_batch');
+  assert.deepEqual((await client.listTools()).tools.map(tool => tool.name).sort(), names);
   assert.ok((await webCall('list_components')).total > 0);
   assert.equal((await webCall('get_api', { entrypoint: '@neural-ui/core/button', symbol: 'NeuButtonComponent' })).contract.selector, 'button[neu-button]');
   assert.ok((await webCall('search_documentation', { query: 'SSR' })).results.length > 0);
@@ -109,4 +111,17 @@ export async function assertConsumer(client, webVersion = WEB_VERSION) {
     assert.equal((await webCall('validate_usage', { source: example.text })).valid, true);
   }
   assert.ok((await client.readResource({ uri: 'neural-ui://docs/references/forms' })).contents[0].text.length > 0);
+}
+
+export async function assertBatchConsumer(client, version) {
+  const valid = "import { NeuButtonComponent } from '@neural-ui/core/button';";
+  const report = await call(client, 'validate_usage_batch', {
+    library: 'web', version, files: [
+      { filename: 'valid.ts', source: valid },
+      { filename: 'invalid.ts', source: valid.replace('NeuButtonComponent', 'NeuMissing') },
+    ],
+  });
+  assert.equal(report.compilationChecked, false);
+  assert.deepEqual(report.summary, { total: 2, valid: 1, invalid: 1, notAnalyzed: 0 });
+  assert.match(report.files[1].errors.join(), /Unknown public export/);
 }
