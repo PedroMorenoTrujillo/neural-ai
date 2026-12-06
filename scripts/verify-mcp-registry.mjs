@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { connect, call, assertConsumer, assertChartsNative, assertChartsBrowser } from '../tests/mcp/helpers.mjs';
+import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser } from '../tests/mcp/helpers.mjs';
 import { expectedPublishedHash } from './mcp-publication-artifact.mjs';
 import { NATIVE_VERSION } from './release-state.mjs';
 
@@ -58,9 +58,10 @@ try {
   const bin = join(consumer, 'node_modules/.bin/' + name);
   const cli = join(consumer, 'node_modules/' + name + '/dist/cli.js');
   connection = await connect(cli, { command: bin, args: [], cwd: consumer });
-  await assertConsumer(connection.client, webVersion);
+  await assertConsumer(connection.client, webVersion, current);
   await assertNative(connection.client);
   if (current) {
+    await assertBatchConsumer(connection.client, webVersion);
     await assertChartsNative(connection.client);
     await assertChartsBrowser(connection.client);
   }
@@ -71,9 +72,10 @@ try {
   const launch = join(consumer, 'npx-only');
   mkdirSync(launch);
   connection = await connect(cli, { command: 'npx', args: ['--yes', '--registry=' + registry, '--cache=' + join(consumer, 'npx-cache'), `${name}@${version}`], cwd: launch });
-  await assertConsumer(connection.client, webVersion);
+  await assertConsumer(connection.client, webVersion, current);
   await assertNative(connection.client);
   if (current) {
+    await assertBatchConsumer(connection.client, webVersion);
     await assertChartsNative(connection.client);
     await assertChartsBrowser(connection.client);
   }
@@ -84,7 +86,7 @@ try {
     url: 'https://www.npmjs.com/package/' + name, registry, tarball: metadata.dist.tarball,
     sha256, integrity: metadata.dist.integrity, exactVerifiedTarball: true,
     installedFromRegistry: true, npmBin: true, npx: true, officialSdkClient: '2.3.1',
-    protocol: '2026-07-28', allFiveTools: true, resources: true, stderrEmpty: true,
+    protocol: '2026-07-28', allFiveTools: true, batchUsage: current, resources: true, stderrEmpty: true,
     publishedToNpm: true, nativeAllFiveTools: current, hostAgentSessionsTested: [] };
   mkdirSync(join(root, 'evidence/mcp'), { recursive: true });
   writeFileSync(join(root, current ? 'evidence/mcp/publication.json' : 'evidence/mcp/publication-0.1.0.json'), JSON.stringify(report, null, 2) + '\n');

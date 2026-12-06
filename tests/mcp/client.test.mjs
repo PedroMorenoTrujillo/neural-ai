@@ -10,7 +10,7 @@ test('official MCP SDK client interoperates over real stdio: all tools and resou
     assert.equal(client.getProtocolEra(), 'modern');
     assert.equal(client.getNegotiatedProtocolVersion(), '2026-07-28');
     const tools = await client.listTools();
-    assert.deepEqual(tools.tools.map(item => item.name).sort(), ['get_api', 'get_example', 'list_components', 'search_documentation', 'validate_usage']);
+    assert.deepEqual(tools.tools.map(item => item.name).sort(), ['get_api', 'get_example', 'list_components', 'search_documentation', 'validate_usage', 'validate_usage_batch']);
     assert.ok(tools.tools.every(item => item.annotations.readOnlyHint && !item.annotations.openWorldHint));
     const list = await call(client, 'list_components', { query: 'button', limit: 1 });
     assert.ok(list.total > 0);
