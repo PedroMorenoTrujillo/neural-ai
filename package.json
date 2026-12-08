@@ -1,6 +1,6 @@
 {
   "name": "neural-ai",
-  "version": "0.1.9",
+  "version": "0.1.10",
   "private": true,
   "description": "Official Neural UI v2 agent skill and reproducible public API verification",
   "license": "MIT",
@@ -58,8 +58,8 @@
     "@angular/router": "22.2.2",
     "@angular/ssr": "22.2.2",
     "@modelcontextprotocol/client": "2.3.1",
-    "@neural-ui/core": "2.3.4",
-    "@neural-ui/native": "0.1.0-beta.17",
+    "@neural-ui/core": "2.3.5",
+    "@neural-ui/native": "0.1.0-beta.18",
     "@ng-native/components": "0.33.0",
     "@ng-native/device": "0.33.0",
     "@ng-native/fabric": "0.33.0",

@@ -8,7 +8,7 @@
     "@angular/core": "22.3.0",
     "@neural-charts/core": "0.1.5",
     "@neural-charts/native": "0.1.0-beta.18",
-    "@neural-ui/native": "0.1.0-beta.17",
+    "@neural-ui/native": "0.1.0-beta.18",
     "@ng-native/components": "0.33.0",
     "@ng-native/device": "0.33.0",
     "@ng-native/expo": "0.33.0",

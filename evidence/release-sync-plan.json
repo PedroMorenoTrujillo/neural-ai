@@ -1,14 +1,25 @@
 {
   "scopes": [
-    "web"
+    "web",
+    "native"
   ],
   "frameworkVersionsChanged": false,
   "updates": {
     "web": {
       "package": "@neural-ui/core",
-      "from": "2.3.3",
-      "to": "2.3.4",
-      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/48145524453",
+      "from": "2.3.4",
+      "to": "2.3.5",
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/48165491363",
+      "api": {
+        "added": [],
+        "breaking": []
+      }
+    },
+    "native": {
+      "package": "@neural-ui/native",
+      "from": "0.1.0-beta.17",
+      "to": "0.1.0-beta.18",
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-native/actions/runs/48166386150",
       "api": {
         "added": [],
         "breaking": []

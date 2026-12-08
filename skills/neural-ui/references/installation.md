@@ -1,11 +1,11 @@
 # Installation and configuration
 
-Baseline: @neural-ui/core **2.3.4**, Angular/CDK **22**. Inspect the application's existing versions before installing. Do not use a floating latest tag for this verified baseline.
+Baseline: @neural-ui/core **2.3.5**, Angular/CDK **22**. Inspect the application's existing versions before installing. Do not use a floating latest tag for this verified baseline.
 
 In an existing Angular 22 application:
 
 ```sh
-npm install @neural-ui/core@2.3.4 @angular/cdk@22
+npm install @neural-ui/core@2.3.5 @angular/cdk@22
 npm ls @neural-ui/core @angular/core @angular/common @angular/forms @angular/router @angular/cdk
 ```
 

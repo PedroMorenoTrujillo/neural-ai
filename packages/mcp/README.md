@@ -2,7 +2,7 @@
 
 [Español](#instalar-desde-npm) · [English](#english)
 
-Servidor MCP local, de solo lectura, para Neural UI, Neural Native y Neural Charts. La versión **0.6.2** incluye el catálogo Web de Core 2.3.4 y mantiene la validación por lotes. Los catálogos Native y Charts Native usan Angular Native 0.33.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
+Servidor MCP local, de solo lectura, para Neural UI, Neural Native y Neural Charts. La versión **0.6.2** incluye el catálogo Web de Core 2.3.5 y mantiene la validación por lotes. Los catálogos Native y Charts Native usan Angular Native 0.33.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
 
 El servidor funciona sin backend ni conexión de red durante la ejecución. La descarga de dependencias sí usa npm. El cliente de IA que elijas mantiene sus propias condiciones de uso.
 
@@ -85,8 +85,8 @@ En cada llamada, `version` es opcional y debe coincidir con el catálogo selecci
 
 | `library` | Paquete | Versión |
 | --- | --- | --- |
-| `web` | `@neural-ui/core` | 2.3.4 |
-| `native` | `@neural-ui/native` | 0.1.0-beta.17 |
+| `web` | `@neural-ui/core` | 2.3.5 |
+| `native` | `@neural-ui/native` | 0.1.0-beta.18 |
 | `charts-native` | `@neural-charts/native` | 0.1.0-beta.18 |
 | `charts-web` | `@neural-charts/web` | 1.2.2 |
 | `charts-angular` | `@neural-charts/angular` | 1.1.1 |
@@ -98,7 +98,7 @@ Las respuestas conservan `{ version, data }`, datos estructurados y texto JSON e
 Ejemplo de argumentos para `get_api`:
 
 ```json
-{"library":"native","version":"0.1.0-beta.17","entrypoint":"@neural-ui/native/input","symbol":"NeuInputComponent"}
+{"library":"native","version":"0.1.0-beta.18","entrypoint":"@neural-ui/native/input","symbol":"NeuInputComponent"}
 ```
 
 El catálogo de Native incluye sus puntos de entrada, los modelos heredados de sus controles y sus propios contratos de templates. El ejemplo `section-list` muestra una lista agrupada con refresco controlado por la aplicación. `validate_usage` comprueba los imports y eventos del catálogo Native, como `pressed` en los botones.
@@ -112,14 +112,14 @@ Native usa el espacio separado `neural-native://docs/references/forms` y `neural
 Usa `validate_usage_batch` para comprobar entre 1 y 16 fuentes de una misma biblioteca y versión. Envía el código como texto; este servidor no abre archivos. `filename` es un nombre base terminado en `.ts` o `.tsx`, no una ruta. Límite: 64 KiB UTF-8 por fuente y 256 KiB por lote.
 
 ```json
-{"library":"web","version":"2.3.4","files":[{"filename":"save.ts","source":"import { NeuButtonComponent } from '@neural-ui/core/button';"},{"filename":"other.ts","source":"import { NeuGone } from '@neural-ui/core/button';"}]}
+{"library":"web","version":"2.3.5","files":[{"filename":"save.ts","source":"import { NeuButtonComponent } from '@neural-ui/core/button';"},{"filename":"other.ts","source":"import { NeuGone } from '@neural-ui/core/button';"}]}
 ```
 
 El resultado incluye los totales y el estado de cada archivo (`valid`, `invalid` o `not-analyzed`). Se devuelven hasta cinco errores y cinco avisos por archivo, acotados a 240 caracteres cada uno, junto al recuento completo. Usa `validate_usage` para ver el detalle de un archivo. Como en la validación individual, esto no comprueba la compilación ni sustituye las pruebas.
 
 ## Neural Charts Native
 
-Usa `library: "charts-native"` y `version: "0.1.0-beta.18"`. Los tres puntos de entrada son `@neural-charts/native`, `@neural-charts/native/plan` y `@neural-charts/native/interaction`.
+Usa `library: "charts-native"` y `version: "0.1.0-beta.18"`. Puedes consultar `@neural-charts/native`, `@neural-charts/native/plan` y `@neural-charts/native/interaction`.
 
 - `get_api` consulta componentes y tipos como `NativeDataChart`, `NativeChartNavigator` y `NativeChartOptions`.
 - `get_example` admite `line`, `navigator`, `customization`, `heatmap`, `panels` y `drilldown`.
@@ -158,7 +158,7 @@ claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.6.2
 Select the `library` and version listed in the [compatibility table](#herramientas). Use `list_components` for discovery, `get_api` for typed API details and `search_documentation` to find reference sections. Use `get_example` for verified examples, `validate_usage` for individual snippets and `validate_usage_batch` for multiple files.
 
 ```json
-{"library":"web","version":"2.3.4","entrypoint":"@neural-ui/core/button","symbol":"NeuButtonComponent"}
+{"library":"web","version":"2.3.5","entrypoint":"@neural-ui/core/button","symbol":"NeuButtonComponent"}
 ```
 
 The server answers from the packaged catalogues. It runs locally and reads files you pass as request data; an MCP host manages its own model access and data handling. See [the configuration guide](https://developers.openai.com/codex/mcp/), the [catalogue versions](#herramientas), the [batch example](#validar-varios-archivos-en-una-llamada) and the [release archives](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
