@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "package": {
     "name": "@neural-ui/core",
-    "version": "2.3.4",
-    "tarball": "https://registry.npmjs.org/@neural-ui/core/-/core-2.3.4.tgz",
-    "integrity": "sha512-I9I9Pu9BJjE16BUQGpSjGtxRUXf2hUOISHBSwe5lrLRpwc5rWoCznX4CaT2Dy2Te71KnqUbeZkAdN3f7ewGTyA==",
-    "shasum": "54fdf8d438c90cc2373616cf97e09e1f6c3af564"
+    "version": "2.3.5",
+    "tarball": "https://registry.npmjs.org/@neural-ui/core/-/core-2.3.5.tgz",
+    "integrity": "sha512-LA+t0Boz+eFTq0FR2wUc/evoKd0usrAW8VNHNpp+UUAY9IlXMoeBh8b4efnLE0NeNoHZZVOct9RV3z84Td8/AA==",
+    "shasum": "edbbe40f6207db7ac150b019a408eedecda44d0c"
   },
   "source": {
     "repository": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace",
-    "commit": "448946b7148d4863705c84585128f0f2566c1347",
-    "version": "2.3.4"
+    "commit": "e56645486dd4d9813efa9ec2526ba868134b74ca",
+    "version": "2.3.5"
   },
   "verifiedOn": "2026-12-08",
   "documentation": "https://ui.neuralui.org/v2/",
@@ -19,5 +19,5 @@
     "https://code.claude.com/docs/en/skills",
     "https://agentskills.io/specification"
   ],
-  "publicationRun": "48145524453"
+  "publicationRun": "48165491363"
 }

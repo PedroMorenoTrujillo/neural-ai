@@ -1,6 +1,8 @@
 # neural-ui-mcp
 
-Servidor MCP local, de solo lectura, para Neural UI, Neural Native y Neural Charts. La versión **0.6.1** incluye el catálogo Web de Core 2.3.4 y mantiene la validación por lotes. Los catálogos Native y Charts Native usan Angular Native 0.33.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
+[Español](#instalar-desde-npm) · [English](#english)
+
+Servidor MCP local, de solo lectura, para Neural UI, Neural Native y Neural Charts. La versión **0.6.2** incluye el catálogo Web de Core 2.3.5 y mantiene la validación por lotes. Los catálogos Native y Charts Native usan Angular Native 0.33.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
 
 El servidor funciona sin backend ni conexión de red durante la ejecución. La descarga de dependencias sí usa npm. El cliente de IA que elijas mantiene sus propias condiciones de uso.
 
@@ -9,10 +11,10 @@ El servidor funciona sin backend ni conexión de red durante la ejecución. La d
 Puedes iniciar el servidor desde npm con este comando.
 
 ```sh
-npx --yes neural-ui-mcp@0.6.1
+npx --yes neural-ui-mcp@0.6.2
 ```
 
-El proceso espera mensajes MCP en stdin. Para instalarlo como dependencia de tu proyecto usa `npm install --save-dev --save-exact neural-ui-mcp@0.6.1`. La instalación, el binario y el arranque con npx se comprueban con un cliente MCP real. [Publicaciones y artefactos verificados](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
+El proceso espera mensajes MCP en stdin. Para instalarlo como dependencia de tu proyecto usa `npm install --save-dev --save-exact neural-ui-mcp@0.6.2`. La instalación, el binario y el arranque con npx se comprueban con un cliente MCP real. [Publicaciones y artefactos verificados](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
 
 ## Instalar el tarball verificado
 
@@ -22,7 +24,7 @@ Desde una copia del repositorio [Neural AI](https://github.com/PedroMorenoTrujil
 npm ci
 npm ci --prefix packages/mcp
 npm run verify:mcp
-npm install --prefix /ruta/absoluta/neural-mcp-local ./dist/mcp/neural-ui-mcp-0.6.1.tgz
+npm install --prefix /ruta/absoluta/neural-mcp-local ./dist/mcp/neural-ui-mcp-0.6.2.tgz
 ```
 
 El último comando instala el paquete local preparado por las pruebas. Comprueba su SHA-256 con `dist/mcp/SHA256SUMS`. También puedes ejecutar directamente `node /ruta/absoluta/neural-ai/packages/mcp/dist/cli.js` después de compilarlo. El proceso espera a un cliente en stdin.
@@ -34,8 +36,8 @@ Usa un Node compatible disponible para el cliente.
 Para usar directamente la versión publicada:
 
 ```sh
-codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.6.1
-claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.6.1
+codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.6.2
+claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.6.2
 ```
 
 Para una instalación local del tarball:
@@ -83,8 +85,8 @@ En cada llamada, `version` es opcional y debe coincidir con el catálogo selecci
 
 | `library` | Paquete | Versión |
 | --- | --- | --- |
-| `web` | `@neural-ui/core` | 2.3.4 |
-| `native` | `@neural-ui/native` | 0.1.0-beta.17 |
+| `web` | `@neural-ui/core` | 2.3.5 |
+| `native` | `@neural-ui/native` | 0.1.0-beta.18 |
 | `charts-native` | `@neural-charts/native` | 0.1.0-beta.18 |
 | `charts-web` | `@neural-charts/web` | 1.2.2 |
 | `charts-angular` | `@neural-charts/angular` | 1.1.1 |
@@ -96,10 +98,10 @@ Las respuestas conservan `{ version, data }`, datos estructurados y texto JSON e
 Ejemplo de argumentos para `get_api`:
 
 ```json
-{"library":"native","version":"0.1.0-beta.17","entrypoint":"@neural-ui/native/input","symbol":"NeuInputComponent"}
+{"library":"native","version":"0.1.0-beta.18","entrypoint":"@neural-ui/native/input","symbol":"NeuInputComponent"}
 ```
 
-Native tiene 69 puntos de entrada, los modelos heredados de sus controles y sus propios contratos de templates. El ejemplo `section-list` muestra una lista agrupada con refresco controlado por la aplicación. `validate_usage` comprueba los imports y eventos del catálogo Native, como `pressed` en los botones.
+El catálogo de Native incluye sus puntos de entrada, los modelos heredados de sus controles y sus propios contratos de templates. El ejemplo `section-list` muestra una lista agrupada con refresco controlado por la aplicación. `validate_usage` comprueba los imports y eventos del catálogo Native, como `pressed` en los botones.
 
 Recursos fijos: `neural-ui://docs/references/forms`, el resto de referencias bajo `neural-ui://docs/`, y ejemplos bajo `neural-ui://examples/examples/forms` (análogamente para los otros cuatro). Usa `resources/list` para descubrir los URI exactos. La búsqueda devuelve URI completos.
 
@@ -110,14 +112,14 @@ Native usa el espacio separado `neural-native://docs/references/forms` y `neural
 Usa `validate_usage_batch` para comprobar entre 1 y 16 fuentes de una misma biblioteca y versión. Envía el código como texto; este servidor no abre archivos. `filename` es un nombre base terminado en `.ts` o `.tsx`, no una ruta. Límite: 64 KiB UTF-8 por fuente y 256 KiB por lote.
 
 ```json
-{"library":"web","version":"2.3.4","files":[{"filename":"save.ts","source":"import { NeuButtonComponent } from '@neural-ui/core/button';"},{"filename":"other.ts","source":"import { NeuGone } from '@neural-ui/core/button';"}]}
+{"library":"web","version":"2.3.5","files":[{"filename":"save.ts","source":"import { NeuButtonComponent } from '@neural-ui/core/button';"},{"filename":"other.ts","source":"import { NeuGone } from '@neural-ui/core/button';"}]}
 ```
 
 El resultado incluye los totales y el estado de cada archivo (`valid`, `invalid` o `not-analyzed`). Se devuelven hasta cinco errores y cinco avisos por archivo, acotados a 240 caracteres cada uno, junto al recuento completo. Usa `validate_usage` para ver el detalle de un archivo. Como en la validación individual, esto no comprueba la compilación ni sustituye las pruebas.
 
 ## Neural Charts Native
 
-Usa `library: "charts-native"` y `version: "0.1.0-beta.18"`. Los tres puntos de entrada son `@neural-charts/native`, `@neural-charts/native/plan` y `@neural-charts/native/interaction`.
+Usa `library: "charts-native"` y `version: "0.1.0-beta.18"`. Puedes consultar `@neural-charts/native`, `@neural-charts/native/plan` y `@neural-charts/native/interaction`.
 
 - `get_api` consulta componentes y tipos como `NativeDataChart`, `NativeChartNavigator` y `NativeChartOptions`.
 - `get_example` admite `line`, `navigator`, `customization`, `heatmap`, `panels` y `drilldown`.
@@ -143,8 +145,25 @@ Los tres ejemplos también se distribuyen con la skill Neural Charts Web en [Git
 - stdout contiene solo mensajes del protocolo. Diagnósticos genéricos en stderr; no registra el código recibido. SHA-256 detecta corrupción accidental del catálogo; no sustituye la autenticidad del paquete.
 - Transporte stdio mediante SDK oficial TypeScript v2 **2.3.1**, compatible con MCP **2026-07-28** y clientes legacy **2025-11-25**. Sin transporte HTTP.
 
-## Mantenimiento
+## English
 
+Neural UI MCP is a local, read-only stdio server for the published Neural UI, Neural Native and Neural Charts APIs. Use Node.js **22.22.3 or later**. Install from npm or let your MCP client launch the pinned package:
+
+```sh
+npx --yes neural-ui-mcp@0.6.2
+codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.6.2
+claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.6.2
+```
+
+Select the `library` and version listed in the [compatibility table](#herramientas). Use `list_components` for discovery, `get_api` for typed API details and `search_documentation` to find reference sections. Use `get_example` for verified examples, `validate_usage` for individual snippets and `validate_usage_batch` for multiple files.
+
+```json
+{"library":"web","version":"2.3.5","entrypoint":"@neural-ui/core/button","symbol":"NeuButtonComponent"}
+```
+
+The server answers from the packaged catalogues. It runs locally and reads files you pass as request data; an MCP host manages its own model access and data handling. See [the configuration guide](https://developers.openai.com/codex/mcp/), the [catalogue versions](#herramientas), the [batch example](#validar-varios-archivos-en-una-llamada) and the [release archives](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
+
+## Mantenimiento
 Los catálogos se construyen a partir de los snapshots de API en `evidence/`, las referencias de cada skill y `shared/usage-validator.mjs`. `npm run verify:charts-web` verifica las declaraciones de los tres paquetes, compila sus ejemplos y los prueba en Chromium. `npm run verify:mcp` comprueba los catálogos empaquetados y los hashes.
 
 Arquitectura, pruebas y publicación: [docs/mcp.md](https://github.com/PedroMorenoTrujillo/neural-ai/blob/main/docs/mcp.md).

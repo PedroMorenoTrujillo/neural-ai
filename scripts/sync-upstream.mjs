@@ -74,8 +74,11 @@ for (const scope of changed) {
   let object = (await (await get(`${api}/git/ref/tags/v${target.version}`, true)).json()).object;
   for (let depth = 0; object?.type === 'tag' && depth < 4; depth++) object = (await (await get(`${api}/git/tags/${object.sha}`, true)).json()).object;
   assert.equal(object?.type, 'commit');
-  const runs = await (await get(`${api}/actions/workflows/publish.yml/runs?branch=v${target.version}&event=push&status=success&per_page=20`, true)).json();
-  const producer = runs.workflow_runs?.find(run => run.head_sha === object.sha);
+  const runs = await (await get(`${api}/actions/workflows/publish.yml/runs?branch=v${target.version}&event=push&per_page=20`, true)).json();
+  // The API's conclusion filter can omit successful reruns of previously failed jobs.
+  const producer = runs.workflow_runs?.find(run =>
+    run.head_sha === object.sha && run.status === 'completed' && run.conclusion === 'success'
+  );
   verifyProducer(producer, definition.repo, target.version, object.sha);
   const source = await (await get(`https://raw.githubusercontent.com/${definition.repo}/${object.sha}/${definition.path}`)).json();
   assert.equal(source.name, definition.name); assert.equal(source.version, target.version);
@@ -111,6 +114,13 @@ for (const scope of changed) {
     writeFileSync(installation, readFileSync(installation, 'utf8').replaceAll(old, next));
     syncWebConsumer(next);
     npm(['version', nextSkill, '--no-git-tag-version', '--ignore-scripts']);
+  } else {
+    for (const reference of ['installation.md', 'versioning.md']) {
+      const file = resolve(root, 'skills/neural-native/references', reference);
+      writeFileSync(file, readFileSync(file, 'utf8').replaceAll(old, next).replaceAll(oldSkill, nextSkill));
+    }
+    npm(['install', '--save-exact', '--package-lock-only', '--ignore-scripts', '--strict-peer-deps', '--no-audit', '--no-fund',
+      `${definition.name}@${next}`], resolve(root, 'tests/charts-native-consumer'));
   }
   write(definition.sources, evidence[scope].record);
   npm(['run', scope === 'web' ? 'api:generate' : 'api:native:generate']);
