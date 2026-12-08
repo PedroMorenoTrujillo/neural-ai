@@ -6,9 +6,9 @@
   "updates": {
     "web": {
       "package": "@neural-ui/core",
-      "from": "2.3.2",
-      "to": "2.3.3",
-      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/47212453982",
+      "from": "2.3.3",
+      "to": "2.3.4",
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/48145524453",
       "api": {
         "added": [],
         "breaking": []
