@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/core",
-  "version": "2.3.3",
+  "version": "2.3.4",
   "entrypoints": {
     "@neural-ui/core": {
       "types": "./types/neural-ui-core.d.ts",
@@ -14061,7 +14061,7 @@
     },
     "@neural-ui/core/tour": {
       "types": "./types/neural-ui-core-tour.d.ts",
-      "sha256": "c2625d8e126ee7cddb9d5a3a0e37e651539a36efe29c43338c8e0aba916088c5",
+      "sha256": "74a6ace6f175158589a14f12d3d783406bec22a92f4ccb5625223f17c3dcdba3",
       "symbols": [
         {
           "name": "NeuTourComponent",
