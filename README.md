@@ -1,6 +1,6 @@
 # Neural AI
 
-Skills oficiales de **Neural UI v2 Web**, **Neural Native**, **Neural Charts Native** y **Neural Charts Web**, con contratos verificables y un MCP compartido. La skill Web **0.1.10** usa **@neural-ui/core 2.3.5**. La skill Native 0.1.12 está verificada contra **@neural-ui/native 0.1.0-beta.18**, Angular Native 0.33.0 y Angular 22.2.2. La skill Charts Native **0.1.9** usa **@neural-charts/native 0.1.0-beta.18** con Charts Core **0.1.5**. Licencia MIT.
+Skills oficiales de **Neural UI v2 Web**, **Neural Native**, **Neural Charts Native** y **Neural Charts Web**, con contratos verificables y un MCP compartido. La skill Web **0.1.10** usa **@neural-ui/core 2.3.5**. La skill Native 0.1.12 está verificada contra **@neural-ui/native 0.1.0-beta.18**, Angular Native 0.33.0 y Angular 22.2.2. La skill Charts Native **0.1.10** usa **@neural-charts/native 0.1.0-beta.22** con Charts Core **0.1.7**. Licencia MIT.
 
 Cuatro skills especializadas, referencias bajo demanda y ejemplos compilables. El [servidor MCP local opcional](packages/mcp/README.md) se distribuye como [neural-ui-mcp en npm](https://www.npmjs.com/package/neural-ui-mcp) y mantiene seis catálogos separados. Las skills se instalan desde GitHub y el proyecto consumidor instala su librería y sus peers.
 
@@ -17,14 +17,14 @@ npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree
 La [skill neural-charts-native](skills/neural-charts-native/SKILL.md) cubre datos y opciones tipados, personalización, mapas de calor, paneles coordinados, navegación por niveles y accesibilidad. Sus seis ejemplos se comprueban con plantillas Angular estrictas. [Documentación y demos](https://charts-native.neuralui.org/)
 
 ```sh
-npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree/neural-charts-native-v0.1.9/skills/neural-charts-native --skill neural-charts-native --agent codex claude-code --copy --yes
+npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree/neural-charts-native-v0.1.10/skills/neural-charts-native --skill neural-charts-native --agent codex claude-code --copy --yes
 ```
 
 También puedes descargar la skill desde [GitHub Releases](https://github.com/PedroMorenoTrujillo/neural-ai/releases) y copiar su carpeta completa a `.agents/skills` o `.claude/skills`. En el MCP selecciona `library: "charts-native"`.
 
 La skill también está disponible en [Skills.sh](https://www.skills.sh/pedromorenotrujillo/neural-ai/neural-ui). Consulta el [informe de distribución](docs/distribution.md) para la instalación con su CLI, la prueba en Angular limpio y el estado real de los directorios.
 
-El MCP requiere Node 22.22.3 o posterior y se puede iniciar con `npx --yes neural-ui-mcp@0.6.2`. Es un proceso stdio para conectar desde un cliente MCP. Consulta su [configuración para Codex y Claude Code](packages/mcp/README.md#conectar-codex-y-claude-code).
+El MCP requiere Node 22.22.3 o posterior y se puede iniciar con `npx --yes neural-ui-mcp@0.6.3`. Es un proceso stdio para conectar desde un cliente MCP. Consulta su [configuración para Codex y Claude Code](packages/mcp/README.md#conectar-codex-y-claude-code).
 
 ## Ampliación Native
 

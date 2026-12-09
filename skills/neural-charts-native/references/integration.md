@@ -28,4 +28,6 @@ Use `NativeChartDrilldown` with `NativeChartDrilldownData` for hierarchical navi
 
 ## Verify touch and accessibility
 
+On iOS and Android, touch and hold a data mark to inspect its tooltip. Release on the chart to keep the selection. Verify the gesture in an installed app.
+
 Check `interactionChange` and `planningError` with typed fixtures. Turn on `interaction.selectionControls` when the screen needs accessible previous, next and clear controls. Keep a text summary or data view available for comparing exact values. [Accessibility guide](https://charts-native.neuralui.org/docs/accessibility) · [Testing guide](https://charts-native.neuralui.org/docs/testing)
