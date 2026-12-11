@@ -73,7 +73,7 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
   }, async ({ library, version, query, limit }) => selected(library, version, catalog => result(catalog, { results: search(catalog, query, limit) })));
   server.registerTool('get_example', {
     description: 'Retrieve a complete example for the selected library, such as navigator for charts-native or line-vue for charts-vue. Example source is returned as data.',
-    inputSchema: z.object({ ...scope, id: z.enum(['forms', 'table', 'collections', 'navigation', 'overlays', 'theme', 'haptics', 'section-list', 'line', 'customization', 'heatmap', 'panels', 'drilldown', 'navigator', 'line-web', 'line-angular', 'line-react', 'line-vue']) }).strict(),
+    inputSchema: z.object({ ...scope, id: z.enum(['forms', 'table', 'collections', 'navigation', 'overlays', 'theme', 'haptics', 'section-list', 'line', 'customization', 'heatmap', 'panels', 'drilldown', 'navigator', 'stellar', 'line-web', 'line-angular', 'line-react', 'line-vue']) }).strict(),
     outputSchema, annotations,
   }, async ({ library, version, id }) => selected(library, version, catalog => {
     const example = catalog.examples.find(item => item.id === `examples/${id}`);

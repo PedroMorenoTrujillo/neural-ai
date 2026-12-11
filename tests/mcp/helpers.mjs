@@ -74,10 +74,11 @@ export async function assertChartsNative(client) {
   assert.ok(api.contract.inputs.some(input => input.alias === 'data' && input.required));
   assert.ok(api.contract.outputs.some(output => output.alias === 'interactionChange'));
   assert.equal((await chart('get_api', { entrypoint: '@neural-charts/native/plan', symbol: 'planNativeChart' })).contract.name, 'planNativeChart');
+  assert.equal((await chart('get_api', { entrypoint: '@neural-charts/native', symbol: 'NativeStellarData' })).contract.name, 'NativeStellarData');
   const docs = await chart('search_documentation', { query: 'heatmap colour' });
   assert.ok(docs.results[0].uri.startsWith('neural-charts-native://'));
   assert.ok((await client.readResource({ uri: docs.results[0].uri })).contents[0].text.includes(docs.results[0].excerpt));
-  for (const id of ['line', 'customization', 'heatmap', 'panels', 'drilldown', 'navigator']) {
+  for (const id of ['line', 'customization', 'heatmap', 'panels', 'drilldown', 'navigator', 'stellar']) {
     const example = await chart('get_example', { id });
     const result = await chart('validate_usage', { source: example.text });
     assert.equal(result.valid, true, id);

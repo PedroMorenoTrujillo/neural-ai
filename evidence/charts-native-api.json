@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "package": "@neural-charts/native",
-  "version": "0.1.0-beta.22",
+  "version": "0.1.0-beta.23",
   "entrypoints": {
     "@neural-charts/native": {
       "types": "./native/index.d.ts",
-      "sha256": "788ce9ef82c45b04a5e41ad4872e8e03e591ec496b8f76647a8471a97375ca98",
+      "sha256": "02367eeec22bb2d5770b3b5777460c82c7a801e02ba09c03efa285827b9311fd",
       "symbols": [
         {
           "name": "CHART_INPUT_BRIDGE",
@@ -20,7 +20,7 @@
         {
           "name": "ChartFamily",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type ChartFamily = import('./financial-families.js').NativeFinancialFamily | 'gantt' | 'fan' | 'regression' | 'flame' | 'violin' | 'dendrogram' | 'parallel' | 'heatmap' | 'venn' | 'wordcloud' | 'pictorial' | 'tilemap' | 'contour' | 'dependencywheel' | 'arcdiagram' | 'chord' | 'bullet' | 'variwide' | 'xrange' | 'timeline' | 'sankey' | 'vector' | 'windbarb' | 'networkgraph' | 'packedbubble' | 'sunburst' | 'treegraph' | 'organization' | 'variablepie' | 'item' | 'polygon' | 'lollipop' | 'dumbbell' | 'columnpyramid' | 'boxplot' | 'errorbar' | 'streamgraph' | 'areaspline' | 'arearange' | 'areasplinerange' | 'columnrange' | 'histogram' | 'bellcurve' | 'funnel' | 'pyramid' | 'pareto' | 'radar' | 'polar' | 'windrose' | 'radialbar' | 'waterfall' | 'treemap' | 'line' | 'area' | 'spline' | 'mixed' | 'scatter' | 'column' | 'bar' | 'pie' | 'donut' | 'gauge' | 'bubble';"
+          "declaration": "export type ChartFamily = import('./financial-families.js').NativeFinancialFamily | 'stellar' | 'gantt' | 'fan' | 'regression' | 'flame' | 'violin' | 'dendrogram' | 'parallel' | 'heatmap' | 'venn' | 'wordcloud' | 'pictorial' | 'tilemap' | 'contour' | 'dependencywheel' | 'arcdiagram' | 'chord' | 'bullet' | 'variwide' | 'xrange' | 'timeline' | 'sankey' | 'vector' | 'windbarb' | 'networkgraph' | 'packedbubble' | 'sunburst' | 'treegraph' | 'organization' | 'variablepie' | 'item' | 'polygon' | 'lollipop' | 'dumbbell' | 'columnpyramid' | 'boxplot' | 'errorbar' | 'streamgraph' | 'areaspline' | 'arearange' | 'areasplinerange' | 'columnrange' | 'histogram' | 'bellcurve' | 'funnel' | 'pyramid' | 'pareto' | 'radar' | 'polar' | 'windrose' | 'radialbar' | 'waterfall' | 'treemap' | 'line' | 'area' | 'spline' | 'mixed' | 'scatter' | 'column' | 'bar' | 'pie' | 'donut' | 'gauge' | 'bubble';"
         },
         {
           "name": "ChartHaptics",
@@ -43,6 +43,11 @@
           "declaration": "export type DatumId = Readonly<{\n    seriesId: string;\n    pointId: string;\n}>;"
         },
         {
+          "name": "editNativeNetworkNode",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function editNativeNetworkNode(data: NativeNetworkgraphData, id: DatumId, position: Position | null): EditResult<NativeNetworkgraphData>;"
+        },
+        {
           "name": "HAPTIC_ENVIRONMENT",
           "kind": "VariableDeclaration",
           "declaration": "HAPTIC_ENVIRONMENT: InjectionToken<NativeHapticEnvironment>"
@@ -63,6 +68,11 @@
           "declaration": "export type LegendPosition = 'top' | 'bottom' | 'left' | 'right';"
         },
         {
+          "name": "NativeAdditionalValueAxisOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NativeAdditionalValueAxisOptions {\n    readonly id: string;\n    readonly title?: string;\n    readonly unit?: string;\n    readonly visible?: boolean;\n}"
+        },
+        {
           "name": "NativeAnimationOptions",
           "kind": "InterfaceDeclaration",
           "declaration": "export interface NativeAnimationOptions {\n    readonly enabled?: boolean;\n    readonly durationMs?: number;\n    readonly revision?: number;\n}"
@@ -75,7 +85,7 @@
         {
           "name": "NativeAppearanceOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NativeAppearanceOptions<F extends ChartFamily = ChartFamily> {\n    readonly opacity?: F extends \"heatmap\" | \"tilemap\" ? number : never;\n    readonly waterfall?: F extends \"waterfall\" ? NativeWaterfallAppearance : never;\n    readonly locale?: \"es\" | \"en\";\n    readonly theme?: \"light\" | \"dark\" | \"system\";\n    readonly title?: NativeTextStyleOptions;\n    readonly subtitle?: NativeTextStyleOptions;\n    readonly plotHeight?: number;\n    readonly minPlotWidth?: F extends \"fan\" | \"regression\" | \"flame\" | \"violin\" | \"parallel\" | \"heatmap\" | \"pictorial\" | \"contour\" | \"arcdiagram\" | \"bullet\" | \"variwide\" | \"xrange\" | \"timeline\" | \"vector\" | \"windbarb\" | \"polygon\" | \"lollipop\" | \"dumbbell\" | \"columnpyramid\" | \"boxplot\" | \"errorbar\" | \"arearange\" | \"areasplinerange\" | \"columnrange\" | \"histogram\" | \"bellcurve\" | \"pareto\" | \"waterfall\" | \"line\" | \"area\" | \"streamgraph\" | \"areaspline\" | \"spline\" | \"mixed\" | \"scatter\" | \"column\" | \"bar\" | \"bubble\" ? number : never;\n    readonly lineWidth?: F extends \"fan\" | \"regression\" | \"violin\" | \"dendrogram\" | \"parallel\" | \"contour\" | \"pareto\" | \"radar\" | \"line\" | \"area\" | \"areaspline\" | \"spline\" | \"mixed\" ? number : never;\n    readonly markers?: F extends \"fan\" | \"regression\" | \"pareto\" | \"radar\" | \"line\" | \"area\" | \"areaspline\" | \"spline\" | \"mixed\" ? NativeMarkersOptions : never;\n    readonly dataLabels?: F extends \"parallel\" | \"wordcloud\" | \"pictorial\" | \"tilemap\" | \"gauge\" ? never : boolean;\n    readonly dataLabelLayout?: F extends typeof fixedDataLabelFamilies[number] ? never : NativeLabelLayout;\n    readonly axisLabelLayout?: F extends ChartFamily ? typeof chartCapabilities[F][\"axes\"] extends \"cartesian\" ? NativeLabelLayout : never : never;\n    readonly series?: F extends \"heatmap\" | \"tilemap\" ? never : readonly NativeSeriesAppearance<F>[];\n    readonly points?: F extends \"waterfall\" | \"line\" | \"area\" | \"areaspline\" | \"spline\" | \"mixed\" | \"scatter\" | \"column\" | \"bar\" | \"bubble\" ? readonly NativePointAppearance[] : never;\n}"
+          "declaration": "export interface NativeAppearanceOptions<F extends ChartFamily = ChartFamily> {\n    readonly opacity?: F extends \"heatmap\" | \"tilemap\" ? number : never;\n    readonly waterfall?: F extends \"waterfall\" ? NativeWaterfallAppearance : never;\n    readonly locale?: \"es\" | \"en\";\n    readonly theme?: \"light\" | \"dark\" | \"system\";\n    readonly title?: NativeTextStyleOptions;\n    readonly subtitle?: NativeTextStyleOptions;\n    readonly plotHeight?: number;\n    readonly minPlotWidth?: F extends \"fan\" | \"regression\" | \"flame\" | \"violin\" | \"parallel\" | \"heatmap\" | \"pictorial\" | \"contour\" | \"arcdiagram\" | \"bullet\" | \"variwide\" | \"xrange\" | \"timeline\" | \"vector\" | \"windbarb\" | \"polygon\" | \"lollipop\" | \"dumbbell\" | \"columnpyramid\" | \"boxplot\" | \"errorbar\" | \"arearange\" | \"areasplinerange\" | \"columnrange\" | \"histogram\" | \"bellcurve\" | \"pareto\" | \"waterfall\" | \"line\" | \"area\" | \"streamgraph\" | \"areaspline\" | \"spline\" | \"mixed\" | \"scatter\" | \"column\" | \"bar\" | \"bubble\" ? number : never;\n    readonly lineWidth?: F extends \"fan\" | \"regression\" | \"violin\" | \"dendrogram\" | \"parallel\" | \"contour\" | \"pareto\" | \"radar\" | \"line\" | \"area\" | \"areaspline\" | \"spline\" | \"mixed\" ? number : never;\n    readonly markers?: F extends \"fan\" | \"regression\" | \"pareto\" | \"radar\" | \"line\" | \"area\" | \"areaspline\" | \"spline\" | \"mixed\" ? NativeMarkersOptions : never;\n    readonly dataLabels?: F extends \"parallel\" | \"wordcloud\" | \"pictorial\" | \"tilemap\" | \"gauge\" ? never : boolean;\n    readonly dataLabelLayout?: F extends typeof fixedDataLabelFamilies[number] ? never : NativeLabelLayout;\n    readonly xAxisLabelRotation?: F extends \"column\" ? number : never;\n    readonly dataLabelRotation?: F extends \"column\" ? number : never;\n    readonly axisLabelLayout?: F extends ChartFamily ? typeof chartCapabilities[F][\"axes\"] extends \"cartesian\" ? NativeLabelLayout : never : never;\n    readonly series?: F extends \"heatmap\" | \"tilemap\" ? never : readonly NativeSeriesAppearance<F>[];\n    readonly points?: F extends \"flags\" ? readonly import(\"../library/contracts.js\").NativeFlagAppearance[] : F extends \"waterfall\" | \"line\" | \"area\" | \"areaspline\" | \"spline\" | \"mixed\" | \"scatter\" | \"column\" | \"bar\" | \"bubble\" ? readonly NativePointAppearance[] : never;\n}"
         },
         {
           "name": "NativeArcDiagramData",
@@ -173,9 +183,19 @@
           "declaration": "export interface NativeBulletLayoutOptions extends ComparisonLayoutBoundary {\n    readonly orientation?: \"horizontal\" | \"vertical\";\n    readonly pointPadding?: number;\n    readonly bands?: readonly PlanBulletBand[];\n    readonly stacking?: never;\n    readonly stackLabels?: never;\n}"
         },
         {
+          "name": "NativeCandleLayoutOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NativeCandleLayoutOptions {\n    readonly candleWidth?: number;\n    readonly maxCandleWidth?: number;\n    readonly candleWidthBy?: \"equal\" | \"volume\";\n}"
+        },
+        {
           "name": "NativeCandlestickData",
           "kind": "TypeAliasDeclaration",
           "declaration": "export type NativeCandlestickData = Extract<NativeFinancialData, {\n    type: 'candlestick';\n}>;"
+        },
+        {
+          "name": "NativeCartesianOrientationOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NativeCartesianOrientationOptions {\n    readonly orientation?: \"horizontal\" | \"vertical\";\n}"
         },
         {
           "name": "NativeCategoryLabel",
@@ -392,6 +412,24 @@
               "type": "import(\"@angular/core\").InputSignal<boolean>"
             },
             {
+              "name": "additionalAxes",
+              "alias": "additionalAxes",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<readonly import(\"./composition-options.js\").NativeAdditionalValueAxisOptions[] | undefined>"
+            },
+            {
+              "name": "xAxisLabelRotation",
+              "alias": "xAxisLabelRotation",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "dataLabelRotation",
+              "alias": "dataLabelRotation",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
               "name": "dataLabelLayout",
               "alias": "dataLabelLayout",
               "required": false,
@@ -514,7 +552,7 @@
         {
           "name": "NativeChartData",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type NativeChartData = NativeFanData | NativeRegressionData | NativeFlameData | NativeViolinData | NativeDendrogramData | NativeParallelData | NativeWindRoseData | NativeRadialBarData | NativeHeatmapData | NativeVennData | NativeWordCloudData | NativePictorialData | NativeTilemapData | NativeContourData | NativeDependencyWheelData | NativeChordData | NativeArcDiagramData | NativeBulletData | NativeVariwideData | NativeXRangeData | NativeTimelineData | NativeGanttData | NativeSankeyData | NativePackedBubbleData | NativeSunburstData | NativeVariablePieData | NativeItemData | NativeLollipopData | NativeDumbbellData | NativeBoxplotData | NativeErrorbarData | DataDefinition<Exclude<PlanSpec, {\n    family: 'fan' | 'regression' | 'flame' | 'violin' | 'dendrogram' | 'parallel' | 'windrose' | 'radialbar' | 'heatmap' | 'venn' | 'wordcloud' | 'pictorial' | 'tilemap' | 'contour' | 'dependencywheel' | 'arcdiagram' | 'chord' | 'bullet' | 'variwide' | 'xrange' | 'timeline' | 'sankey' | 'packedbubble' | 'sunburst' | 'variablepie' | 'item' | 'lollipop' | 'dumbbell' | 'boxplot' | 'errorbar' | 'funnel' | 'pyramid' | 'treemap' | 'waterfall';\n}>> | NativeFunnelData | NativePyramidData | NativeTreemapData | NativeWaterfallData;"
+          "declaration": "export type NativeChartData = NativeStellarData | NativeFanData | NativeRegressionData | NativeFlameData | NativeViolinData | NativeDendrogramData | NativeParallelData | NativeWindRoseData | NativeRadialBarData | NativeHeatmapData | NativeVennData | NativeWordCloudData | NativePictorialData | NativeTilemapData | NativeContourData | NativeDependencyWheelData | NativeChordData | NativeArcDiagramData | NativeBulletData | NativeVariwideData | NativeXRangeData | NativeTimelineData | NativeGanttData | NativeSankeyData | NativePackedBubbleData | NativeSunburstData | NativeVariablePieData | NativeItemData | NativeLollipopData | NativeDumbbellData | NativeBoxplotData | NativeErrorbarData | DataDefinition<Omit<PlanRadarSpec, 'polarGrid' | 'gapRatio' | 'polarBubbleRadii'>> | DataDefinition<Exclude<PlanSpec, {\n    family: 'stellar' | 'radar' | 'fan' | 'regression' | 'flame' | 'violin' | 'dendrogram' | 'parallel' | 'windrose' | 'radialbar' | 'heatmap' | 'venn' | 'wordcloud' | 'pictorial' | 'tilemap' | 'contour' | 'dependencywheel' | 'arcdiagram' | 'chord' | 'bullet' | 'variwide' | 'xrange' | 'timeline' | 'sankey' | 'packedbubble' | 'sunburst' | 'variablepie' | 'item' | 'lollipop' | 'dumbbell' | 'boxplot' | 'errorbar' | 'funnel' | 'pyramid' | 'treemap' | 'waterfall';\n}>> | NativeFunnelData | NativePyramidData | NativeTreemapData | NativeWaterfallData;"
         },
         {
           "name": "NativeChartDataLabelContext",
@@ -654,7 +692,7 @@
         {
           "name": "NativeChartOptionGroups",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NativeChartOptionGroups<F extends ChartFamily = ChartFamily> {\n    readonly rendering?: NativeRenderingOptions;\n    readonly title?: string;\n    readonly subtitle?: string;\n    readonly format?: F extends \"flame\" | \"violin\" | \"dendrogram\" | \"parallel\" | \"gauge\" | \"vector\" | \"windbarb\" ? never : F extends \"mixed\" ? NativeMixedFormatOptions : NativeFormatOptions;\n    readonly axes?: F extends \"mixed\" ? NativeMixedAxesOptions : F extends \"flame\" ? NativeFlameAxesOptions : F extends \"violin\" ? NativeViolinAxesOptions : F extends \"dendrogram\" ? NativeDendrogramAxesOptions : F extends \"parallel\" ? NativeParallelAxesOptions : F extends \"heatmap\" ? NativeHeatmapAxesOptions : F extends \"pictorial\" ? NativePictorialAxesOptions : F extends \"fan\" | \"regression\" | \"contour\" | \"bullet\" | \"variwide\" | \"xrange\" | \"timeline\" | \"gantt\" | \"vector\" | \"windbarb\" | \"polygon\" | \"lollipop\" | \"dumbbell\" | \"columnpyramid\" | \"boxplot\" | \"errorbar\" | \"arearange\" | \"areasplinerange\" | \"columnrange\" | \"histogram\" | \"bellcurve\" | \"pareto\" | \"radar\" | \"polar\" | \"windrose\" | \"waterfall\" | \"line\" | \"area\" | \"streamgraph\" | \"areaspline\" | \"spline\" | \"mixed\" | \"scatter\" | \"column\" | \"bar\" | \"bubble\" | NativeFinancialFamily ? NativeAxesOptions<F> : never;\n    readonly legend?: F extends \"flame\" | \"dendrogram\" | \"heatmap\" | \"gauge\" | \"treemap\" | \"gantt\" ? never : NativeLegendOptions;\n    readonly tooltip?: NativeTooltipOptions<F>;\n    readonly animation?: NativeAnimationOptions;\n    readonly interaction?: NativeInteractionOptions;\n    readonly colorAxis?: F extends \"heatmap\" ? NativeHeatmapColorAxisOptions : F extends \"tilemap\" ? NativeTilemapColorAxisOptions : never;\n    readonly layout?: F extends \"pie\" ? NativePieLayoutOptions : F extends \"donut\" ? NativeDonutLayoutOptions : F extends \"gauge\" ? NativeGaugeLayoutOptions : F extends \"flame\" ? NativeFlameLayoutOptions : F extends \"violin\" ? NativeViolinLayoutOptions : F extends \"dendrogram\" ? NativeDendrogramLayoutOptions : F extends \"parallel\" ? NativeParallelLayoutOptions : F extends \"windrose\" ? NativeWindRoseLayoutOptions : F extends \"radialbar\" ? NativeRadialBarLayoutOptions : F extends \"heatmap\" ? NativeHeatmapLayoutOptions : F extends \"venn\" ? NativeVennLayoutOptions : F extends \"wordcloud\" ? NativeWordCloudLayoutOptions : F extends \"pictorial\" ? NativePictorialLayoutOptions : F extends \"tilemap\" ? NativeTilemapLayoutOptions : F extends \"contour\" ? NativeContourLayoutOptions : F extends \"dependencywheel\" | \"chord\" ? NativeRadialRelationshipLayoutOptions : F extends \"arcdiagram\" ? NativeArcDiagramLayoutOptions : F extends \"bullet\" ? NativeBulletLayoutOptions : F extends \"variwide\" ? NativeVariwideLayoutOptions : F extends \"xrange\" ? NativeXRangeLayoutOptions : F extends \"timeline\" ? NativeTimelineLayoutOptions : F extends \"gantt\" ? NativeGanttLayoutOptions : F extends \"sankey\" ? NativeSankeyLayoutOptions : F extends \"treegraph\" | \"organization\" ? NativeHierarchyLayoutOptions : F extends \"packedbubble\" ? NativeUnstackedLayoutOptions & Readonly<{\n        splitSeries?: boolean;\n    }> : F extends \"variablepie\" ? NativeVariablePieLayoutOptions : F extends \"item\" ? NativeItemLayoutOptions : F extends \"lollipop\" | \"dumbbell\" ? NativeMarkerGlyphLayoutOptions : F extends \"boxplot\" ? NativeBoxplotLayoutOptions : F extends \"errorbar\" ? NativeErrorbarLayoutOptions : F extends \"funnel\" ? NativeFunnelLayoutOptions : F extends \"pyramid\" ? NativePyramidLayoutOptions : F extends \"column\" | \"bar\" ? NativeLayoutOptions | NativeGroupedStackLayoutOptions : F extends \"area\" | \"areaspline\" ? NativeLayoutOptions : never;\n    readonly viewport?: F extends \"fan\" | \"regression\" | \"flame\" | \"contour\" | \"variwide\" | \"xrange\" | \"timeline\" | \"gantt\" | \"sankey\" | \"vector\" | \"windbarb\" | \"packedbubble\" | \"networkgraph\" | \"treegraph\" | \"organization\" | \"polygon\" | \"lollipop\" | \"dumbbell\" | \"columnpyramid\" | \"boxplot\" | \"errorbar\" | \"arearange\" | \"areasplinerange\" | \"columnrange\" | \"pareto\" | \"waterfall\" | \"line\" | \"area\" | \"streamgraph\" | \"areaspline\" | \"spline\" | \"mixed\" | \"scatter\" | \"column\" | \"bar\" | \"bubble\" | NativeFinancialFamily ? NativeViewportOptions<F> : never;\n    readonly appearance?: NativeAppearanceOptions<F>;\n}"
+          "declaration": "export interface NativeChartOptionGroups<F extends ChartFamily = ChartFamily> {\n    readonly rendering?: NativeRenderingOptions;\n    readonly title?: string;\n    readonly subtitle?: string;\n    readonly format?: F extends \"flame\" | \"violin\" | \"dendrogram\" | \"parallel\" | \"gauge\" | \"vector\" | \"windbarb\" ? never : F extends \"mixed\" ? NativeMixedFormatOptions : NativeFormatOptions;\n    readonly axes?: F extends \"stellar\" ? NativeStellarAxesOptions : F extends \"mixed\" ? NativeMixedAxesOptions : F extends \"flame\" ? NativeFlameAxesOptions : F extends \"violin\" ? NativeViolinAxesOptions : F extends \"dendrogram\" ? NativeDendrogramAxesOptions : F extends \"parallel\" ? NativeParallelAxesOptions : F extends \"heatmap\" ? NativeHeatmapAxesOptions : F extends \"pictorial\" ? NativePictorialAxesOptions : F extends \"fan\" | \"regression\" | \"contour\" | \"bullet\" | \"variwide\" | \"xrange\" | \"timeline\" | \"gantt\" | \"vector\" | \"windbarb\" | \"polygon\" | \"lollipop\" | \"dumbbell\" | \"columnpyramid\" | \"boxplot\" | \"errorbar\" | \"arearange\" | \"areasplinerange\" | \"columnrange\" | \"histogram\" | \"bellcurve\" | \"pareto\" | \"radar\" | \"polar\" | \"windrose\" | \"waterfall\" | \"line\" | \"area\" | \"streamgraph\" | \"areaspline\" | \"spline\" | \"mixed\" | \"scatter\" | \"column\" | \"bar\" | \"bubble\" | NativeFinancialFamily ? NativeAxesOptions<F> : never;\n    readonly legend?: F extends \"flame\" | \"dendrogram\" | \"heatmap\" | \"gauge\" | \"treemap\" | \"gantt\" ? never : NativeLegendOptions;\n    readonly tooltip?: NativeTooltipOptions<F>;\n    readonly animation?: NativeAnimationOptions;\n    readonly interaction?: NativeInteractionOptions;\n    readonly colorAxis?: F extends \"stellar\" ? NativeStellarColorAxisOptions : F extends \"heatmap\" ? NativeHeatmapColorAxisOptions : F extends \"tilemap\" ? NativeTilemapColorAxisOptions : never;\n    readonly layout?: F extends \"candlestick\" | \"hollowcandlestick\" | \"heikinashi\" ? NativeCandleLayoutOptions : F extends \"networkgraph\" ? NativeNetworkLayoutOptions : F extends \"radar\" ? NativeRadarLayoutOptions : F extends \"stellar\" ? NativeStellarLayoutOptions : F extends \"pie\" ? NativePieLayoutOptions : F extends \"donut\" ? NativeDonutLayoutOptions : F extends \"gauge\" ? NativeGaugeLayoutOptions : F extends \"flame\" ? NativeFlameLayoutOptions : F extends \"violin\" ? NativeViolinLayoutOptions : F extends \"dendrogram\" ? NativeDendrogramLayoutOptions : F extends \"parallel\" ? NativeParallelLayoutOptions : F extends \"windrose\" ? NativeWindRoseLayoutOptions : F extends \"radialbar\" ? NativeRadialBarLayoutOptions : F extends \"heatmap\" ? NativeHeatmapLayoutOptions : F extends \"venn\" ? NativeVennLayoutOptions : F extends \"wordcloud\" ? NativeWordCloudLayoutOptions : F extends \"pictorial\" ? NativePictorialLayoutOptions : F extends \"tilemap\" ? NativeTilemapLayoutOptions : F extends \"contour\" ? NativeContourLayoutOptions : F extends \"dependencywheel\" | \"chord\" ? NativeRadialRelationshipLayoutOptions : F extends \"arcdiagram\" ? NativeArcDiagramLayoutOptions : F extends \"bullet\" ? NativeBulletLayoutOptions : F extends \"variwide\" ? NativeVariwideLayoutOptions : F extends \"xrange\" ? NativeXRangeLayoutOptions : F extends \"timeline\" ? NativeTimelineLayoutOptions : F extends \"gantt\" ? NativeGanttLayoutOptions : F extends \"sankey\" ? NativeSankeyLayoutOptions : F extends \"organization\" ? NativeOrganizationLayoutOptions : F extends \"treegraph\" ? NativeHierarchyLayoutOptions : F extends \"packedbubble\" ? NativeUnstackedLayoutOptions & Readonly<{\n        splitSeries?: boolean;\n    }> : F extends \"variablepie\" ? NativeVariablePieLayoutOptions : F extends \"item\" ? NativeItemLayoutOptions : F extends \"lollipop\" | \"dumbbell\" ? NativeMarkerGlyphLayoutOptions : F extends \"boxplot\" ? NativeBoxplotLayoutOptions : F extends \"errorbar\" ? NativeErrorbarLayoutOptions : F extends \"funnel\" ? NativeFunnelLayoutOptions : F extends \"pyramid\" ? NativePyramidLayoutOptions : F extends \"column\" | \"bar\" ? NativeLayoutOptions | NativeGroupedStackLayoutOptions : F extends \"area\" | \"areaspline\" ? NativeLayoutOptions & NativeCartesianOrientationOptions : F extends \"line\" | \"spline\" | \"arearange\" | \"areasplinerange\" | \"columnrange\" | \"mixed\" ? NativeCartesianOrientationOptions : never;\n    readonly viewport?: F extends \"fan\" | \"regression\" | \"flame\" | \"contour\" | \"variwide\" | \"xrange\" | \"timeline\" | \"gantt\" | \"sankey\" | \"vector\" | \"windbarb\" | \"packedbubble\" | \"networkgraph\" | \"treegraph\" | \"organization\" | \"polygon\" | \"lollipop\" | \"dumbbell\" | \"columnpyramid\" | \"boxplot\" | \"errorbar\" | \"arearange\" | \"areasplinerange\" | \"columnrange\" | \"pareto\" | \"waterfall\" | \"line\" | \"area\" | \"streamgraph\" | \"areaspline\" | \"spline\" | \"mixed\" | \"scatter\" | \"column\" | \"bar\" | \"bubble\" | NativeFinancialFamily ? NativeViewportOptions<F> : never;\n    readonly appearance?: NativeAppearanceOptions<F>;\n}"
         },
         {
           "name": "NativeChartOptions",
@@ -802,7 +840,7 @@
         {
           "name": "NativeChartType",
           "kind": "EnumDeclaration",
-          "declaration": "export declare enum NativeChartType {\n    Line = \"line\",\n    Spline = \"spline\",\n    Area = \"area\",\n    AreaSpline = \"areaspline\",\n    AreaRange = \"arearange\",\n    AreaSplineRange = \"areasplinerange\",\n    Streamgraph = \"streamgraph\",\n    Fan = \"fan\",\n    Column = \"column\",\n    ColumnRange = \"columnrange\",\n    Variwide = \"variwide\",\n    Lollipop = \"lollipop\",\n    Dumbbell = \"dumbbell\",\n    ColumnPyramid = \"columnpyramid\",\n    Waterfall = \"waterfall\",\n    Pie = \"pie\",\n    Donut = \"donut\",\n    VariablePie = \"variablepie\",\n    Item = \"item\",\n    Scatter = \"scatter\",\n    Bubble = \"bubble\",\n    PackedBubble = \"packedbubble\",\n    Polygon = \"polygon\",\n    Mixed = \"mixed\",\n    Pareto = \"pareto\",\n    Regression = \"regression\",\n    Gauge = \"gauge\",\n    Bullet = \"bullet\",\n    RadialBar = \"radialbar\",\n    Heatmap = \"heatmap\",\n    Tilemap = \"tilemap\",\n    Contour = \"contour\",\n    Treemap = \"treemap\",\n    Dendrogram = \"dendrogram\",\n    Organization = \"organization\",\n    TreeGraph = \"treegraph\",\n    NetworkGraph = \"networkgraph\",\n    Sankey = \"sankey\",\n    Sunburst = \"sunburst\",\n    Histogram = \"histogram\",\n    BellCurve = \"bellcurve\",\n    BoxPlot = \"boxplot\",\n    ErrorBar = \"errorbar\",\n    Violin = \"violin\",\n    Radar = \"radar\",\n    Polar = \"polar\",\n    WindRose = \"windrose\",\n    XRange = \"xrange\",\n    Timeline = \"timeline\",\n    Gantt = \"gantt\",\n    Candlestick = \"candlestick\",\n    Ohlc = \"ohlc\",\n    VolumeByPrice = \"vbp\",\n    Hlc = \"hlc\",\n    Flags = \"flags\",\n    HeikinAshi = \"heikinashi\",\n    HollowCandlestick = \"hollowcandlestick\",\n    Renko = \"renko\",\n    PointAndFigure = \"pointandfigure\",\n    Abands = \"abands\",\n    Ad = \"ad\",\n    Ao = \"ao\",\n    Apo = \"apo\",\n    Aroon = \"aroon\",\n    AroonOscillator = \"aroonoscillator\",\n    Atr = \"atr\",\n    BollingerBands = \"bb\",\n    Cci = \"cci\",\n    Chaikin = \"chaikin\",\n    Cmf = \"cmf\",\n    Cmo = \"cmo\",\n    Dema = \"dema\",\n    DisparityIndex = \"disparityindex\",\n    Dmi = \"dmi\",\n    Dpo = \"dpo\",\n    Ema = \"ema\",\n    Ichimoku = \"ikh\",\n    KeltnerChannels = \"keltnerchannels\",\n    Klinger = \"klinger\",\n    LinearRegression = \"linearregression\",\n    LinearRegressionAngle = \"linearregressionangle\",\n    LinearRegressionIntercept = \"linearregressionintercept\",\n    LinearRegressionSlope = \"linearregressionslope\",\n    Macd = \"macd\",\n    Mfi = \"mfi\",\n    Momentum = \"momentum\",\n    Natr = \"natr\",\n    Obv = \"obv\",\n    PriceChannel = \"pc\",\n    PivotPoints = \"pivotpoints\",\n    Ppo = \"ppo\",\n    PriceEnvelopes = \"priceenvelopes\",\n    Psar = \"psar\",\n    Roc = \"roc\",\n    Rsi = \"rsi\",\n    SlowStochastic = \"slowstochastic\",\n    Sma = \"sma\",\n    Stochastic = \"stochastic\",\n    Supertrend = \"supertrend\",\n    Tema = \"tema\",\n    Trendline = \"trendline\",\n    Trix = \"trix\",\n    Vwap = \"vwap\",\n    WilliamsR = \"williamsr\",\n    Wma = \"wma\",\n    Zigzag = \"zigzag\",\n    Flame = \"flame\",\n    DependencyWheel = \"dependencywheel\",\n    ArcDiagram = \"arcdiagram\",\n    Chord = \"chord\",\n    Funnel = \"funnel\",\n    Pyramid = \"pyramid\",\n    Parallel = \"parallel\",\n    Vector = \"vector\",\n    WindBarb = \"windbarb\",\n    Venn = \"venn\",\n    WordCloud = \"wordcloud\",\n    Pictorial = \"pictorial\"\n}"
+          "declaration": "export declare enum NativeChartType {\n    Line = \"line\",\n    Spline = \"spline\",\n    Area = \"area\",\n    AreaSpline = \"areaspline\",\n    AreaRange = \"arearange\",\n    AreaSplineRange = \"areasplinerange\",\n    Streamgraph = \"streamgraph\",\n    Fan = \"fan\",\n    Column = \"column\",\n    ColumnRange = \"columnrange\",\n    Variwide = \"variwide\",\n    Lollipop = \"lollipop\",\n    Dumbbell = \"dumbbell\",\n    ColumnPyramid = \"columnpyramid\",\n    Waterfall = \"waterfall\",\n    Pie = \"pie\",\n    Donut = \"donut\",\n    VariablePie = \"variablepie\",\n    Item = \"item\",\n    Scatter = \"scatter\",\n    Bubble = \"bubble\",\n    PackedBubble = \"packedbubble\",\n    Polygon = \"polygon\",\n    Mixed = \"mixed\",\n    Pareto = \"pareto\",\n    Regression = \"regression\",\n    Gauge = \"gauge\",\n    Bullet = \"bullet\",\n    RadialBar = \"radialbar\",\n    Heatmap = \"heatmap\",\n    Tilemap = \"tilemap\",\n    Contour = \"contour\",\n    Treemap = \"treemap\",\n    Dendrogram = \"dendrogram\",\n    Organization = \"organization\",\n    TreeGraph = \"treegraph\",\n    NetworkGraph = \"networkgraph\",\n    Sankey = \"sankey\",\n    Sunburst = \"sunburst\",\n    Histogram = \"histogram\",\n    BellCurve = \"bellcurve\",\n    BoxPlot = \"boxplot\",\n    ErrorBar = \"errorbar\",\n    Violin = \"violin\",\n    Stellar = \"stellar\",\n    Radar = \"radar\",\n    Polar = \"polar\",\n    WindRose = \"windrose\",\n    XRange = \"xrange\",\n    Timeline = \"timeline\",\n    Gantt = \"gantt\",\n    Candlestick = \"candlestick\",\n    Ohlc = \"ohlc\",\n    VolumeByPrice = \"vbp\",\n    Hlc = \"hlc\",\n    Flags = \"flags\",\n    HeikinAshi = \"heikinashi\",\n    HollowCandlestick = \"hollowcandlestick\",\n    Renko = \"renko\",\n    PointAndFigure = \"pointandfigure\",\n    Abands = \"abands\",\n    Ad = \"ad\",\n    Ao = \"ao\",\n    Apo = \"apo\",\n    Aroon = \"aroon\",\n    AroonOscillator = \"aroonoscillator\",\n    Atr = \"atr\",\n    BollingerBands = \"bb\",\n    Cci = \"cci\",\n    Chaikin = \"chaikin\",\n    Cmf = \"cmf\",\n    Cmo = \"cmo\",\n    Dema = \"dema\",\n    DisparityIndex = \"disparityindex\",\n    Dmi = \"dmi\",\n    Dpo = \"dpo\",\n    Ema = \"ema\",\n    Ichimoku = \"ikh\",\n    KeltnerChannels = \"keltnerchannels\",\n    Klinger = \"klinger\",\n    LinearRegression = \"linearregression\",\n    LinearRegressionAngle = \"linearregressionangle\",\n    LinearRegressionIntercept = \"linearregressionintercept\",\n    LinearRegressionSlope = \"linearregressionslope\",\n    Macd = \"macd\",\n    Mfi = \"mfi\",\n    Momentum = \"momentum\",\n    Natr = \"natr\",\n    Obv = \"obv\",\n    PriceChannel = \"pc\",\n    PivotPoints = \"pivotpoints\",\n    Ppo = \"ppo\",\n    PriceEnvelopes = \"priceenvelopes\",\n    Psar = \"psar\",\n    Roc = \"roc\",\n    Rsi = \"rsi\",\n    SlowStochastic = \"slowstochastic\",\n    Sma = \"sma\",\n    Stochastic = \"stochastic\",\n    Supertrend = \"supertrend\",\n    Tema = \"tema\",\n    Trendline = \"trendline\",\n    Trix = \"trix\",\n    Vwap = \"vwap\",\n    WilliamsR = \"williamsr\",\n    Wma = \"wma\",\n    Zigzag = \"zigzag\",\n    Flame = \"flame\",\n    DependencyWheel = \"dependencywheel\",\n    ArcDiagram = \"arcdiagram\",\n    Chord = \"chord\",\n    Funnel = \"funnel\",\n    Pyramid = \"pyramid\",\n    Parallel = \"parallel\",\n    Vector = \"vector\",\n    WindBarb = \"windbarb\",\n    Venn = \"venn\",\n    WordCloud = \"wordcloud\",\n    Pictorial = \"pictorial\"\n}"
         },
         {
           "name": "NativeChordData",
@@ -1065,6 +1103,16 @@
           "declaration": "export type NativeFinancialPriceData<F extends NativeFinancialPrice = NativeFinancialPrice> = Extract<NativeFinancialData, {\n    type: F;\n}>;"
         },
         {
+          "name": "NativeFlagAppearance",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NativeFlagAppearance extends NativePointAppearance {\n    readonly flagShape?: NativeFlagShape;\n}"
+        },
+        {
+          "name": "NativeFlagShape",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NativeFlagShape = 'square' | 'circle' | 'flag';"
+        },
+        {
           "name": "NativeFlameAxesOptions",
           "kind": "InterfaceDeclaration",
           "declaration": "export interface NativeFlameAxesOptions {\n    readonly x?: NativeAxisOptions<number>;\n    readonly y?: Omit<NativeAxisOptions, \"referenceLines\"> & Readonly<{\n        referenceLines?: never;\n    }>;\n    readonly grid?: boolean;\n}"
@@ -1282,7 +1330,7 @@
         {
           "name": "NativeMixedAxesOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NativeMixedAxesOptions extends NativeAxesOptions<\"mixed\"> {\n    readonly secondaryY?: NativeAxisOptions<number, true>;\n}"
+          "declaration": "export interface NativeMixedAxesOptions extends NativeAxesOptions<\"mixed\"> {\n    readonly secondaryY?: NativeAxisOptions<number, true>;\n    readonly additionalY?: readonly NativeAdditionalValueAxisOptions[];\n}"
         },
         {
           "name": "NativeMixedData",
@@ -1340,6 +1388,11 @@
           "declaration": "export type NativeNetworkgraphData = DataDefinition<PlanNetworkgraphSpec>;"
         },
         {
+          "name": "NativeNetworkLayoutOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NativeNetworkLayoutOptions {\n    readonly networkIterations?: number;\n}"
+        },
+        {
           "name": "NativeNumericWindow",
           "kind": "TypeAliasDeclaration",
           "declaration": "export type NativeNumericWindow = readonly [\n    number,\n    number\n];"
@@ -1353,6 +1406,11 @@
           "name": "NativeOrganizationData",
           "kind": "TypeAliasDeclaration",
           "declaration": "export type NativeOrganizationData = DataDefinition<PlanOrganizationSpec>;"
+        },
+        {
+          "name": "NativeOrganizationLayoutOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NativeOrganizationLayoutOptions extends NativeHierarchyLayoutOptions {\n    readonly organizationChildren?: \"row\" | \"hanging\";\n}"
         },
         {
           "name": "NativePackedBubbleData",
@@ -1485,6 +1543,11 @@
           "declaration": "export type NativeRadarData = Extract<NativeChartData, {\n    type: 'radar';\n}>;"
         },
         {
+          "name": "NativeRadarLayoutOptions",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NativeRadarLayoutOptions = Pick<PlanRadarSpec, 'polarGrid' | 'gapRatio' | 'polarBubbleRadii'>;"
+        },
+        {
           "name": "NativeRadarSeries",
           "kind": "TypeAliasDeclaration",
           "declaration": "export type NativeRadarSeries = NativeRadarData['series'][number];"
@@ -1582,7 +1645,7 @@
         {
           "name": "NativeScene",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NativeScene extends ComparisonFields {\n    readonly circular?: NativeCircularFrame;\n    readonly radialSummary?: NativeRadialSummary;\n    readonly stackGroups?: NativeStackGroupsLayout;\n    readonly mixedRanges?: NativeMixedRangesLayout;\n    readonly mixedAxes?: NativeMixedAxesLayout;\n    readonly secondaryUnit?: string;\n    readonly fan?: NativeFanLayout;\n    readonly regression?: NativeRegressionLayout;\n    readonly flame?: NativeFlameLayout;\n    readonly violin?: NativeViolinLayout;\n    readonly dendrogram?: NativeDendrogramLayout;\n    readonly parallel?: NativeParallelLayout;\n    readonly heatmap?: NativeHeatmapGeometry;\n    readonly venn?: NativeVennGeometry;\n    readonly wordcloud?: import(\"./wordcloud-scene.js\").NativeWordCloudGeometry;\n    readonly pictorial?: NativePictorialGeometry;\n    readonly tilemap?: NativeTilemapGeometry;\n    readonly contour?: PlanContourLayout;\n    readonly intervals?: readonly NativeIntervalSummary[];\n    readonly events?: readonly NativeEventSummary[];\n    readonly gantt?: import(\"./gantt-scene.js\").NativeGanttScene;\n    readonly clip?: Readonly<{\n        x: number;\n        y: number;\n        width: number;\n        height: number;\n    }>;\n    readonly distribution?: Readonly<{\n        derived: true;\n        sampleCount: number;\n        mean?: number;\n        sampleStandardDeviation?: number;\n    }>;\n    readonly secondaryGrid?: readonly NativeGridTick[];\n    readonly polarGrid?: Readonly<{\n        cx: number;\n        cy: number;\n        radius: number;\n        rings: readonly Readonly<{\n            radius: number;\n            label: string;\n            path?: string;\n        }>[];\n        spokes: readonly Readonly<{\n            id: string;\n            x: number;\n            y: number;\n            label: string;\n        }>[];\n    }>;\n    readonly schema: \"nc-native-scene/0\";\n    readonly family: ChartFamily;\n    readonly title: string;\n    readonly description: string;\n    readonly unit: string;\n    readonly width: number;\n    readonly height: number;\n    readonly legend?: readonly NativeLegendItem[];\n    readonly series: readonly NativeSeries[];\n    readonly grid: readonly NativeGridTick[];\n    readonly labels: readonly NativeAxisLabel[];\n    readonly yLabels?: readonly NativeCategoryLabel[];\n    readonly observations: readonly Observation[];\n    readonly annotations?: readonly NativeAnnotation[];\n    readonly references?: readonly NativeReference[];\n    readonly referenceBands?: readonly NativeReferenceBand[];\n    readonly points?: readonly NativePointAppearance[];\n}"
+          "declaration": "export interface NativeScene extends ComparisonFields {\n    readonly cartesianOrientation?: \"horizontal\";\n    readonly stellar?: import(\"./stellar-scene.js\").NativeStellarGeometry;\n    readonly circular?: NativeCircularFrame;\n    readonly radialSummary?: NativeRadialSummary;\n    readonly stackGroups?: NativeStackGroupsLayout;\n    readonly mixedRanges?: NativeMixedRangesLayout;\n    readonly mixedAxes?: NativeMixedAxesLayout;\n    readonly secondaryUnit?: string;\n    readonly fan?: NativeFanLayout;\n    readonly regression?: NativeRegressionLayout;\n    readonly flame?: NativeFlameLayout;\n    readonly violin?: NativeViolinLayout;\n    readonly dendrogram?: NativeDendrogramLayout;\n    readonly parallel?: NativeParallelLayout;\n    readonly heatmap?: NativeHeatmapGeometry;\n    readonly venn?: NativeVennGeometry;\n    readonly wordcloud?: import(\"./wordcloud-scene.js\").NativeWordCloudGeometry;\n    readonly pictorial?: NativePictorialGeometry;\n    readonly tilemap?: NativeTilemapGeometry;\n    readonly contour?: PlanContourLayout;\n    readonly intervals?: readonly NativeIntervalSummary[];\n    readonly events?: readonly NativeEventSummary[];\n    readonly gantt?: import(\"./gantt-scene.js\").NativeGanttScene;\n    readonly clip?: Readonly<{\n        x: number;\n        y: number;\n        width: number;\n        height: number;\n    }>;\n    readonly distribution?: Readonly<{\n        derived: true;\n        sampleCount: number;\n        mean?: number;\n        sampleStandardDeviation?: number;\n    }>;\n    readonly secondaryGrid?: readonly NativeGridTick[];\n    readonly additionalYAxes?: readonly import(\"@neural-charts/core/plan\").PlanAdditionalYAxisFrame[];\n    readonly polarGrid?: Readonly<{\n        cx: number;\n        cy: number;\n        radius: number;\n        rings: readonly Readonly<{\n            radius: number;\n            label: string;\n            path?: string;\n        }>[];\n        spokes: readonly Readonly<{\n            id: string;\n            x: number;\n            y: number;\n            label: string;\n        }>[];\n    }>;\n    readonly schema: \"nc-native-scene/0\";\n    readonly family: ChartFamily;\n    readonly title: string;\n    readonly description: string;\n    readonly unit: string;\n    readonly width: number;\n    readonly height: number;\n    readonly legend?: readonly NativeLegendItem[];\n    readonly series: readonly NativeSeries[];\n    readonly grid: readonly NativeGridTick[];\n    readonly labels: readonly NativeAxisLabel[];\n    readonly yLabels?: readonly NativeCategoryLabel[];\n    readonly observations: readonly Observation[];\n    readonly annotations?: readonly NativeAnnotation[];\n    readonly references?: readonly NativeReference[];\n    readonly referenceBands?: readonly NativeReferenceBand[];\n    readonly points?: readonly NativePointAppearance[];\n}"
         },
         {
           "name": "NativeSectorCircularFrame",
@@ -1590,14 +1653,24 @@
           "declaration": "export interface NativeSectorCircularFrame extends NativeCircularGeometry {\n    readonly style: \"sectors\";\n    readonly domain?: never;\n    readonly valueState?: never;\n    readonly needle?: never;\n    readonly ticks?: never;\n}"
         },
         {
+          "name": "NativeSectorGradient",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NativeSectorGradient {\n    readonly type: \"radial\";\n    readonly cx: number;\n    readonly cy: number;\n    readonly radius: number;\n    readonly stops: readonly Readonly<{\n        offset: number;\n        color: string;\n    }>[];\n}"
+        },
+        {
+          "name": "NativeSectorPattern",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NativeSectorPattern = 'diagonal' | 'crosshatch' | 'dots';"
+        },
+        {
           "name": "NativeSeries",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NativeSeries {\n    readonly textGlyphs?: readonly import(\"@neural-charts/core/plan\").PlanWordCloudTextGlyph[];\n    readonly cells?: readonly PlanCellPaint[];\n    readonly id: string;\n    readonly name: string;\n    readonly color: string;\n    readonly path?: string;\n    readonly areaPath?: string;\n    readonly nodePath?: string;\n    readonly fill?: boolean;\n    readonly circles?: readonly NativeCircle[];\n    readonly bars?: readonly NativeBar[];\n    readonly financialParts?: readonly import(\"./financial-scene.js\").NativeFinancialPart[];\n}"
+          "declaration": "export interface NativeSeries {\n    readonly textGlyphs?: readonly import(\"@neural-charts/core/plan\").PlanWordCloudTextGlyph[];\n    readonly cells?: readonly PlanCellPaint[];\n    readonly id: string;\n    readonly name: string;\n    readonly color: string;\n    readonly path?: string;\n    readonly pattern?: import(\"./sector-fill.js\").NativeSectorPattern;\n    readonly fillGradient?: import(\"./sector-fill.js\").NativeSectorGradient;\n    readonly dash?: \"solid\" | \"dashed\" | \"dotted\";\n    readonly marker?: NativeMarkerShape;\n    readonly areaPath?: string;\n    readonly nodePath?: string;\n    readonly fill?: boolean;\n    readonly circles?: readonly NativeCircle[];\n    readonly bars?: readonly NativeBar[];\n    readonly polarColumns?: readonly Readonly<{\n        pointId: string;\n        path: string;\n        strokeOnly?: true;\n    }>[];\n    readonly financialParts?: readonly import(\"./financial-scene.js\").NativeFinancialPart[];\n}"
         },
         {
           "name": "NativeSeriesAppearance",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NativeSeriesAppearance<F extends ChartFamily = ChartFamily> {\n    readonly id: F extends \"gauge\" ? \"reading\" : string;\n    readonly color: string;\n    readonly name?: string;\n}"
+          "declaration": "export interface NativeSeriesAppearance<F extends ChartFamily = ChartFamily> {\n    readonly id: F extends \"gauge\" ? \"reading\" : string;\n    readonly pattern?: F extends \"pie\" | \"donut\" ? import(\"../library/sector-fill.js\").NativeSectorPattern : never;\n    readonly fillGradient?: F extends \"pie\" | \"donut\" ? import(\"../library/sector-fill.js\").NativeSectorGradient : never;\n    readonly dash?: F extends \"line\" | \"area\" | \"areaspline\" | \"spline\" | \"mixed\" ? \"solid\" | \"dashed\" | \"dotted\" : never;\n    readonly marker?: F extends \"line\" | \"area\" | \"areaspline\" | \"spline\" | \"mixed\" ? import(\"../library/contracts.js\").NativeMarkerShape : never;\n    readonly color: string;\n    readonly name?: string;\n}"
         },
         {
           "name": "NativeSolidGaugeFrame",
@@ -1623,6 +1696,41 @@
           "name": "NativeStackGroupsLayout",
           "kind": "InterfaceDeclaration",
           "declaration": "export interface NativeStackGroupsLayout {\n    readonly groups: readonly Readonly<{\n        id: string;\n        label: string;\n        seriesIds: readonly string[];\n    }>[];\n    readonly placement: \"grouped\";\n    readonly stacking: \"sum\" | \"percent\";\n}"
+        },
+        {
+          "name": "NativeStellarAxesOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NativeStellarAxesOptions {\n    readonly grid?: boolean;\n    readonly x?: never;\n    readonly y?: Readonly<{\n        visible?: boolean;\n        referenceLines?: never;\n        title?: never;\n        titleStyle?: never;\n    }>;\n}"
+        },
+        {
+          "name": "NativeStellarBubble",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NativeStellarBubble = PlanStellarBubble;"
+        },
+        {
+          "name": "NativeStellarColorAxisOptions",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NativeStellarColorAxisOptions = NativeTilemapColorAxisOptions;"
+        },
+        {
+          "name": "NativeStellarData",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NativeStellarData {\n    readonly type: \"stellar\";\n    readonly series: readonly NativeStellarSeries[];\n    readonly radialDomain?: readonly [\n        number,\n        number\n    ];\n    readonly family?: never;\n    readonly title?: never;\n    readonly description?: never;\n    readonly stellarLayout?: never;\n    readonly colorAxis?: never;\n}"
+        },
+        {
+          "name": "NativeStellarLayoutOptions",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NativeStellarLayoutOptions = PlanStellarLayout;"
+        },
+        {
+          "name": "NativeStellarSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NativeStellarSeries = PlanStellarSeries extends infer T ? T extends PlanStellarSeries ? Omit<T, 'color'> & Readonly<{\n    color?: never;\n}> : never : never;"
+        },
+        {
+          "name": "NativeStellarSlice",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NativeStellarSlice = PlanStellarSlice;"
         },
         {
           "name": "NativeStreamgraphData",
@@ -1877,7 +1985,7 @@
         {
           "name": "Observation",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type Observation = Readonly<{\n    readonly valueAxis?: 'primary' | 'secondary';\n    readonly fan?: NativeFanValue;\n    readonly regression?: NativeRegressionValue;\n    readonly flame?: NativeFlameValue;\n    readonly violin?: NativeViolinValue;\n    readonly dendrogram?: NativeDendrogramValue;\n    readonly parallel?: NativeParallelValue;\n    readonly heatmap?: NativeHeatmapValue;\n    readonly venn?: PlanVennValue;\n    readonly pictorial?: PlanPictorialValue;\n    readonly tilemap?: NativeTilemapValue;\n    readonly contour?: PlanContourValue;\n    readonly relationship?: PlanRelationshipMetadata;\n    readonly bullet?: ComparisonPoint['bullet'];\n    readonly variwide?: ComparisonPoint['variwide'];\n    id: DatumId;\n    label: string;\n    seriesName: string;\n    value: number;\n    readonly financial?: Readonly<Pick<import('@neural-charts/core/financial').PlanFinancialValue, 'open' | 'high' | 'low' | 'close' | 'volume' | 'components' | 'originalId'> & {\n        flagText?: string;\n    }>;\n    readonly sankey?: (Readonly<{\n        type: 'node';\n        incoming: number;\n        outgoing: number;\n    }> | Readonly<{\n        type: 'link';\n        from: string;\n        to: string;\n        fromLabel: string;\n        toLabel: string;\n    }>) & Readonly<{\n        geometryOmitted?: true;\n    }>;\n    readonly interval?: Readonly<{\n        type: 'linear' | 'time';\n        rowId: string;\n        rowLabel: string;\n        start: number;\n        end: number;\n        duration: number;\n        completed?: number | null;\n    }>;\n    readonly event?: Readonly<{\n        type: 'linear' | 'time';\n        coordinate: number;\n        title: string;\n        description?: string;\n    }>;\n    readonly vector?: Readonly<{\n        dx: number;\n        dy: number;\n    }>;\n    readonly wind?: Readonly<{\n        direction: number | null;\n    }>;\n    readonly yValue?: number;\n    readonly node?: Readonly<{\n        incoming: number;\n        outgoing: number;\n    } & ({\n        depth: number;\n        directed?: true;\n    } | {\n        directed: false;\n        depth?: never;\n    })>;\n    readonly stem?: Readonly<{\n        x: number;\n        startY: number;\n        endY: number;\n    }>;\n    readonly minimumValue?: number;\n    readonly q1Value?: number;\n    readonly medianValue?: number;\n    readonly q3Value?: number;\n    readonly maximumValue?: number;\n    readonly lowValue?: number;\n    readonly highValue?: number;\n    x: number;\n    y: number;\n    color: string;\n    hit?: HitRegion;\n    sizeValue?: number;\n    xValue?: number;\n    percentage?: number;\n    subtotal?: boolean;\n    incomplete?: boolean;\n    valueUnit?: '%';\n    computedKind?: 'subtotal' | 'total';\n    group?: ObservationGroup;\n}>;"
+          "declaration": "export type Observation = Readonly<{\n    readonly valueAxis?: 'primary' | 'secondary';\n    readonly valueAxisId?: string;\n    readonly fan?: NativeFanValue;\n    readonly regression?: NativeRegressionValue;\n    readonly flame?: NativeFlameValue;\n    readonly violin?: NativeViolinValue;\n    readonly dendrogram?: NativeDendrogramValue;\n    readonly parallel?: NativeParallelValue;\n    readonly heatmap?: NativeHeatmapValue;\n    readonly venn?: PlanVennValue;\n    readonly stellar?: import('@neural-charts/core/plan').PlanStellarValue;\n    readonly pictorial?: PlanPictorialValue;\n    readonly tilemap?: NativeTilemapValue;\n    readonly contour?: PlanContourValue;\n    readonly relationship?: PlanRelationshipMetadata;\n    readonly bullet?: ComparisonPoint['bullet'];\n    readonly variwide?: ComparisonPoint['variwide'];\n    id: DatumId;\n    label: string;\n    seriesName: string;\n    value: number;\n    readonly financial?: Readonly<Pick<import('@neural-charts/core/financial').PlanFinancialValue, 'open' | 'high' | 'low' | 'close' | 'volume' | 'components' | 'originalId'> & {\n        flagText?: string;\n    }>;\n    readonly sankey?: (Readonly<{\n        type: 'node';\n        incoming: number;\n        outgoing: number;\n    }> | Readonly<{\n        type: 'link';\n        from: string;\n        to: string;\n        fromLabel: string;\n        toLabel: string;\n    }>) & Readonly<{\n        geometryOmitted?: true;\n    }>;\n    readonly interval?: Readonly<{\n        type: 'linear' | 'time';\n        rowId: string;\n        rowLabel: string;\n        start: number;\n        end: number;\n        duration: number;\n        completed?: number | null;\n    }>;\n    readonly event?: Readonly<{\n        type: 'linear' | 'time';\n        coordinate: number;\n        title: string;\n        description?: string;\n    }>;\n    readonly vector?: Readonly<{\n        dx: number;\n        dy: number;\n    }>;\n    readonly wind?: Readonly<{\n        direction: number | null;\n    }>;\n    readonly yValue?: number;\n    readonly node?: Readonly<{\n        incoming: number;\n        outgoing: number;\n    } & ({\n        depth: number;\n        directed?: true;\n    } | {\n        directed: false;\n        depth?: never;\n    })>;\n    readonly stem?: Readonly<{\n        x: number;\n        startY: number;\n        endY: number;\n    }>;\n    readonly minimumValue?: number;\n    readonly q1Value?: number;\n    readonly medianValue?: number;\n    readonly q3Value?: number;\n    readonly maximumValue?: number;\n    readonly lowValue?: number;\n    readonly highValue?: number;\n    x: number;\n    y: number;\n    color: string;\n    hit?: HitRegion;\n    sizeValue?: number;\n    xValue?: number;\n    percentage?: number;\n    subtotal?: boolean;\n    incomplete?: boolean;\n    valueUnit?: '%';\n    computedKind?: 'subtotal' | 'total';\n    group?: ObservationGroup;\n}>;"
         },
         {
           "name": "ObservationGroup",
@@ -1897,7 +2005,7 @@
         {
           "name": "PlanBellcurveSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanBellcurveSpec {\n    readonly family: \"bellcurve\";\n    readonly title: string;\n    readonly description?: string;\n    readonly samples: readonly number[];\n    readonly intervals?: number;\n    readonly standardDeviations?: number;\n}"
+          "declaration": "export interface PlanBellcurveSpec {\n    readonly family: \"bellcurve\";\n    readonly title: string;\n    readonly description?: string;\n    readonly samples: readonly number[];\n    readonly intervals?: number;\n    readonly standardDeviations?: number;\n    readonly sampleSeries?: PlanDistributionSampleSeries;\n}"
         },
         {
           "name": "PlanBoxplotPoint",
@@ -1952,7 +2060,7 @@
         {
           "name": "PlanCartesianMixedSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanCartesianMixedSpec = MixedPlanBase & (Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY?: never;\n    }>;\n    series: readonly (MixedChartSpec['series'][number] & Readonly<{\n        yAxis?: 'primary';\n    }>)[];\n}> | Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY: MixedChartSpec['axes']['y'];\n    }>;\n    series: readonly PlanMixedScalarSeries[];\n}>);"
+          "declaration": "export type PlanCartesianMixedSpec = MixedPlanBase & (Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY?: never;\n        additionalY?: never;\n    }>;\n    series: readonly (MixedChartSpec['series'][number] & Readonly<{\n        yAxis?: 'primary';\n    }>)[];\n}> | Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY: MixedChartSpec['axes']['y'];\n        additionalY?: never;\n    }>;\n    series: readonly PlanMixedScalarSeries[];\n}> | Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY?: MixedChartSpec['axes']['y'];\n        additionalY: readonly PlanAdditionalYAxis[];\n    }>;\n    series: readonly PlanMixedMultiAxisSeries[];\n}>);"
         },
         {
           "name": "PlanCellPaint",
@@ -1967,7 +2075,7 @@
         {
           "name": "PlanCircularOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanCircularOptions {\n    readonly startAngle?: number;\n    readonly endAngle?: number;\n    readonly gaugeStyle?: \"solid\" | \"needle\";\n    readonly tickCount?: number;\n}"
+          "declaration": "export interface PlanCircularOptions {\n    readonly startAngle?: number;\n    readonly endAngle?: number;\n    readonly gaugeStyle?: \"solid\" | \"needle\";\n    readonly tickCount?: number;\n    readonly gaugeReadings?: readonly import(\"./gauge-composition-types.js\").PlanGaugeReadingStyle[];\n}"
         },
         {
           "name": "PlanColorAxisFrame",
@@ -2047,7 +2155,7 @@
         {
           "name": "PlanDendrogramSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanDendrogramSpec {\n    readonly family: \"dendrogram\";\n    readonly title: string;\n    readonly description?: string;\n    readonly root: PlanDendrogramNode;\n    readonly unit?: string;\n    readonly orientation?: \"horizontal\" | \"vertical\";\n}"
+          "declaration": "export interface PlanDendrogramSpec {\n    readonly family: \"dendrogram\";\n    readonly title: string;\n    readonly description?: string;\n    readonly root: PlanDendrogramNode;\n    readonly unit?: string;\n    readonly orientation?: \"horizontal\" | \"vertical\";\n    readonly linkShape?: \"orthogonal\" | \"straight\" | \"curved\";\n}"
         },
         {
           "name": "PlanDendrogramValue",
@@ -2132,7 +2240,7 @@
         {
           "name": "PlanFlameSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanFlameSpec {\n    readonly family: \"flame\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: Readonly<{\n        x: PlanTemporalAxis;\n    }>;\n    readonly data: readonly PlanFlameSpan[];\n    readonly rowPadding?: number;\n}"
+          "declaration": "export interface PlanFlameSpec {\n    readonly family: \"flame\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: Readonly<{\n        x: PlanTemporalAxis;\n    }>;\n    readonly data: readonly PlanFlameSpan[];\n    readonly rowPadding?: number;\n    readonly reversed?: boolean;\n}"
         },
         {
           "name": "PlanFlameValue",
@@ -2167,7 +2275,7 @@
         {
           "name": "PlanGaugeSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanGaugeSpec = Pick<GaugeChartSpec, 'family' | 'title' | 'description' | 'value' | 'domain' | 'preset' | 'unit' | 'color' | 'bands' | 'target'>;"
+          "declaration": "export type PlanGaugeSpec = PlanSingleGaugeSpec | import('./gauge-composition-types.js').PlanGaugeCompositionSpec;"
         },
         {
           "name": "PlanHeatmapAxis",
@@ -2197,7 +2305,7 @@
         {
           "name": "PlanHeatmapLayout",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanHeatmapLayout {\n    readonly status: \"ready\" | \"noSource\" | \"allMissing\" | \"noInk\";\n    readonly rowCount: number;\n    readonly columnCount: number;\n    readonly sourceCount: number;\n    readonly knownCount: number;\n    readonly missingCount: number;\n    readonly absentCount: number;\n    readonly paintedCellCount: number;\n    readonly gapRatio: number;\n    readonly opacity: number;\n    readonly rows: readonly PlanHeatmapBand[];\n    readonly columns: readonly PlanHeatmapBand[];\n}"
+          "declaration": "export interface PlanHeatmapLayout {\n    readonly status: \"ready\" | \"noSource\" | \"allMissing\" | \"noInk\";\n    readonly rowCount: number;\n    readonly columnCount: number;\n    readonly sourceCount: number;\n    readonly knownCount: number;\n    readonly missingCount: number;\n    readonly absentCount: number;\n    readonly paintedCellCount: number;\n    readonly gapRatio: number;\n    readonly opacity: number;\n    readonly raster?: true;\n    readonly rows: readonly PlanHeatmapBand[];\n    readonly columns: readonly PlanHeatmapBand[];\n}"
         },
         {
           "name": "PlanHeatmapObservation",
@@ -2212,7 +2320,7 @@
         {
           "name": "PlanHeatmapSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanHeatmapSpec {\n    readonly family: \"heatmap\";\n    readonly title: string;\n    readonly description?: string;\n    readonly unit?: string;\n    readonly axes: Readonly<{\n        x: PlanHeatmapAxis;\n        y: PlanHeatmapAxis;\n    }>;\n    readonly data: readonly PlanHeatmapCell[];\n    readonly gapRatio?: number;\n    readonly opacity?: number;\n    readonly colorAxis?: PlanColorAxisSpec;\n}"
+          "declaration": "export interface PlanHeatmapSpec {\n    readonly family: \"heatmap\";\n    readonly title: string;\n    readonly description?: string;\n    readonly unit?: string;\n    readonly axes: Readonly<{\n        x: PlanHeatmapAxis;\n        y: PlanHeatmapAxis;\n    }>;\n    readonly data: readonly PlanHeatmapCell[];\n    readonly gapRatio?: number;\n    readonly opacity?: number;\n    readonly colorAxis?: PlanColorAxisSpec;\n    readonly raster?: boolean;\n}"
         },
         {
           "name": "PlanHeatmapSummary",
@@ -2242,7 +2350,7 @@
         {
           "name": "PlanHistogramSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanHistogramSpec {\n    readonly family: \"histogram\";\n    readonly title: string;\n    readonly description?: string;\n    readonly samples: readonly number[];\n    readonly binCount?: number;\n}"
+          "declaration": "export interface PlanHistogramSpec {\n    readonly family: \"histogram\";\n    readonly title: string;\n    readonly description?: string;\n    readonly samples: readonly number[];\n    readonly binCount?: number;\n    readonly sampleSeries?: PlanDistributionSampleSeries;\n}"
         },
         {
           "name": "PlanIntervalValue",
@@ -2286,13 +2394,13 @@
         },
         {
           "name": "PlanMixedRangesLayout",
-          "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanMixedRangesLayout {\n    readonly mode: \"range-line\";\n    readonly series: readonly Readonly<{\n        id: string;\n        type: \"line\" | \"arearange\" | \"areasplinerange\";\n    }>[];\n}"
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PlanMixedRangesLayout = Readonly<{\n    mode: 'range-line';\n    series: readonly Readonly<{\n        id: string;\n        type: 'line' | 'arearange' | 'areasplinerange';\n    }>[];\n}>;"
         },
         {
           "name": "PlanMixedRangeSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanMixedRangeSpec {\n    readonly family: \"mixed\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: MixedChartSpec[\"axes\"] & Readonly<{\n        secondaryY?: never;\n    }>;\n    readonly series: readonly (PlanMixedRangeSeries | PlanMixedRangeLineSeries)[];\n    readonly groupGap?: never;\n    readonly barGap?: never;\n    readonly maxBarWidth?: never;\n}"
+          "declaration": "export interface PlanMixedRangeSpec {\n    readonly family: \"mixed\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: MixedChartSpec[\"axes\"] & Readonly<{\n        secondaryY?: never;\n        additionalY?: never;\n    }>;\n    readonly series: readonly (PlanMixedRangeSeries | PlanMixedRangeLineSeries)[];\n    readonly groupGap?: never;\n    readonly barGap?: never;\n    readonly maxBarWidth?: never;\n}"
         },
         {
           "name": "PlanMixedScalarSeries",
@@ -2302,12 +2410,12 @@
         {
           "name": "PlanMixedSeries",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanMixedSeries = PlanMixedScalarSeries | import('./mixed-range-plan-types.js').PlanMixedRangeSeries;"
+          "declaration": "export type PlanMixedSeries = PlanMixedScalarSeries | import('./mixed-range-plan-types.js').PlanMixedRangeSeries | import('./mixed-range-plan-types.js').PlanMixedErrorbarSeries | PlanMixedNumericSeries;"
         },
         {
           "name": "PlanMixedSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanMixedSpec = PlanCartesianMixedSpec | import('./mixed-range-plan-types.js').PlanMixedRangeSpec;"
+          "declaration": "export type PlanMixedSpec = PlanCartesianMixedSpec | import('./mixed-range-plan-types.js').PlanMixedRangeSpec | import('./mixed-range-plan-types.js').PlanMixedErrorbarSpec | import('./mixed-range-plan-types.js').PlanMixedWindSpec | PlanMixedNumericSpec;"
         },
         {
           "name": "PlanMixedYAxisFrame",
@@ -2322,7 +2430,7 @@
         {
           "name": "PlanNetworkgraphSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanNetworkgraphSpec = NodeGraphInput<'networkgraph'>;"
+          "declaration": "export type PlanNetworkgraphSpec = NodeGraphInput<'networkgraph', PlanNetworkNode> & Readonly<{\n    networkIterations?: number;\n}>;"
         },
         {
           "name": "PlanNodeGraphSpec",
@@ -2332,12 +2440,12 @@
         {
           "name": "PlanOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanOptions {\n    readonly capacity?: Readonly<{\n        points?: number;\n        categories?: number;\n    }>;\n    readonly hierarchy?: import(\"./hierarchy-layout-plan-types.js\").PlanHierarchyLayoutOptions;\n    readonly gantt?: import(\"./gantt-plan-types.js\").PlanGanttOptions;\n    readonly scales?: import(\"./log-plan-types.js\").PlanScales;\n    readonly circular?: import(\"./circular-plan-types.js\").PlanCircularOptions;\n    readonly stackGroups?: readonly PlanStackGroup[];\n    readonly centerGap?: number;\n    readonly wordcloudText?: PlanWordCloudTextInput;\n    readonly width: number;\n    readonly height: number;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly stacking?: \"sum\" | \"percent\";\n    readonly viewport?: PlanViewportConfig;\n    readonly references?: readonly PlanReference[];\n    readonly referenceBands?: readonly import(\"./reference-band-plan-types.js\").PlanReferenceBand[];\n}"
+          "declaration": "export interface PlanOptions {\n    readonly transposeCartesian?: boolean;\n    readonly includeContinuousPlot?: boolean;\n    readonly capacity?: Readonly<{\n        points?: number;\n        categories?: number;\n    }>;\n    readonly hierarchy?: import(\"./hierarchy-layout-plan-types.js\").PlanHierarchyLayoutOptions;\n    readonly gantt?: import(\"./gantt-plan-types.js\").PlanGanttOptions;\n    readonly scales?: import(\"./log-plan-types.js\").PlanScales;\n    readonly circular?: import(\"./circular-plan-types.js\").PlanCircularOptions;\n    readonly stackGroups?: readonly PlanStackGroup[];\n    readonly centerGap?: number;\n    readonly columnPlacement?: import(\"./column-placement-types.js\").PlanColumnPlacement;\n    readonly wordcloudText?: PlanWordCloudTextInput;\n    readonly width: number;\n    readonly height: number;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly stacking?: \"sum\" | \"percent\";\n    readonly viewport?: PlanViewportConfig;\n    readonly references?: readonly PlanReference[];\n    readonly referenceBands?: readonly import(\"./reference-band-plan-types.js\").PlanReferenceBand[];\n}"
         },
         {
           "name": "PlanOrganizationSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanOrganizationSpec = NodeGraphInput<'organization'>;"
+          "declaration": "export type PlanOrganizationSpec = NodeGraphInput<'organization', PlanOrganizationNode>;"
         },
         {
           "name": "PlanPackedBubblePoint",
@@ -2447,7 +2555,7 @@
         {
           "name": "PlanProjectedReference",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanProjectedReference = Readonly<{\n    id: string;\n    axis: 'x' | 'y';\n    valueAxis?: 'secondary';\n}> & (Readonly<{\n    status: 'visible';\n    line: Readonly<{\n        x1: number;\n        y1: number;\n        x2: number;\n        y2: number;\n    }>;\n}> | Readonly<{\n    status: 'outside' | 'unavailable';\n    line?: never;\n}>);"
+          "declaration": "export type PlanProjectedReference = Readonly<{\n    id: string;\n    axis: 'x' | 'y';\n    valueAxis?: 'secondary';\n    valueAxisId?: string;\n}> & (Readonly<{\n    status: 'visible';\n    line: Readonly<{\n        x1: number;\n        y1: number;\n        x2: number;\n        y2: number;\n    }>;\n}> | Readonly<{\n    status: 'outside' | 'unavailable';\n    line?: never;\n}>);"
         },
         {
           "name": "PlanProjectedReferenceBand",
@@ -2462,7 +2570,7 @@
         {
           "name": "PlanRadarSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanRadarSpec {\n    readonly family: \"radar\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: Readonly<{\n        x: Readonly<{\n            type: \"category\";\n            values: readonly Readonly<{\n                id: string;\n                label?: string;\n            }>[];\n            title?: string;\n        }>;\n        y: Readonly<{\n            type: \"linear\";\n            domain?: readonly [\n                number,\n                number\n            ];\n            title?: string;\n            nice?: boolean;\n            ticks?: Readonly<{\n                targetCount?: number;\n            }>;\n        }>;\n    }>;\n    readonly series: readonly PlanRadarSeries[];\n}"
+          "declaration": "export interface PlanRadarSpec {\n    readonly family: \"radar\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: Readonly<{\n        x: Readonly<{\n            type: \"category\";\n            values: readonly Readonly<{\n                id: string;\n                label?: string;\n            }>[];\n            title?: string;\n        }>;\n        y: Readonly<{\n            type: \"linear\";\n            domain?: readonly [\n                number,\n                number\n            ];\n            title?: string;\n            nice?: boolean;\n            ticks?: Readonly<{\n                targetCount?: number;\n            }>;\n        }>;\n    }>;\n    readonly series: readonly PlanRadarLayer[];\n    readonly polarGrid?: PlanRadarGridShape;\n    readonly gapRatio?: number;\n    readonly polarBubbleRadii?: readonly [\n        number,\n        number\n    ];\n}"
         },
         {
           "name": "PlanRadialBarSpec",
@@ -2492,32 +2600,32 @@
         {
           "name": "PlanReference",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanReference = Readonly<{\n    id: string;\n    axis: 'x';\n    value: string | number;\n    yAxis?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    value: number;\n    yAxis?: 'secondary';\n}>;"
+          "declaration": "export type PlanReference = Readonly<{\n    id: string;\n    axis: 'x';\n    value: string | number;\n    yAxis?: never;\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    value: number;\n    yAxis?: 'secondary';\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    value: number;\n    yAxis?: never;\n    valueAxisId: string;\n}>;"
         },
         {
           "name": "PlanReferenceBand",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanReferenceBand = Readonly<{\n    id: string;\n    axis: 'x';\n    from: string;\n    to: string;\n    valueAxis?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'x';\n    from: number;\n    to: number;\n    valueAxis?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    from: number;\n    to: number;\n    valueAxis?: 'secondary';\n}>;"
+          "declaration": "export type PlanReferenceBand = Readonly<{\n    id: string;\n    axis: 'x';\n    from: string;\n    to: string;\n    valueAxis?: never;\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'x';\n    from: number;\n    to: number;\n    valueAxis?: never;\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    from: number;\n    to: number;\n    valueAxis?: 'secondary';\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    from: number;\n    to: number;\n    valueAxis?: never;\n    valueAxisId: string;\n}>;"
         },
         {
           "name": "PlanRegressionLayout",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanRegressionLayout {\n    readonly method: \"ordinary-least-squares\";\n    readonly models: readonly PlanRegressionModel[];\n}"
+          "declaration": "export interface PlanRegressionLayout {\n    readonly method: \"ordinary-least-squares\";\n    readonly degree?: PlanPolynomialRegressionDegree;\n    readonly degrees?: PlanRegressionDegrees;\n    readonly models: readonly PlanRegressionModel[];\n}"
         },
         {
           "name": "PlanRegressionModel",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanRegressionModel = RegressionCounts & (Readonly<{\n    status: 'ready';\n    slope: number;\n    intercept: number;\n    rSquared: number | null;\n    minX: number;\n    maxX: number;\n}> | Readonly<{\n    status: 'insufficient-data' | 'constant-x';\n}>);"
+          "declaration": "export type PlanRegressionModel = RegressionCounts & (Readonly<{\n    status: 'ready';\n    slope: number;\n    intercept: number;\n    rSquared: number | null;\n    minX: number;\n    maxX: number;\n}> | Readonly<{\n    status: 'polynomial-ready';\n    polynomial: PlanPolynomialRegression;\n    rSquared: number | null;\n    minX: number;\n    maxX: number;\n}> | Readonly<{\n    status: 'insufficient-data' | 'constant-x';\n    degree?: PlanPolynomialRegressionDegree;\n}> | Readonly<{\n    status: 'singular';\n    degree: PlanPolynomialRegressionDegree;\n}>);"
         },
         {
           "name": "PlanRegressionSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanRegressionSpec = Omit<PlanScatterSpec, 'family'> & Readonly<{\n    family: 'regression';\n}>;"
+          "declaration": "export type PlanRegressionSpec = Omit<PlanScatterSpec, 'family' | 'jitter'> & Readonly<{\n    family: 'regression';\n}> & (Readonly<{\n    regressionDegree?: PlanRegressionDegree;\n    regressionDegrees?: never;\n}> | Readonly<{\n    regressionDegree?: never;\n    regressionDegrees: PlanRegressionDegrees;\n}>);"
         },
         {
           "name": "PlanRegressionValue",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanRegressionValue {\n    readonly type: \"sample\" | \"fit\";\n    readonly modelId: string;\n}"
+          "declaration": "export interface PlanRegressionValue {\n    readonly type: \"sample\" | \"fit\";\n    readonly modelId: string;\n    readonly fitDegree?: PlanRegressionDegree;\n}"
         },
         {
           "name": "PlanRelationshipLink",
@@ -2557,7 +2665,7 @@
         {
           "name": "PlanScatterSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanScatterSpec = Pick<ScatterChartSpec, 'family' | 'title' | 'description' | 'axes'> & {\n    readonly connectPoints?: boolean;\n    readonly series: readonly Pick<ScatterChartSpec['series'][number], 'id' | 'name' | 'color' | 'data'>[];\n};"
+          "declaration": "export type PlanScatterSpec = Pick<ScatterChartSpec, 'family' | 'title' | 'description' | 'axes'> & {\n    readonly connectPoints?: boolean;\n    readonly jitter?: PlanScatterJitter;\n    readonly series: readonly Pick<ScatterChartSpec['series'][number], 'id' | 'name' | 'color' | 'data'>[];\n};"
         },
         {
           "name": "PlanSpec",
@@ -2578,6 +2686,41 @@
           "name": "PlanStackGroupsLayout",
           "kind": "InterfaceDeclaration",
           "declaration": "export interface PlanStackGroupsLayout {\n    readonly groups: readonly PlanStackGroup[];\n    readonly placement: \"grouped\";\n    readonly stacking: \"sum\" | \"percent\";\n}"
+        },
+        {
+          "name": "PlanStellarBubble",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarBubble {\n    readonly id: string;\n    readonly label: string;\n    readonly angle: number;\n    readonly distance: number;\n    readonly size: number;\n    readonly colorValue?: number | null;\n}"
+        },
+        {
+          "name": "PlanStellarFrame",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarFrame {\n    readonly domain: readonly [\n        number,\n        number\n    ];\n    readonly center: Readonly<{\n        x: number;\n        y: number;\n        holeRadius: number;\n        label?: string;\n        detail?: string;\n        seriesId?: string;\n        slices: readonly Readonly<{\n            pointId: string;\n            commands: readonly PlanCommand[];\n        }>[];\n    }>;\n}"
+        },
+        {
+          "name": "PlanStellarLayout",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarLayout {\n    readonly centerRatio?: number;\n    readonly holeRatio?: number;\n    readonly centerLabel?: string;\n    readonly centerDetail?: string;\n    readonly bubbleRadii?: readonly [\n        number,\n        number\n    ];\n    readonly ringCount?: number;\n}"
+        },
+        {
+          "name": "PlanStellarSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PlanStellarSeries = Readonly<{\n    id: string;\n    name: string;\n    color?: string;\n}> & (Readonly<{\n    type: 'bubbles';\n    data: readonly PlanStellarBubble[];\n}> | Readonly<{\n    type: 'ring';\n    data: readonly PlanStellarSlice[];\n}>);"
+        },
+        {
+          "name": "PlanStellarSlice",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarSlice {\n    readonly id: string;\n    readonly label: string;\n    readonly value: number;\n}"
+        },
+        {
+          "name": "PlanStellarSpec",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarSpec {\n    readonly family: \"stellar\";\n    readonly title: string;\n    readonly description?: string;\n    readonly series: readonly PlanStellarSeries[];\n    readonly radialDomain?: readonly [\n        number,\n        number\n    ];\n    readonly colorAxis?: PlanColorAxisSpec;\n    readonly stellarLayout?: PlanStellarLayout;\n}"
+        },
+        {
+          "name": "PlanStellarValue",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PlanStellarValue = Readonly<{\n    type: 'bubble';\n    angle: number;\n    colorValue?: number | null;\n}> | Readonly<{\n    type: 'slice';\n    share: number;\n}>;"
         },
         {
           "name": "PlanStreamgraphSpec",
@@ -2647,17 +2790,17 @@
         {
           "name": "PlanTreegraphSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanTreegraphSpec = NodeGraphInput<'treegraph'>;"
+          "declaration": "export type PlanTreegraphSpec = NodeGraphInput<'treegraph', PlanTreegraphNode>;"
         },
         {
           "name": "PlanTreemapNode",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanTreemapNode = Readonly<{\n    id: string;\n    label?: string;\n}> & (Readonly<{\n    value: number | null;\n    children?: never;\n}> | Readonly<{\n    children: readonly PlanTreemapNode[];\n    value?: never;\n}>);"
+          "declaration": "export type PlanTreemapNode<ColorValue extends number | null = never> = Readonly<{\n    id: string;\n    label?: string;\n}> & (Readonly<{\n    value: number | null;\n    colorValue?: ColorValue;\n    children?: never;\n}> | Readonly<{\n    children: readonly PlanTreemapNode<ColorValue>[];\n    value?: never;\n    colorValue?: never;\n}>);"
         },
         {
           "name": "PlanTreemapSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanTreemapSpec {\n    readonly family: \"treemap\";\n    readonly title: string;\n    readonly description?: string;\n    readonly root: PlanTreemapNode;\n}"
+          "declaration": "export interface PlanTreemapSpec {\n    readonly family: \"treemap\";\n    readonly title: string;\n    readonly description?: string;\n    readonly root: PlanTreemapNode<number | null>;\n    readonly colorAxis?: PlanTreemapColorAxisSpec;\n}"
         },
         {
           "name": "PlanVariablePiePoint",
@@ -2752,7 +2895,7 @@
         {
           "name": "PlanViewportState",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanViewportState {\n    readonly axes: \"x\" | \"y\" | \"xy\";\n    readonly value: PlanViewportValue;\n    readonly bounds: Readonly<{\n        x: PlanViewportAxis;\n        y: PlanViewportAxis;\n    }>;\n    readonly displayed: Readonly<{\n        x: ChartNumericWindow | null;\n        y: ChartNumericWindow | null;\n    }>;\n    readonly reversed: Readonly<{\n        x: boolean;\n        y: boolean;\n    }>;\n    readonly plot?: Readonly<{\n        x: number;\n        y: number;\n        width: number;\n        height: number;\n    }>;\n}"
+          "declaration": "export interface PlanViewportState {\n    readonly financialTimeBreaks?: readonly import(\"../plan/financial-time-scale.js\").FinancialTimeRange[];\n    readonly axes: \"x\" | \"y\" | \"xy\";\n    readonly value: PlanViewportValue;\n    readonly bounds: Readonly<{\n        x: PlanViewportAxis;\n        y: PlanViewportAxis;\n    }>;\n    readonly displayed: Readonly<{\n        x: ChartNumericWindow | null;\n        y: ChartNumericWindow | null;\n    }>;\n    readonly reversed: Readonly<{\n        x: boolean;\n        y: boolean;\n    }>;\n    readonly plot?: Readonly<{\n        x: number;\n        y: number;\n        width: number;\n        height: number;\n    }>;\n}"
         },
         {
           "name": "PlanViewportValue",
@@ -2822,7 +2965,7 @@
         {
           "name": "PlanWindRoseSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanWindRoseSpec {\n    readonly family: \"windrose\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: PlanRadarSpec[\"axes\"];\n    readonly series: readonly PlanRadarSeries[];\n    readonly stacking?: \"sum\" | \"percent\";\n    readonly gapRatio?: number;\n}"
+          "declaration": "export interface PlanWindRoseSpec {\n    readonly family: \"windrose\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: PlanRadarSpec[\"axes\"];\n    readonly series: readonly Omit<PlanRadarSeries, \"mark\">[];\n    readonly stacking?: \"sum\" | \"percent\";\n    readonly gapRatio?: number;\n}"
         },
         {
           "name": "PlanWordCloudGroup",
@@ -2887,7 +3030,7 @@
         {
           "name": "ScenePresentation",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type ScenePresentation = Readonly<{\n    title?: string;\n    description?: string;\n    unit?: string;\n    secondaryUnit?: string;\n    series?: readonly Readonly<{\n        id: string;\n        name?: string;\n        color?: string;\n    }>[];\n    referenceStyles?: readonly NativeReferenceStyle[];\n    referenceBandStyles?: readonly NativeReferenceBandStyle[];\n    points?: readonly NativePointAppearance[];\n}>;"
+          "declaration": "export type ScenePresentation = Readonly<{\n    title?: string;\n    description?: string;\n    unit?: string;\n    secondaryUnit?: string;\n    series?: readonly (Readonly<{\n        id: string;\n        name?: string;\n        color?: string;\n    }> & Pick<NativeSeries, 'dash' | 'marker' | 'pattern' | 'fillGradient'>)[];\n    referenceStyles?: readonly NativeReferenceStyle[];\n    referenceBandStyles?: readonly NativeReferenceBandStyle[];\n    points?: readonly NativePointAppearance[];\n}>;"
         },
         {
           "name": "SharedSelection",
@@ -2903,6 +3046,11 @@
           "name": "TooltipMode",
           "kind": "TypeAliasDeclaration",
           "declaration": "export type TooltipMode = 'floating' | 'docked' | 'off';"
+        },
+        {
+          "name": "transferNativePackedBubble",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function transferNativePackedBubble(data: NativePackedBubbleData, id: DatumId, targetId: string): EditResult<NativePackedBubbleData>;"
         },
         {
           "name": "transformPlanViewport",
@@ -2923,7 +3071,7 @@
         {
           "name": "ChartFamily",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type ChartFamily = import('./financial-families.js').NativeFinancialFamily | 'gantt' | 'fan' | 'regression' | 'flame' | 'violin' | 'dendrogram' | 'parallel' | 'heatmap' | 'venn' | 'wordcloud' | 'pictorial' | 'tilemap' | 'contour' | 'dependencywheel' | 'arcdiagram' | 'chord' | 'bullet' | 'variwide' | 'xrange' | 'timeline' | 'sankey' | 'vector' | 'windbarb' | 'networkgraph' | 'packedbubble' | 'sunburst' | 'treegraph' | 'organization' | 'variablepie' | 'item' | 'polygon' | 'lollipop' | 'dumbbell' | 'columnpyramid' | 'boxplot' | 'errorbar' | 'streamgraph' | 'areaspline' | 'arearange' | 'areasplinerange' | 'columnrange' | 'histogram' | 'bellcurve' | 'funnel' | 'pyramid' | 'pareto' | 'radar' | 'polar' | 'windrose' | 'radialbar' | 'waterfall' | 'treemap' | 'line' | 'area' | 'spline' | 'mixed' | 'scatter' | 'column' | 'bar' | 'pie' | 'donut' | 'gauge' | 'bubble';"
+          "declaration": "export type ChartFamily = import('./financial-families.js').NativeFinancialFamily | 'stellar' | 'gantt' | 'fan' | 'regression' | 'flame' | 'violin' | 'dendrogram' | 'parallel' | 'heatmap' | 'venn' | 'wordcloud' | 'pictorial' | 'tilemap' | 'contour' | 'dependencywheel' | 'arcdiagram' | 'chord' | 'bullet' | 'variwide' | 'xrange' | 'timeline' | 'sankey' | 'vector' | 'windbarb' | 'networkgraph' | 'packedbubble' | 'sunburst' | 'treegraph' | 'organization' | 'variablepie' | 'item' | 'polygon' | 'lollipop' | 'dumbbell' | 'columnpyramid' | 'boxplot' | 'errorbar' | 'streamgraph' | 'areaspline' | 'arearange' | 'areasplinerange' | 'columnrange' | 'histogram' | 'bellcurve' | 'funnel' | 'pyramid' | 'pareto' | 'radar' | 'polar' | 'windrose' | 'radialbar' | 'waterfall' | 'treemap' | 'line' | 'area' | 'spline' | 'mixed' | 'scatter' | 'column' | 'bar' | 'pie' | 'donut' | 'gauge' | 'bubble';"
         },
         {
           "name": "DatumId",
@@ -3108,7 +3256,7 @@
         {
           "name": "NativeScene",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NativeScene extends ComparisonFields {\n    readonly circular?: NativeCircularFrame;\n    readonly radialSummary?: NativeRadialSummary;\n    readonly stackGroups?: NativeStackGroupsLayout;\n    readonly mixedRanges?: NativeMixedRangesLayout;\n    readonly mixedAxes?: NativeMixedAxesLayout;\n    readonly secondaryUnit?: string;\n    readonly fan?: NativeFanLayout;\n    readonly regression?: NativeRegressionLayout;\n    readonly flame?: NativeFlameLayout;\n    readonly violin?: NativeViolinLayout;\n    readonly dendrogram?: NativeDendrogramLayout;\n    readonly parallel?: NativeParallelLayout;\n    readonly heatmap?: NativeHeatmapGeometry;\n    readonly venn?: NativeVennGeometry;\n    readonly wordcloud?: import(\"./wordcloud-scene.js\").NativeWordCloudGeometry;\n    readonly pictorial?: NativePictorialGeometry;\n    readonly tilemap?: NativeTilemapGeometry;\n    readonly contour?: PlanContourLayout;\n    readonly intervals?: readonly NativeIntervalSummary[];\n    readonly events?: readonly NativeEventSummary[];\n    readonly gantt?: import(\"./gantt-scene.js\").NativeGanttScene;\n    readonly clip?: Readonly<{\n        x: number;\n        y: number;\n        width: number;\n        height: number;\n    }>;\n    readonly distribution?: Readonly<{\n        derived: true;\n        sampleCount: number;\n        mean?: number;\n        sampleStandardDeviation?: number;\n    }>;\n    readonly secondaryGrid?: readonly NativeGridTick[];\n    readonly polarGrid?: Readonly<{\n        cx: number;\n        cy: number;\n        radius: number;\n        rings: readonly Readonly<{\n            radius: number;\n            label: string;\n            path?: string;\n        }>[];\n        spokes: readonly Readonly<{\n            id: string;\n            x: number;\n            y: number;\n            label: string;\n        }>[];\n    }>;\n    readonly schema: \"nc-native-scene/0\";\n    readonly family: ChartFamily;\n    readonly title: string;\n    readonly description: string;\n    readonly unit: string;\n    readonly width: number;\n    readonly height: number;\n    readonly legend?: readonly NativeLegendItem[];\n    readonly series: readonly NativeSeries[];\n    readonly grid: readonly NativeGridTick[];\n    readonly labels: readonly NativeAxisLabel[];\n    readonly yLabels?: readonly NativeCategoryLabel[];\n    readonly observations: readonly Observation[];\n    readonly annotations?: readonly NativeAnnotation[];\n    readonly references?: readonly NativeReference[];\n    readonly referenceBands?: readonly NativeReferenceBand[];\n    readonly points?: readonly NativePointAppearance[];\n}"
+          "declaration": "export interface NativeScene extends ComparisonFields {\n    readonly cartesianOrientation?: \"horizontal\";\n    readonly stellar?: import(\"./stellar-scene.js\").NativeStellarGeometry;\n    readonly circular?: NativeCircularFrame;\n    readonly radialSummary?: NativeRadialSummary;\n    readonly stackGroups?: NativeStackGroupsLayout;\n    readonly mixedRanges?: NativeMixedRangesLayout;\n    readonly mixedAxes?: NativeMixedAxesLayout;\n    readonly secondaryUnit?: string;\n    readonly fan?: NativeFanLayout;\n    readonly regression?: NativeRegressionLayout;\n    readonly flame?: NativeFlameLayout;\n    readonly violin?: NativeViolinLayout;\n    readonly dendrogram?: NativeDendrogramLayout;\n    readonly parallel?: NativeParallelLayout;\n    readonly heatmap?: NativeHeatmapGeometry;\n    readonly venn?: NativeVennGeometry;\n    readonly wordcloud?: import(\"./wordcloud-scene.js\").NativeWordCloudGeometry;\n    readonly pictorial?: NativePictorialGeometry;\n    readonly tilemap?: NativeTilemapGeometry;\n    readonly contour?: PlanContourLayout;\n    readonly intervals?: readonly NativeIntervalSummary[];\n    readonly events?: readonly NativeEventSummary[];\n    readonly gantt?: import(\"./gantt-scene.js\").NativeGanttScene;\n    readonly clip?: Readonly<{\n        x: number;\n        y: number;\n        width: number;\n        height: number;\n    }>;\n    readonly distribution?: Readonly<{\n        derived: true;\n        sampleCount: number;\n        mean?: number;\n        sampleStandardDeviation?: number;\n    }>;\n    readonly secondaryGrid?: readonly NativeGridTick[];\n    readonly additionalYAxes?: readonly import(\"@neural-charts/core/plan\").PlanAdditionalYAxisFrame[];\n    readonly polarGrid?: Readonly<{\n        cx: number;\n        cy: number;\n        radius: number;\n        rings: readonly Readonly<{\n            radius: number;\n            label: string;\n            path?: string;\n        }>[];\n        spokes: readonly Readonly<{\n            id: string;\n            x: number;\n            y: number;\n            label: string;\n        }>[];\n    }>;\n    readonly schema: \"nc-native-scene/0\";\n    readonly family: ChartFamily;\n    readonly title: string;\n    readonly description: string;\n    readonly unit: string;\n    readonly width: number;\n    readonly height: number;\n    readonly legend?: readonly NativeLegendItem[];\n    readonly series: readonly NativeSeries[];\n    readonly grid: readonly NativeGridTick[];\n    readonly labels: readonly NativeAxisLabel[];\n    readonly yLabels?: readonly NativeCategoryLabel[];\n    readonly observations: readonly Observation[];\n    readonly annotations?: readonly NativeAnnotation[];\n    readonly references?: readonly NativeReference[];\n    readonly referenceBands?: readonly NativeReferenceBand[];\n    readonly points?: readonly NativePointAppearance[];\n}"
         },
         {
           "name": "NativeSectorCircularFrame",
@@ -3118,7 +3266,7 @@
         {
           "name": "NativeSeries",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NativeSeries {\n    readonly textGlyphs?: readonly import(\"@neural-charts/core/plan\").PlanWordCloudTextGlyph[];\n    readonly cells?: readonly PlanCellPaint[];\n    readonly id: string;\n    readonly name: string;\n    readonly color: string;\n    readonly path?: string;\n    readonly areaPath?: string;\n    readonly nodePath?: string;\n    readonly fill?: boolean;\n    readonly circles?: readonly NativeCircle[];\n    readonly bars?: readonly NativeBar[];\n    readonly financialParts?: readonly import(\"./financial-scene.js\").NativeFinancialPart[];\n}"
+          "declaration": "export interface NativeSeries {\n    readonly textGlyphs?: readonly import(\"@neural-charts/core/plan\").PlanWordCloudTextGlyph[];\n    readonly cells?: readonly PlanCellPaint[];\n    readonly id: string;\n    readonly name: string;\n    readonly color: string;\n    readonly path?: string;\n    readonly pattern?: import(\"./sector-fill.js\").NativeSectorPattern;\n    readonly fillGradient?: import(\"./sector-fill.js\").NativeSectorGradient;\n    readonly dash?: \"solid\" | \"dashed\" | \"dotted\";\n    readonly marker?: NativeMarkerShape;\n    readonly areaPath?: string;\n    readonly nodePath?: string;\n    readonly fill?: boolean;\n    readonly circles?: readonly NativeCircle[];\n    readonly bars?: readonly NativeBar[];\n    readonly polarColumns?: readonly Readonly<{\n        pointId: string;\n        path: string;\n        strokeOnly?: true;\n    }>[];\n    readonly financialParts?: readonly import(\"./financial-scene.js\").NativeFinancialPart[];\n}"
         },
         {
           "name": "NativeSolidGaugeFrame",
@@ -3138,7 +3286,7 @@
         {
           "name": "Observation",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type Observation = Readonly<{\n    readonly valueAxis?: 'primary' | 'secondary';\n    readonly fan?: NativeFanValue;\n    readonly regression?: NativeRegressionValue;\n    readonly flame?: NativeFlameValue;\n    readonly violin?: NativeViolinValue;\n    readonly dendrogram?: NativeDendrogramValue;\n    readonly parallel?: NativeParallelValue;\n    readonly heatmap?: NativeHeatmapValue;\n    readonly venn?: PlanVennValue;\n    readonly pictorial?: PlanPictorialValue;\n    readonly tilemap?: NativeTilemapValue;\n    readonly contour?: PlanContourValue;\n    readonly relationship?: PlanRelationshipMetadata;\n    readonly bullet?: ComparisonPoint['bullet'];\n    readonly variwide?: ComparisonPoint['variwide'];\n    id: DatumId;\n    label: string;\n    seriesName: string;\n    value: number;\n    readonly financial?: Readonly<Pick<import('@neural-charts/core/financial').PlanFinancialValue, 'open' | 'high' | 'low' | 'close' | 'volume' | 'components' | 'originalId'> & {\n        flagText?: string;\n    }>;\n    readonly sankey?: (Readonly<{\n        type: 'node';\n        incoming: number;\n        outgoing: number;\n    }> | Readonly<{\n        type: 'link';\n        from: string;\n        to: string;\n        fromLabel: string;\n        toLabel: string;\n    }>) & Readonly<{\n        geometryOmitted?: true;\n    }>;\n    readonly interval?: Readonly<{\n        type: 'linear' | 'time';\n        rowId: string;\n        rowLabel: string;\n        start: number;\n        end: number;\n        duration: number;\n        completed?: number | null;\n    }>;\n    readonly event?: Readonly<{\n        type: 'linear' | 'time';\n        coordinate: number;\n        title: string;\n        description?: string;\n    }>;\n    readonly vector?: Readonly<{\n        dx: number;\n        dy: number;\n    }>;\n    readonly wind?: Readonly<{\n        direction: number | null;\n    }>;\n    readonly yValue?: number;\n    readonly node?: Readonly<{\n        incoming: number;\n        outgoing: number;\n    } & ({\n        depth: number;\n        directed?: true;\n    } | {\n        directed: false;\n        depth?: never;\n    })>;\n    readonly stem?: Readonly<{\n        x: number;\n        startY: number;\n        endY: number;\n    }>;\n    readonly minimumValue?: number;\n    readonly q1Value?: number;\n    readonly medianValue?: number;\n    readonly q3Value?: number;\n    readonly maximumValue?: number;\n    readonly lowValue?: number;\n    readonly highValue?: number;\n    x: number;\n    y: number;\n    color: string;\n    hit?: HitRegion;\n    sizeValue?: number;\n    xValue?: number;\n    percentage?: number;\n    subtotal?: boolean;\n    incomplete?: boolean;\n    valueUnit?: '%';\n    computedKind?: 'subtotal' | 'total';\n    group?: ObservationGroup;\n}>;"
+          "declaration": "export type Observation = Readonly<{\n    readonly valueAxis?: 'primary' | 'secondary';\n    readonly valueAxisId?: string;\n    readonly fan?: NativeFanValue;\n    readonly regression?: NativeRegressionValue;\n    readonly flame?: NativeFlameValue;\n    readonly violin?: NativeViolinValue;\n    readonly dendrogram?: NativeDendrogramValue;\n    readonly parallel?: NativeParallelValue;\n    readonly heatmap?: NativeHeatmapValue;\n    readonly venn?: PlanVennValue;\n    readonly stellar?: import('@neural-charts/core/plan').PlanStellarValue;\n    readonly pictorial?: PlanPictorialValue;\n    readonly tilemap?: NativeTilemapValue;\n    readonly contour?: PlanContourValue;\n    readonly relationship?: PlanRelationshipMetadata;\n    readonly bullet?: ComparisonPoint['bullet'];\n    readonly variwide?: ComparisonPoint['variwide'];\n    id: DatumId;\n    label: string;\n    seriesName: string;\n    value: number;\n    readonly financial?: Readonly<Pick<import('@neural-charts/core/financial').PlanFinancialValue, 'open' | 'high' | 'low' | 'close' | 'volume' | 'components' | 'originalId'> & {\n        flagText?: string;\n    }>;\n    readonly sankey?: (Readonly<{\n        type: 'node';\n        incoming: number;\n        outgoing: number;\n    }> | Readonly<{\n        type: 'link';\n        from: string;\n        to: string;\n        fromLabel: string;\n        toLabel: string;\n    }>) & Readonly<{\n        geometryOmitted?: true;\n    }>;\n    readonly interval?: Readonly<{\n        type: 'linear' | 'time';\n        rowId: string;\n        rowLabel: string;\n        start: number;\n        end: number;\n        duration: number;\n        completed?: number | null;\n    }>;\n    readonly event?: Readonly<{\n        type: 'linear' | 'time';\n        coordinate: number;\n        title: string;\n        description?: string;\n    }>;\n    readonly vector?: Readonly<{\n        dx: number;\n        dy: number;\n    }>;\n    readonly wind?: Readonly<{\n        direction: number | null;\n    }>;\n    readonly yValue?: number;\n    readonly node?: Readonly<{\n        incoming: number;\n        outgoing: number;\n    } & ({\n        depth: number;\n        directed?: true;\n    } | {\n        directed: false;\n        depth?: never;\n    })>;\n    readonly stem?: Readonly<{\n        x: number;\n        startY: number;\n        endY: number;\n    }>;\n    readonly minimumValue?: number;\n    readonly q1Value?: number;\n    readonly medianValue?: number;\n    readonly q3Value?: number;\n    readonly maximumValue?: number;\n    readonly lowValue?: number;\n    readonly highValue?: number;\n    x: number;\n    y: number;\n    color: string;\n    hit?: HitRegion;\n    sizeValue?: number;\n    xValue?: number;\n    percentage?: number;\n    subtotal?: boolean;\n    incomplete?: boolean;\n    valueUnit?: '%';\n    computedKind?: 'subtotal' | 'total';\n    group?: ObservationGroup;\n}>;"
         },
         {
           "name": "ObservationGroup",
@@ -3153,7 +3301,7 @@
         {
           "name": "ScenePresentation",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type ScenePresentation = Readonly<{\n    title?: string;\n    description?: string;\n    unit?: string;\n    secondaryUnit?: string;\n    series?: readonly Readonly<{\n        id: string;\n        name?: string;\n        color?: string;\n    }>[];\n    referenceStyles?: readonly NativeReferenceStyle[];\n    referenceBandStyles?: readonly NativeReferenceBandStyle[];\n    points?: readonly NativePointAppearance[];\n}>;"
+          "declaration": "export type ScenePresentation = Readonly<{\n    title?: string;\n    description?: string;\n    unit?: string;\n    secondaryUnit?: string;\n    series?: readonly (Readonly<{\n        id: string;\n        name?: string;\n        color?: string;\n    }> & Pick<NativeSeries, 'dash' | 'marker' | 'pattern' | 'fillGradient'>)[];\n    referenceStyles?: readonly NativeReferenceStyle[];\n    referenceBandStyles?: readonly NativeReferenceBandStyle[];\n    points?: readonly NativePointAppearance[];\n}>;"
         },
         {
           "name": "sceneSvg",
@@ -3184,7 +3332,7 @@
     },
     "@neural-charts/native/plan": {
       "types": "./native/plan.d.ts",
-      "sha256": "87c9960df221f9eef195a048333c1583bc8e65d0f0d5d540a75bde7040abf2c0",
+      "sha256": "ea455bd3c9242dc2ff3b67ac01b9167df8aea224fc578bae000c8c3b2020888d",
       "symbols": [
         {
           "name": "NativeFinancialIndicatorPlan",
@@ -3214,7 +3362,7 @@
         {
           "name": "PlanBellcurveSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanBellcurveSpec {\n    readonly family: \"bellcurve\";\n    readonly title: string;\n    readonly description?: string;\n    readonly samples: readonly number[];\n    readonly intervals?: number;\n    readonly standardDeviations?: number;\n}"
+          "declaration": "export interface PlanBellcurveSpec {\n    readonly family: \"bellcurve\";\n    readonly title: string;\n    readonly description?: string;\n    readonly samples: readonly number[];\n    readonly intervals?: number;\n    readonly standardDeviations?: number;\n    readonly sampleSeries?: PlanDistributionSampleSeries;\n}"
         },
         {
           "name": "PlanBoxplotPoint",
@@ -3269,7 +3417,7 @@
         {
           "name": "PlanCartesianMixedSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanCartesianMixedSpec = MixedPlanBase & (Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY?: never;\n    }>;\n    series: readonly (MixedChartSpec['series'][number] & Readonly<{\n        yAxis?: 'primary';\n    }>)[];\n}> | Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY: MixedChartSpec['axes']['y'];\n    }>;\n    series: readonly PlanMixedScalarSeries[];\n}>);"
+          "declaration": "export type PlanCartesianMixedSpec = MixedPlanBase & (Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY?: never;\n        additionalY?: never;\n    }>;\n    series: readonly (MixedChartSpec['series'][number] & Readonly<{\n        yAxis?: 'primary';\n    }>)[];\n}> | Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY: MixedChartSpec['axes']['y'];\n        additionalY?: never;\n    }>;\n    series: readonly PlanMixedScalarSeries[];\n}> | Readonly<{\n    axes: MixedChartSpec['axes'] & Readonly<{\n        secondaryY?: MixedChartSpec['axes']['y'];\n        additionalY: readonly PlanAdditionalYAxis[];\n    }>;\n    series: readonly PlanMixedMultiAxisSeries[];\n}>);"
         },
         {
           "name": "PlanCellPaint",
@@ -3284,7 +3432,7 @@
         {
           "name": "PlanCircularOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanCircularOptions {\n    readonly startAngle?: number;\n    readonly endAngle?: number;\n    readonly gaugeStyle?: \"solid\" | \"needle\";\n    readonly tickCount?: number;\n}"
+          "declaration": "export interface PlanCircularOptions {\n    readonly startAngle?: number;\n    readonly endAngle?: number;\n    readonly gaugeStyle?: \"solid\" | \"needle\";\n    readonly tickCount?: number;\n    readonly gaugeReadings?: readonly import(\"./gauge-composition-types.js\").PlanGaugeReadingStyle[];\n}"
         },
         {
           "name": "PlanColorAxisFrame",
@@ -3364,7 +3512,7 @@
         {
           "name": "PlanDendrogramSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanDendrogramSpec {\n    readonly family: \"dendrogram\";\n    readonly title: string;\n    readonly description?: string;\n    readonly root: PlanDendrogramNode;\n    readonly unit?: string;\n    readonly orientation?: \"horizontal\" | \"vertical\";\n}"
+          "declaration": "export interface PlanDendrogramSpec {\n    readonly family: \"dendrogram\";\n    readonly title: string;\n    readonly description?: string;\n    readonly root: PlanDendrogramNode;\n    readonly unit?: string;\n    readonly orientation?: \"horizontal\" | \"vertical\";\n    readonly linkShape?: \"orthogonal\" | \"straight\" | \"curved\";\n}"
         },
         {
           "name": "PlanDendrogramValue",
@@ -3449,7 +3597,7 @@
         {
           "name": "PlanFlameSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanFlameSpec {\n    readonly family: \"flame\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: Readonly<{\n        x: PlanTemporalAxis;\n    }>;\n    readonly data: readonly PlanFlameSpan[];\n    readonly rowPadding?: number;\n}"
+          "declaration": "export interface PlanFlameSpec {\n    readonly family: \"flame\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: Readonly<{\n        x: PlanTemporalAxis;\n    }>;\n    readonly data: readonly PlanFlameSpan[];\n    readonly rowPadding?: number;\n    readonly reversed?: boolean;\n}"
         },
         {
           "name": "PlanFlameValue",
@@ -3484,7 +3632,7 @@
         {
           "name": "PlanGaugeSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanGaugeSpec = Pick<GaugeChartSpec, 'family' | 'title' | 'description' | 'value' | 'domain' | 'preset' | 'unit' | 'color' | 'bands' | 'target'>;"
+          "declaration": "export type PlanGaugeSpec = PlanSingleGaugeSpec | import('./gauge-composition-types.js').PlanGaugeCompositionSpec;"
         },
         {
           "name": "PlanHeatmapAxis",
@@ -3514,7 +3662,7 @@
         {
           "name": "PlanHeatmapLayout",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanHeatmapLayout {\n    readonly status: \"ready\" | \"noSource\" | \"allMissing\" | \"noInk\";\n    readonly rowCount: number;\n    readonly columnCount: number;\n    readonly sourceCount: number;\n    readonly knownCount: number;\n    readonly missingCount: number;\n    readonly absentCount: number;\n    readonly paintedCellCount: number;\n    readonly gapRatio: number;\n    readonly opacity: number;\n    readonly rows: readonly PlanHeatmapBand[];\n    readonly columns: readonly PlanHeatmapBand[];\n}"
+          "declaration": "export interface PlanHeatmapLayout {\n    readonly status: \"ready\" | \"noSource\" | \"allMissing\" | \"noInk\";\n    readonly rowCount: number;\n    readonly columnCount: number;\n    readonly sourceCount: number;\n    readonly knownCount: number;\n    readonly missingCount: number;\n    readonly absentCount: number;\n    readonly paintedCellCount: number;\n    readonly gapRatio: number;\n    readonly opacity: number;\n    readonly raster?: true;\n    readonly rows: readonly PlanHeatmapBand[];\n    readonly columns: readonly PlanHeatmapBand[];\n}"
         },
         {
           "name": "PlanHeatmapObservation",
@@ -3529,7 +3677,7 @@
         {
           "name": "PlanHeatmapSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanHeatmapSpec {\n    readonly family: \"heatmap\";\n    readonly title: string;\n    readonly description?: string;\n    readonly unit?: string;\n    readonly axes: Readonly<{\n        x: PlanHeatmapAxis;\n        y: PlanHeatmapAxis;\n    }>;\n    readonly data: readonly PlanHeatmapCell[];\n    readonly gapRatio?: number;\n    readonly opacity?: number;\n    readonly colorAxis?: PlanColorAxisSpec;\n}"
+          "declaration": "export interface PlanHeatmapSpec {\n    readonly family: \"heatmap\";\n    readonly title: string;\n    readonly description?: string;\n    readonly unit?: string;\n    readonly axes: Readonly<{\n        x: PlanHeatmapAxis;\n        y: PlanHeatmapAxis;\n    }>;\n    readonly data: readonly PlanHeatmapCell[];\n    readonly gapRatio?: number;\n    readonly opacity?: number;\n    readonly colorAxis?: PlanColorAxisSpec;\n    readonly raster?: boolean;\n}"
         },
         {
           "name": "PlanHeatmapSummary",
@@ -3559,7 +3707,7 @@
         {
           "name": "PlanHistogramSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanHistogramSpec {\n    readonly family: \"histogram\";\n    readonly title: string;\n    readonly description?: string;\n    readonly samples: readonly number[];\n    readonly binCount?: number;\n}"
+          "declaration": "export interface PlanHistogramSpec {\n    readonly family: \"histogram\";\n    readonly title: string;\n    readonly description?: string;\n    readonly samples: readonly number[];\n    readonly binCount?: number;\n    readonly sampleSeries?: PlanDistributionSampleSeries;\n}"
         },
         {
           "name": "PlanIntervalValue",
@@ -3603,13 +3751,13 @@
         },
         {
           "name": "PlanMixedRangesLayout",
-          "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanMixedRangesLayout {\n    readonly mode: \"range-line\";\n    readonly series: readonly Readonly<{\n        id: string;\n        type: \"line\" | \"arearange\" | \"areasplinerange\";\n    }>[];\n}"
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PlanMixedRangesLayout = Readonly<{\n    mode: 'range-line';\n    series: readonly Readonly<{\n        id: string;\n        type: 'line' | 'arearange' | 'areasplinerange';\n    }>[];\n}>;"
         },
         {
           "name": "PlanMixedRangeSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanMixedRangeSpec {\n    readonly family: \"mixed\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: MixedChartSpec[\"axes\"] & Readonly<{\n        secondaryY?: never;\n    }>;\n    readonly series: readonly (PlanMixedRangeSeries | PlanMixedRangeLineSeries)[];\n    readonly groupGap?: never;\n    readonly barGap?: never;\n    readonly maxBarWidth?: never;\n}"
+          "declaration": "export interface PlanMixedRangeSpec {\n    readonly family: \"mixed\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: MixedChartSpec[\"axes\"] & Readonly<{\n        secondaryY?: never;\n        additionalY?: never;\n    }>;\n    readonly series: readonly (PlanMixedRangeSeries | PlanMixedRangeLineSeries)[];\n    readonly groupGap?: never;\n    readonly barGap?: never;\n    readonly maxBarWidth?: never;\n}"
         },
         {
           "name": "PlanMixedScalarSeries",
@@ -3619,12 +3767,12 @@
         {
           "name": "PlanMixedSeries",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanMixedSeries = PlanMixedScalarSeries | import('./mixed-range-plan-types.js').PlanMixedRangeSeries;"
+          "declaration": "export type PlanMixedSeries = PlanMixedScalarSeries | import('./mixed-range-plan-types.js').PlanMixedRangeSeries | import('./mixed-range-plan-types.js').PlanMixedErrorbarSeries | PlanMixedNumericSeries;"
         },
         {
           "name": "PlanMixedSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanMixedSpec = PlanCartesianMixedSpec | import('./mixed-range-plan-types.js').PlanMixedRangeSpec;"
+          "declaration": "export type PlanMixedSpec = PlanCartesianMixedSpec | import('./mixed-range-plan-types.js').PlanMixedRangeSpec | import('./mixed-range-plan-types.js').PlanMixedErrorbarSpec | import('./mixed-range-plan-types.js').PlanMixedWindSpec | PlanMixedNumericSpec;"
         },
         {
           "name": "PlanMixedYAxisFrame",
@@ -3639,7 +3787,7 @@
         {
           "name": "PlanNetworkgraphSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanNetworkgraphSpec = NodeGraphInput<'networkgraph'>;"
+          "declaration": "export type PlanNetworkgraphSpec = NodeGraphInput<'networkgraph', PlanNetworkNode> & Readonly<{\n    networkIterations?: number;\n}>;"
         },
         {
           "name": "PlanNodeGraphSpec",
@@ -3649,12 +3797,12 @@
         {
           "name": "PlanOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanOptions {\n    readonly capacity?: Readonly<{\n        points?: number;\n        categories?: number;\n    }>;\n    readonly hierarchy?: import(\"./hierarchy-layout-plan-types.js\").PlanHierarchyLayoutOptions;\n    readonly gantt?: import(\"./gantt-plan-types.js\").PlanGanttOptions;\n    readonly scales?: import(\"./log-plan-types.js\").PlanScales;\n    readonly circular?: import(\"./circular-plan-types.js\").PlanCircularOptions;\n    readonly stackGroups?: readonly PlanStackGroup[];\n    readonly centerGap?: number;\n    readonly wordcloudText?: PlanWordCloudTextInput;\n    readonly width: number;\n    readonly height: number;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly stacking?: \"sum\" | \"percent\";\n    readonly viewport?: PlanViewportConfig;\n    readonly references?: readonly PlanReference[];\n    readonly referenceBands?: readonly import(\"./reference-band-plan-types.js\").PlanReferenceBand[];\n}"
+          "declaration": "export interface PlanOptions {\n    readonly transposeCartesian?: boolean;\n    readonly includeContinuousPlot?: boolean;\n    readonly capacity?: Readonly<{\n        points?: number;\n        categories?: number;\n    }>;\n    readonly hierarchy?: import(\"./hierarchy-layout-plan-types.js\").PlanHierarchyLayoutOptions;\n    readonly gantt?: import(\"./gantt-plan-types.js\").PlanGanttOptions;\n    readonly scales?: import(\"./log-plan-types.js\").PlanScales;\n    readonly circular?: import(\"./circular-plan-types.js\").PlanCircularOptions;\n    readonly stackGroups?: readonly PlanStackGroup[];\n    readonly centerGap?: number;\n    readonly columnPlacement?: import(\"./column-placement-types.js\").PlanColumnPlacement;\n    readonly wordcloudText?: PlanWordCloudTextInput;\n    readonly width: number;\n    readonly height: number;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly stacking?: \"sum\" | \"percent\";\n    readonly viewport?: PlanViewportConfig;\n    readonly references?: readonly PlanReference[];\n    readonly referenceBands?: readonly import(\"./reference-band-plan-types.js\").PlanReferenceBand[];\n}"
         },
         {
           "name": "PlanOrganizationSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanOrganizationSpec = NodeGraphInput<'organization'>;"
+          "declaration": "export type PlanOrganizationSpec = NodeGraphInput<'organization', PlanOrganizationNode>;"
         },
         {
           "name": "PlanPackedBubblePoint",
@@ -3764,7 +3912,7 @@
         {
           "name": "PlanProjectedReference",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanProjectedReference = Readonly<{\n    id: string;\n    axis: 'x' | 'y';\n    valueAxis?: 'secondary';\n}> & (Readonly<{\n    status: 'visible';\n    line: Readonly<{\n        x1: number;\n        y1: number;\n        x2: number;\n        y2: number;\n    }>;\n}> | Readonly<{\n    status: 'outside' | 'unavailable';\n    line?: never;\n}>);"
+          "declaration": "export type PlanProjectedReference = Readonly<{\n    id: string;\n    axis: 'x' | 'y';\n    valueAxis?: 'secondary';\n    valueAxisId?: string;\n}> & (Readonly<{\n    status: 'visible';\n    line: Readonly<{\n        x1: number;\n        y1: number;\n        x2: number;\n        y2: number;\n    }>;\n}> | Readonly<{\n    status: 'outside' | 'unavailable';\n    line?: never;\n}>);"
         },
         {
           "name": "PlanProjectedReferenceBand",
@@ -3779,7 +3927,7 @@
         {
           "name": "PlanRadarSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanRadarSpec {\n    readonly family: \"radar\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: Readonly<{\n        x: Readonly<{\n            type: \"category\";\n            values: readonly Readonly<{\n                id: string;\n                label?: string;\n            }>[];\n            title?: string;\n        }>;\n        y: Readonly<{\n            type: \"linear\";\n            domain?: readonly [\n                number,\n                number\n            ];\n            title?: string;\n            nice?: boolean;\n            ticks?: Readonly<{\n                targetCount?: number;\n            }>;\n        }>;\n    }>;\n    readonly series: readonly PlanRadarSeries[];\n}"
+          "declaration": "export interface PlanRadarSpec {\n    readonly family: \"radar\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: Readonly<{\n        x: Readonly<{\n            type: \"category\";\n            values: readonly Readonly<{\n                id: string;\n                label?: string;\n            }>[];\n            title?: string;\n        }>;\n        y: Readonly<{\n            type: \"linear\";\n            domain?: readonly [\n                number,\n                number\n            ];\n            title?: string;\n            nice?: boolean;\n            ticks?: Readonly<{\n                targetCount?: number;\n            }>;\n        }>;\n    }>;\n    readonly series: readonly PlanRadarLayer[];\n    readonly polarGrid?: PlanRadarGridShape;\n    readonly gapRatio?: number;\n    readonly polarBubbleRadii?: readonly [\n        number,\n        number\n    ];\n}"
         },
         {
           "name": "PlanRadialBarSpec",
@@ -3809,32 +3957,32 @@
         {
           "name": "PlanReference",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanReference = Readonly<{\n    id: string;\n    axis: 'x';\n    value: string | number;\n    yAxis?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    value: number;\n    yAxis?: 'secondary';\n}>;"
+          "declaration": "export type PlanReference = Readonly<{\n    id: string;\n    axis: 'x';\n    value: string | number;\n    yAxis?: never;\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    value: number;\n    yAxis?: 'secondary';\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    value: number;\n    yAxis?: never;\n    valueAxisId: string;\n}>;"
         },
         {
           "name": "PlanReferenceBand",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanReferenceBand = Readonly<{\n    id: string;\n    axis: 'x';\n    from: string;\n    to: string;\n    valueAxis?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'x';\n    from: number;\n    to: number;\n    valueAxis?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    from: number;\n    to: number;\n    valueAxis?: 'secondary';\n}>;"
+          "declaration": "export type PlanReferenceBand = Readonly<{\n    id: string;\n    axis: 'x';\n    from: string;\n    to: string;\n    valueAxis?: never;\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'x';\n    from: number;\n    to: number;\n    valueAxis?: never;\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    from: number;\n    to: number;\n    valueAxis?: 'secondary';\n    valueAxisId?: never;\n}> | Readonly<{\n    id: string;\n    axis: 'y';\n    from: number;\n    to: number;\n    valueAxis?: never;\n    valueAxisId: string;\n}>;"
         },
         {
           "name": "PlanRegressionLayout",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanRegressionLayout {\n    readonly method: \"ordinary-least-squares\";\n    readonly models: readonly PlanRegressionModel[];\n}"
+          "declaration": "export interface PlanRegressionLayout {\n    readonly method: \"ordinary-least-squares\";\n    readonly degree?: PlanPolynomialRegressionDegree;\n    readonly degrees?: PlanRegressionDegrees;\n    readonly models: readonly PlanRegressionModel[];\n}"
         },
         {
           "name": "PlanRegressionModel",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanRegressionModel = RegressionCounts & (Readonly<{\n    status: 'ready';\n    slope: number;\n    intercept: number;\n    rSquared: number | null;\n    minX: number;\n    maxX: number;\n}> | Readonly<{\n    status: 'insufficient-data' | 'constant-x';\n}>);"
+          "declaration": "export type PlanRegressionModel = RegressionCounts & (Readonly<{\n    status: 'ready';\n    slope: number;\n    intercept: number;\n    rSquared: number | null;\n    minX: number;\n    maxX: number;\n}> | Readonly<{\n    status: 'polynomial-ready';\n    polynomial: PlanPolynomialRegression;\n    rSquared: number | null;\n    minX: number;\n    maxX: number;\n}> | Readonly<{\n    status: 'insufficient-data' | 'constant-x';\n    degree?: PlanPolynomialRegressionDegree;\n}> | Readonly<{\n    status: 'singular';\n    degree: PlanPolynomialRegressionDegree;\n}>);"
         },
         {
           "name": "PlanRegressionSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanRegressionSpec = Omit<PlanScatterSpec, 'family'> & Readonly<{\n    family: 'regression';\n}>;"
+          "declaration": "export type PlanRegressionSpec = Omit<PlanScatterSpec, 'family' | 'jitter'> & Readonly<{\n    family: 'regression';\n}> & (Readonly<{\n    regressionDegree?: PlanRegressionDegree;\n    regressionDegrees?: never;\n}> | Readonly<{\n    regressionDegree?: never;\n    regressionDegrees: PlanRegressionDegrees;\n}>);"
         },
         {
           "name": "PlanRegressionValue",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanRegressionValue {\n    readonly type: \"sample\" | \"fit\";\n    readonly modelId: string;\n}"
+          "declaration": "export interface PlanRegressionValue {\n    readonly type: \"sample\" | \"fit\";\n    readonly modelId: string;\n    readonly fitDegree?: PlanRegressionDegree;\n}"
         },
         {
           "name": "PlanRelationshipLink",
@@ -3874,7 +4022,7 @@
         {
           "name": "PlanScatterSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanScatterSpec = Pick<ScatterChartSpec, 'family' | 'title' | 'description' | 'axes'> & {\n    readonly connectPoints?: boolean;\n    readonly series: readonly Pick<ScatterChartSpec['series'][number], 'id' | 'name' | 'color' | 'data'>[];\n};"
+          "declaration": "export type PlanScatterSpec = Pick<ScatterChartSpec, 'family' | 'title' | 'description' | 'axes'> & {\n    readonly connectPoints?: boolean;\n    readonly jitter?: PlanScatterJitter;\n    readonly series: readonly Pick<ScatterChartSpec['series'][number], 'id' | 'name' | 'color' | 'data'>[];\n};"
         },
         {
           "name": "PlanSpec",
@@ -3895,6 +4043,41 @@
           "name": "PlanStackGroupsLayout",
           "kind": "InterfaceDeclaration",
           "declaration": "export interface PlanStackGroupsLayout {\n    readonly groups: readonly PlanStackGroup[];\n    readonly placement: \"grouped\";\n    readonly stacking: \"sum\" | \"percent\";\n}"
+        },
+        {
+          "name": "PlanStellarBubble",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarBubble {\n    readonly id: string;\n    readonly label: string;\n    readonly angle: number;\n    readonly distance: number;\n    readonly size: number;\n    readonly colorValue?: number | null;\n}"
+        },
+        {
+          "name": "PlanStellarFrame",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarFrame {\n    readonly domain: readonly [\n        number,\n        number\n    ];\n    readonly center: Readonly<{\n        x: number;\n        y: number;\n        holeRadius: number;\n        label?: string;\n        detail?: string;\n        seriesId?: string;\n        slices: readonly Readonly<{\n            pointId: string;\n            commands: readonly PlanCommand[];\n        }>[];\n    }>;\n}"
+        },
+        {
+          "name": "PlanStellarLayout",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarLayout {\n    readonly centerRatio?: number;\n    readonly holeRatio?: number;\n    readonly centerLabel?: string;\n    readonly centerDetail?: string;\n    readonly bubbleRadii?: readonly [\n        number,\n        number\n    ];\n    readonly ringCount?: number;\n}"
+        },
+        {
+          "name": "PlanStellarSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PlanStellarSeries = Readonly<{\n    id: string;\n    name: string;\n    color?: string;\n}> & (Readonly<{\n    type: 'bubbles';\n    data: readonly PlanStellarBubble[];\n}> | Readonly<{\n    type: 'ring';\n    data: readonly PlanStellarSlice[];\n}>);"
+        },
+        {
+          "name": "PlanStellarSlice",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarSlice {\n    readonly id: string;\n    readonly label: string;\n    readonly value: number;\n}"
+        },
+        {
+          "name": "PlanStellarSpec",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanStellarSpec {\n    readonly family: \"stellar\";\n    readonly title: string;\n    readonly description?: string;\n    readonly series: readonly PlanStellarSeries[];\n    readonly radialDomain?: readonly [\n        number,\n        number\n    ];\n    readonly colorAxis?: PlanColorAxisSpec;\n    readonly stellarLayout?: PlanStellarLayout;\n}"
+        },
+        {
+          "name": "PlanStellarValue",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PlanStellarValue = Readonly<{\n    type: 'bubble';\n    angle: number;\n    colorValue?: number | null;\n}> | Readonly<{\n    type: 'slice';\n    share: number;\n}>;"
         },
         {
           "name": "PlanStreamgraphSpec",
@@ -3964,17 +4147,17 @@
         {
           "name": "PlanTreegraphSpec",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanTreegraphSpec = NodeGraphInput<'treegraph'>;"
+          "declaration": "export type PlanTreegraphSpec = NodeGraphInput<'treegraph', PlanTreegraphNode>;"
         },
         {
           "name": "PlanTreemapNode",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type PlanTreemapNode = Readonly<{\n    id: string;\n    label?: string;\n}> & (Readonly<{\n    value: number | null;\n    children?: never;\n}> | Readonly<{\n    children: readonly PlanTreemapNode[];\n    value?: never;\n}>);"
+          "declaration": "export type PlanTreemapNode<ColorValue extends number | null = never> = Readonly<{\n    id: string;\n    label?: string;\n}> & (Readonly<{\n    value: number | null;\n    colorValue?: ColorValue;\n    children?: never;\n}> | Readonly<{\n    children: readonly PlanTreemapNode<ColorValue>[];\n    value?: never;\n    colorValue?: never;\n}>);"
         },
         {
           "name": "PlanTreemapSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanTreemapSpec {\n    readonly family: \"treemap\";\n    readonly title: string;\n    readonly description?: string;\n    readonly root: PlanTreemapNode;\n}"
+          "declaration": "export interface PlanTreemapSpec {\n    readonly family: \"treemap\";\n    readonly title: string;\n    readonly description?: string;\n    readonly root: PlanTreemapNode<number | null>;\n    readonly colorAxis?: PlanTreemapColorAxisSpec;\n}"
         },
         {
           "name": "PlanVariablePiePoint",
@@ -4069,7 +4252,7 @@
         {
           "name": "PlanViewportState",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanViewportState {\n    readonly axes: \"x\" | \"y\" | \"xy\";\n    readonly value: PlanViewportValue;\n    readonly bounds: Readonly<{\n        x: PlanViewportAxis;\n        y: PlanViewportAxis;\n    }>;\n    readonly displayed: Readonly<{\n        x: ChartNumericWindow | null;\n        y: ChartNumericWindow | null;\n    }>;\n    readonly reversed: Readonly<{\n        x: boolean;\n        y: boolean;\n    }>;\n    readonly plot?: Readonly<{\n        x: number;\n        y: number;\n        width: number;\n        height: number;\n    }>;\n}"
+          "declaration": "export interface PlanViewportState {\n    readonly financialTimeBreaks?: readonly import(\"../plan/financial-time-scale.js\").FinancialTimeRange[];\n    readonly axes: \"x\" | \"y\" | \"xy\";\n    readonly value: PlanViewportValue;\n    readonly bounds: Readonly<{\n        x: PlanViewportAxis;\n        y: PlanViewportAxis;\n    }>;\n    readonly displayed: Readonly<{\n        x: ChartNumericWindow | null;\n        y: ChartNumericWindow | null;\n    }>;\n    readonly reversed: Readonly<{\n        x: boolean;\n        y: boolean;\n    }>;\n    readonly plot?: Readonly<{\n        x: number;\n        y: number;\n        width: number;\n        height: number;\n    }>;\n}"
         },
         {
           "name": "PlanViewportValue",
@@ -4139,7 +4322,7 @@
         {
           "name": "PlanWindRoseSpec",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanWindRoseSpec {\n    readonly family: \"windrose\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: PlanRadarSpec[\"axes\"];\n    readonly series: readonly PlanRadarSeries[];\n    readonly stacking?: \"sum\" | \"percent\";\n    readonly gapRatio?: number;\n}"
+          "declaration": "export interface PlanWindRoseSpec {\n    readonly family: \"windrose\";\n    readonly title: string;\n    readonly description?: string;\n    readonly axes: PlanRadarSpec[\"axes\"];\n    readonly series: readonly Omit<PlanRadarSeries, \"mark\">[];\n    readonly stacking?: \"sum\" | \"percent\";\n    readonly gapRatio?: number;\n}"
         },
         {
           "name": "PlanWordCloudGroup",
