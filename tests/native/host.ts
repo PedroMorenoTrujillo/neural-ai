@@ -8,10 +8,20 @@ import { NativeOverlaysExample } from '../../skills/neural-native/examples/overl
 import { NativeThemeExample } from '../../skills/neural-native/examples/theme';
 import { NativeHapticsExample } from '../../skills/neural-native/examples/haptics';
 
+import { ExampleComponent as AdaptiveBreadcrumb } from '../../skills/neural-native/examples/breadcrumb';
+import { ExampleComponent as AdaptivePagination } from '../../skills/neural-native/examples/pagination';
+import { ExampleComponent as AdaptiveDetailList } from '../../skills/neural-native/examples/detail-list';
+import { ExampleComponent as AdaptiveCommandPalette } from '../../skills/neural-native/examples/command-palette';
+import { ExampleComponent as AdaptiveTable } from '../../skills/neural-native/examples/table';
+import { ExampleComponent as AdaptiveScheduler } from '../../skills/neural-native/examples/scheduler';
+import { ExampleComponent as AdaptiveKanban } from '../../skills/neural-native/examples/kanban';
+import { ExampleComponent as AdaptiveDashboardGrid } from '../../skills/neural-native/examples/dashboard-grid';
+
 @Component({
   selector: 'native-test-host',
   imports: [SafeAreaProvider, SafeAreaView, ScrollView, NeuThemeComponent,
-    NativeFormsExample, NativeCollectionsExample, NativeNavigationExample, NativeOverlaysExample, NativeThemeExample, NativeHapticsExample],
+    NativeFormsExample, NativeCollectionsExample, NativeNavigationExample, NativeOverlaysExample, NativeThemeExample, NativeHapticsExample,
+    AdaptiveBreadcrumb, AdaptivePagination, AdaptiveDetailList, AdaptiveCommandPalette, AdaptiveTable, AdaptiveScheduler, AdaptiveKanban, AdaptiveDashboardGrid],
   template: `
     <safe-area-provider>
       <neu-theme scheme="light">
@@ -23,6 +33,14 @@ import { NativeHapticsExample } from '../../skills/neural-native/examples/haptic
               @case ('overlays') { <native-overlay-example /> }
               @case ('theme') { <native-theme-example /> }
               @case ('haptics') { <native-haptics-example /> }
+              @case ('breadcrumb') { <example-breadcrumb /> }
+              @case ('pagination') { <example-pagination /> }
+              @case ('detail-list') { <example-detail-list /> }
+              @case ('command-palette') { <example-command-palette /> }
+              @case ('table') { <example-table /> }
+              @case ('scheduler') { <example-scheduler /> }
+              @case ('kanban') { <example-kanban /> }
+              @case ('dashboard-grid') { <example-dashboard-grid /> }
               @default { <native-profile-example /> }
             }
           </scroll-view>

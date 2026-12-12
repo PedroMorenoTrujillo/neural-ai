@@ -56,3 +56,32 @@ for (const viewport of [{width:390,height:844},{width:844,height:390}]) {
     }
   });
 }
+
+// Keep each adaptive example runnable in the same standalone host as the consumer.
+const adaptive = {
+  breadcrumb: [['Campaigns'], 'Open Summer'],
+  pagination: [['Next page'], 'Lens rental'],
+  'detail-list': [['Details Seat'], 'Seat 14A · Window'],
+  'command-palette': [['Golden hour'], '3,200 K'],
+  table: [['Total', 'Client Cove Studio, Status Pending, Total $350'], 'NS-145'],
+  scheduler: [['2026-12-10', 'Color workshop'], 'Color workshop'],
+  kanban: [['Launch story', 'Move to Done'], '3 of 6 done'],
+  'dashboard-grid': [['Edit', 'Move later Revenue', 'Done'], 'Edit'],
+} as const;
+for (const [id, [actions, result]] of Object.entries(adaptive)) {
+  test('adaptive ' + id, async ({page}) => {
+    await page.setViewportSize({width: 390, height: 844});
+    const errors: string[] = [];
+    page.on('pageerror', e => errors.push(e.message));
+    await page.goto('/?example=' + id);
+    for (const action of actions) await page.locator('[aria-label="' + action + '"]').click();
+    await expect(page.getByText(result, {exact: true}).first()).toBeVisible();
+    if (id === 'dashboard-grid') {
+      const text = await page.locator('body').innerText();
+      expect(text.indexOf('Orders')).toBeLessThan(text.indexOf('Revenue'));
+    }
+    if (id === 'scheduler') await expect(page.getByText(result, {exact: true})).toHaveCount(2);
+    expect(errors).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}

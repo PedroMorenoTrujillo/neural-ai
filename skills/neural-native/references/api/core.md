@@ -1,6 +1,6 @@
 # @neural-ui/native
 
-Verified against @neural-ui/native@0.1.0-beta.21. Generated; do not edit.
+Verified against @neural-ui/native@0.1.0-beta.23. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -210,6 +210,31 @@ close(): void;
 
 ```typescript
 export type NeuBottomSheetHeight = 'auto' | 'sm' | 'md' | 'lg' | 'full';
+```
+
+## NeuBreadcrumbComponent
+
+Selector: `neu-breadcrumb`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| items | yes | `import("@angular/core").InputSignal<readonly NeuBreadcrumbItem[]>` |
+| separator | no | `import("@angular/core").InputSignal<string>` |
+| expandLabel | no | `import("@angular/core").InputSignal<string>` |
+| collapseLabel | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| selected | `import("@angular/core").OutputEmitterRef<NeuBreadcrumbItem>` |
+
+## NeuBreadcrumbItem
+
+```typescript
+export interface NeuBreadcrumbItem {
+    readonly id: string;
+    readonly label: string;
+    readonly disabled?: boolean;
+}
 ```
 
 ## NeuButtonComponent
@@ -426,6 +451,35 @@ Selector: `neu-chip`
 export type NeuColorScheme = 'system' | 'light' | 'dark';
 ```
 
+## NeuCommand
+
+```typescript
+export interface NeuCommand {
+    readonly id: string;
+    readonly label: string;
+    readonly detail?: string;
+    readonly keywords?: readonly string[];
+    readonly disabled?: boolean;
+}
+```
+
+## NeuCommandPaletteComponent
+
+Selector: `neu-command-palette`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| commands | yes | `import("@angular/core").InputSignal<readonly NeuCommand[]>` |
+| query | no | `import("@angular/core").ModelSignal<string>` |
+| searchLabel | no | `import("@angular/core").InputSignal<string>` |
+| placeholder | no | `import("@angular/core").InputSignal<string>` |
+| emptyLabel | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| queryChange | `import("@angular/core").ModelSignal<string>` |
+| commandAction | `import("@angular/core").OutputEmitterRef<NeuCommand>` |
+
 ## NeuConfirmDialogComponent
 
 Selector: `neu-confirm-dialog`
@@ -470,6 +524,37 @@ Selector: `neu-context-menu`
 | openChange | `import("@angular/core").ModelSignal<boolean>` |
 | activated | `import("@angular/core").OutputEmitterRef<string>` |
 | pressed | `import("@angular/core").OutputEmitterRef<void>` |
+
+## NeuDashboardGridComponent
+
+Selector: `neu-dashboard-grid`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| order | no | `import("@angular/core").ModelSignal<readonly string[]>` |
+| columns | no | `import("@angular/core").InputSignal<number>` |
+| minTileWidth | no | `import("@angular/core").InputSignal<number>` |
+| framed | no | `import("@angular/core").InputSignal<boolean>` |
+| editing | no | `import("@angular/core").InputSignal<boolean>` |
+| earlierLabel | no | `import("@angular/core").InputSignal<string>` |
+| laterLabel | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| orderChange | `import("@angular/core").ModelSignal<readonly string[]>` |
+
+## NeuDashboardTileDirective
+
+Selector: `ng-template[neuDashboardTile]`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| neuDashboardTile | yes | `import("@angular/core").InputSignal<string>` |
+| label | yes | `import("@angular/core").InputSignal<string>` |
+| span | no | `import("@angular/core").InputSignal<number>` |
+
+| Output | Type |
+| --- | --- |
 
 ## NeuDataViewComponent
 
@@ -547,6 +632,31 @@ Selector: `neu-date-input`
 | --- | --- |
 | valueChange | `import("@angular/core").ModelSignal<string>` |
 | touch | `import("@angular/core").OutputEmitterRef<void>` |
+
+## NeuDetailItem
+
+```typescript
+export interface NeuDetailItem {
+    readonly id: string;
+    readonly label: string;
+    readonly value: string;
+    readonly action?: string;
+}
+```
+
+## NeuDetailListComponent
+
+Selector: `neu-detail-list`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| items | yes | `import("@angular/core").InputSignal<readonly NeuDetailItem[]>` |
+| columns | no | `import("@angular/core").InputSignal<number>` |
+| emptyValue | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| action | `import("@angular/core").OutputEmitterRef<NeuDetailItem>` |
 
 ## NeuDividerComponent
 
@@ -941,6 +1051,59 @@ Selector: `neu-input-tags`
 | valueChange | `import("@angular/core").ModelSignal<readonly string[]>` |
 | touch | `import("@angular/core").OutputEmitterRef<void>` |
 
+## NeuKanbanCard
+
+```typescript
+export interface NeuKanbanCard {
+    readonly id: string;
+    readonly column: string;
+    readonly title: string;
+    readonly description?: string;
+    readonly tag?: string;
+    readonly disabled?: boolean;
+}
+```
+
+## NeuKanbanColumn
+
+```typescript
+export interface NeuKanbanColumn {
+    readonly id: string;
+    readonly label: string;
+    readonly limit?: number;
+}
+```
+
+## NeuKanbanComponent
+
+Selector: `neu-kanban`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| columns | yes | `import("@angular/core").InputSignal<readonly NeuKanbanColumn[]>` |
+| cards | yes | `import("@angular/core").ModelSignal<readonly NeuKanbanCard[]>` |
+| current | no | `import("@angular/core").ModelSignal<string>` |
+| readonly | no | `import("@angular/core").InputSignal<boolean>` |
+| moveLabel | no | `import("@angular/core").InputSignal<string>` |
+| emptyLabel | no | `import("@angular/core").InputSignal<string>` |
+| fullLabel | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| cardsChange | `import("@angular/core").ModelSignal<readonly NeuKanbanCard[]>` |
+| currentChange | `import("@angular/core").ModelSignal<string>` |
+| cardMove | `import("@angular/core").OutputEmitterRef<NeuKanbanMove>` |
+
+## NeuKanbanMove
+
+```typescript
+export interface NeuKanbanMove {
+    readonly id: string;
+    readonly from: string;
+    readonly to: string;
+}
+```
+
 ## NeuListboxComponent
 
 Selector: `neu-listbox`
@@ -1138,6 +1301,25 @@ export interface NeuOption {
 }
 ```
 
+## NeuPaginationComponent
+
+Selector: `neu-pagination`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| total | yes | `import("@angular/core").InputSignal<number>` |
+| pageSize | no | `import("@angular/core").InputSignal<number>` |
+| page | no | `import("@angular/core").ModelSignal<number>` |
+| maxVisible | no | `import("@angular/core").InputSignal<number>` |
+| emptyLabel | no | `import("@angular/core").InputSignal<string>` |
+| pageLabel | no | `import("@angular/core").InputSignal<string>` |
+| previousLabel | no | `import("@angular/core").InputSignal<string>` |
+| nextLabel | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| pageChange | `import("@angular/core").ModelSignal<number>` |
+
 ## NeuPanelComponent
 
 Selector: `neu-panel`
@@ -1293,6 +1475,41 @@ Selector: `neu-rating`
 | --- | --- |
 | valueChange | `import("@angular/core").ModelSignal<number>` |
 | touch | `import("@angular/core").OutputEmitterRef<void>` |
+
+## NeuSchedulerComponent
+
+Selector: `neu-scheduler`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| date | no | `import("@angular/core").ModelSignal<string>` |
+| events | yes | `import("@angular/core").InputSignal<readonly NeuSchedulerEvent[]>` |
+| locale | no | `import("@angular/core").InputSignal<string>` |
+| firstDay | no | `import("@angular/core").InputSignal<0 \| 1>` |
+| view | no | `import("@angular/core").InputSignal<"auto" \| "day" \| "week">` |
+| selection | no | `import("@angular/core").ModelSignal<string>` |
+| previousLabel | no | `import("@angular/core").InputSignal<string>` |
+| nextLabel | no | `import("@angular/core").InputSignal<string>` |
+| emptyLabel | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| dateChange | `import("@angular/core").ModelSignal<string>` |
+| selectionChange | `import("@angular/core").ModelSignal<string>` |
+| selected | `import("@angular/core").OutputEmitterRef<NeuSchedulerEvent>` |
+
+## NeuSchedulerEvent
+
+```typescript
+export interface NeuSchedulerEvent {
+    readonly id: string;
+    readonly title: string;
+    readonly date: string;
+    readonly start: string;
+    readonly end: string;
+    readonly detail?: string;
+}
+```
 
 ## NeuSectionListComponent
 
@@ -1590,6 +1807,49 @@ Selector: `neu-switch`
 | --- | --- |
 | checkedChange | `import("@angular/core").ModelSignal<boolean>` |
 | touch | `import("@angular/core").OutputEmitterRef<void>` |
+
+## NeuTableColumn
+
+```typescript
+export interface NeuTableColumn<Row> {
+    readonly key: string;
+    readonly label: string;
+    readonly value: (row: Row) => string | number;
+    readonly format?: (row: Row) => string;
+    readonly align?: "start" | "end";
+    readonly sortable?: boolean;
+}
+```
+
+## NeuTableComponent
+
+Selector: `neu-table`
+
+| Input | Required | Type |
+| --- | --- | --- |
+| rows | yes | `import("@angular/core").InputSignal<readonly Row[]>` |
+| columns | yes | `import("@angular/core").InputSignal<readonly NeuTableColumn<Row>[]>` |
+| query | no | `import("@angular/core").InputSignal<string>` |
+| selection | no | `import("@angular/core").ModelSignal<string>` |
+| sort | no | `import("@angular/core").ModelSignal<NeuTableSort \| null>` |
+| emptyLabel | no | `import("@angular/core").InputSignal<string>` |
+| ascendingLabel | no | `import("@angular/core").InputSignal<string>` |
+| descendingLabel | no | `import("@angular/core").InputSignal<string>` |
+
+| Output | Type |
+| --- | --- |
+| selectionChange | `import("@angular/core").ModelSignal<string>` |
+| sortChange | `import("@angular/core").ModelSignal<NeuTableSort \| null>` |
+| selected | `import("@angular/core").OutputEmitterRef<Row>` |
+
+## NeuTableSort
+
+```typescript
+export interface NeuTableSort {
+    readonly key: string;
+    readonly direction: "asc" | "desc";
+}
+```
 
 ## NeuTabPanelComponent
 
