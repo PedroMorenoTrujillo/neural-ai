@@ -31,7 +31,7 @@ Use [File Manager](api/file-manager.md) with application-owned entries and a con
 
 Configure [Data Importer](api/data-importer.md) with distinct column keys and validate required fields. Only persist rows from `imported` after confirmation. A rejected replacement invalidates the previous selection. Keep the last completed import separate from the current preview.
 
-Bind [Signature Pad](api/signature-pad.md) to a writable stroke model. Use `focus()` to move focus to the pad. `reset()` cancels the stroke in progress and preserves completed strokes. Use `clear()` to remove the signature. Call `toPng()` from a user action in the browser. Use [QR Code](api/qr-code.md) with a text value, a meaningful label and an accessible alternative for the destination. Check the result of `toSvg()` before offering a download.
+Bind [Signature Pad](api/signature-pad.md) to a writable stroke model. Use `clear()` to remove the signature. Call `toPng()` from a user action in the browser. Use [QR Code](api/qr-code.md) with a text value, a meaningful label and an accessible alternative for the destination. Check the result of `toSvg()` before offering a download.
 
 ## Navigation
 

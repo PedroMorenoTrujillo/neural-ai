@@ -31,8 +31,6 @@ Selector: `neu-signature-pad`
 Supported imperative members:
 
 ```typescript
-focus(options?: FocusOptions): void;
-reset(): void;
 undo(): void;
 clear(): void;
 toPng(): string | null;

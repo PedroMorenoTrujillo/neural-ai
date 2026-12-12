@@ -154,8 +154,6 @@
     ],
     "NeuSignaturePadComponent": [
       "clear",
-      "focus",
-      "reset",
       "toPng",
       "undo"
     ],

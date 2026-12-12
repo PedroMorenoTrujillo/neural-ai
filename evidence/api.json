@@ -11048,8 +11048,6 @@
             }
           ],
           "members": [
-            "focus(options?: FocusOptions): void;",
-            "reset(): void;",
             "undo(): void;",
             "clear(): void;",
             "toPng(): string | null;"
