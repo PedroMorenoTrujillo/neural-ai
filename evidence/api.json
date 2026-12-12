@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/core",
-  "version": "2.4.0",
+  "version": "2.5.0",
   "entrypoints": {
     "@neural-ui/core": {
       "types": "./types/neural-ui-core.d.ts",
-      "sha256": "cbbac1612cff75e06adc89514b84b9f0bfd258c21a7fcf1699ca3a701dcf3407",
+      "sha256": "9869a441a4ad30250814403087900a2da7b701d9229252a30e4cec8427f891d9",
       "symbols": [
         {
           "name": "defineNeuPreset",
@@ -1191,6 +1191,47 @@
           "name": "NeuBadgeVariant",
           "kind": "TypeAliasDeclaration",
           "declaration": "export type NeuBadgeVariant = 'soft' | 'outline';"
+        }
+      ]
+    },
+    "@neural-ui/core/barcode-scanner": {
+      "types": "./types/neural-ui-core-barcode-scanner.d.ts",
+      "sha256": "39bdda289243fefa2adf7be04d08c0863b2b35f011d331e99f91a6951742c506",
+      "symbols": [
+        {
+          "name": "NeuBarcodeResult",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuBarcodeResult {\n    readonly text: string;\n    readonly format: string;\n}"
+        },
+        {
+          "name": "NeuBarcodeScannerComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-barcode-scanner",
+          "inputs": [
+            {
+              "name": "allowImage",
+              "alias": "allowImage",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "scanned",
+              "alias": "scanned",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuBarcodeResult>"
+            },
+            {
+              "name": "scanError",
+              "alias": "scanError",
+              "type": "import(\"@angular/core\").OutputEmitterRef<string>"
+            }
+          ],
+          "members": [
+            "stop(): void;",
+            "start(): Promise<void>;"
+          ]
         }
       ]
     },
@@ -3014,7 +3055,7 @@
     },
     "@neural-ui/core/data-importer": {
       "types": "./types/neural-ui-core-data-importer.d.ts",
-      "sha256": "a7e49954205db9ff180304a2ec36460e018fe52e9ecd5af4dfdcbf075706e7e2",
+      "sha256": "00d497387de7696234df41724f2f44b099301b205e7934ae6f9ffab0d1ac03fe",
       "symbols": [
         {
           "name": "NeuDataImporterComponent",
@@ -3043,6 +3084,12 @@
             {
               "name": "disabled",
               "alias": "disabled",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "editable",
+              "alias": "editable",
               "required": false,
               "type": "import(\"@angular/core\").InputSignal<boolean>"
             }
@@ -4619,7 +4666,7 @@
     },
     "@neural-ui/core/foundation": {
       "types": "./types/neural-ui-core-foundation.d.ts",
-      "sha256": "f6f6adb60a1bb858b8f3145caade40a92c7ca3b2c904198f132a38088b8cedca",
+      "sha256": "2a0f4859c288eae46629cd62ae8dba61193ac09fc2968062d43b0299081613c8",
       "symbols": [
         {
           "name": "allowsNeuOverlayDismissal",
@@ -4734,7 +4781,7 @@
         {
           "name": "NeuTokenName",
           "kind": "TypeAliasDeclaration",
-          "declaration": "type NeuTokenName = '--neu-accent' | '--neu-alert-danger-bg' | '--neu-alert-danger-border' | '--neu-alert-danger-text' | '--neu-alert-dismiss-hover-bg' | '--neu-alert-error-bg' | '--neu-alert-error-border' | '--neu-alert-error-text' | '--neu-alert-info-bg' | '--neu-alert-info-border' | '--neu-alert-info-text' | '--neu-alert-success-bg' | '--neu-alert-success-border' | '--neu-alert-success-text' | '--neu-alert-warning-bg' | '--neu-alert-warning-border' | '--neu-alert-warning-text' | '--neu-autocomplete-option-height' | '--neu-bg' | '--neu-block-ui-bg' | '--neu-block-ui-radius' | '--neu-border' | '--neu-border-color' | '--neu-border-focus' | '--neu-border-hover' | '--neu-border-subtle' | '--neu-button-background' | '--neu-button-background-hover' | '--neu-button-border' | '--neu-button-foreground' | '--neu-button-solid-bg' | '--neu-button-solid-border' | '--neu-button-solid-fg' | '--neu-button-solid-hover-bg' | '--neu-cmd-bg' | '--neu-cmd-highlight' | '--neu-cmd-radius' | '--neu-cmd-shadow' | '--neu-code-block-accent' | '--neu-code-block-bar-bg' | '--neu-code-block-bg' | '--neu-code-block-border' | '--neu-code-block-copy-bg' | '--neu-code-block-copy-border' | '--neu-code-block-copy-hover-bg' | '--neu-code-block-copy-hover-border' | '--neu-code-block-copy-hover-text' | '--neu-code-block-copy-text' | '--neu-code-block-muted' | '--neu-code-block-text' | '--neu-context-menu-bg' | '--neu-context-menu-border' | '--neu-context-menu-color' | '--neu-context-menu-disabled-color' | '--neu-context-menu-hover' | '--neu-context-menu-radius' | '--neu-context-menu-shadow' | '--neu-dialog-body-flex' | '--neu-dialog-body-max-height' | '--neu-dialog-body-padding' | '--neu-dialog-footer-padding' | '--neu-dialog-footer-wrap' | '--neu-dialog-height' | '--neu-dialog-inset' | '--neu-dialog-margin' | '--neu-dialog-max-height' | '--neu-dialog-width-full' | '--neu-dialog-width-lg' | '--neu-dialog-width-md' | '--neu-dialog-width-sm' | '--neu-dialog-width-xl' | '--neu-error' | '--neu-error-bg' | '--neu-error-text' | '--neu-focus-color' | '--neu-focus-ring' | '--neu-focus-ring-alpha' | '--neu-focus-ring-color' | '--neu-focus-ring-offset' | '--neu-focus-ring-strong' | '--neu-focus-ring-strong-alpha' | '--neu-focus-ring-width' | '--neu-font-mono' | '--neu-font-sans' | '--neu-font-weight-semibold' | '--neu-header-height' | '--neu-image-viewer-arrow-bg' | '--neu-image-viewer-arrow-hover' | '--neu-image-viewer-bg' | '--neu-image-viewer-btn-hover' | '--neu-image-viewer-caption' | '--neu-image-viewer-muted' | '--neu-info' | '--neu-info-bg' | '--neu-info-text' | '--neu-input-background' | '--neu-input-border' | '--neu-input-focus-border' | '--neu-input-focus-ring' | '--neu-knob-display-color' | '--neu-knob-label-color' | '--neu-knob-track' | '--neu-meter-radius' | '--neu-meter-track' | '--neu-meter-track-bg' | '--neu-nav-toggle-bg' | '--neu-nav-toggle-bg-hover' | '--neu-nav-toggle-border' | '--neu-nav-toggle-color' | '--neu-nav-toggle-offset-top' | '--neu-nav-toggle-shadow' | '--neu-nav-toggle-size' | '--neu-notification-unread-bg' | '--neu-number-input-btn-size' | '--neu-number-input-height' | '--neu-number-input-stacked-min-width' | '--neu-number-input-width' | '--neu-on-primary' | '--neu-otp-cell-bg' | '--neu-otp-cell-border' | '--neu-otp-cell-focus-border' | '--neu-otp-cell-radius' | '--neu-otp-cell-size' | '--neu-otp-gap' | '--neu-overlay-bg' | '--neu-overlay-bg-soft' | '--neu-popover-bg' | '--neu-popover-border' | '--neu-popover-color' | '--neu-popover-max-width' | '--neu-popover-min-width' | '--neu-popover-padding' | '--neu-popover-radius' | '--neu-popover-shadow' | '--neu-primary' | '--neu-primary-100' | '--neu-primary-200' | '--neu-primary-50' | '--neu-primary-alpha' | '--neu-primary-contrast' | '--neu-primary-dark' | '--neu-primary-fg' | '--neu-primary-light' | '--neu-primary-soft' | '--neu-primary-solid' | '--neu-primary-solid-fg' | '--neu-primary-solid-hover' | '--neu-radius' | '--neu-radius-2xl' | '--neu-radius-full' | '--neu-radius-lg' | '--neu-radius-md' | '--neu-radius-sm' | '--neu-radius-xl' | '--neu-radius-xs' | '--neu-scroll-area-thumb' | '--neu-secondary' | '--neu-secondary-dark' | '--neu-secondary-fg' | '--neu-select-option-height' | '--neu-shadow' | '--neu-shadow-glow' | '--neu-shadow-lg' | '--neu-shadow-sm' | '--neu-shadow-xs' | '--neu-sidebar-bg' | '--neu-sidebar-collapsed-width' | '--neu-sidebar-width' | '--neu-space-1' | '--neu-space-10' | '--neu-space-12' | '--neu-space-16' | '--neu-space-2' | '--neu-space-3' | '--neu-space-4' | '--neu-space-5' | '--neu-space-6' | '--neu-space-8' | '--neu-spinner-track' | '--neu-split-button-primary-divider' | '--neu-splitter-handle-bg' | '--neu-splitter-handle-size' | '--neu-stepper-connector-gap' | '--neu-stepper-indicator-radius' | '--neu-stepper-indicator-size' | '--neu-success' | '--neu-success-bg' | '--neu-success-text' | '--neu-surface' | '--neu-surface-1' | '--neu-surface-2' | '--neu-surface-3' | '--neu-surface-hover' | '--neu-surface-inverse' | '--neu-surface-muted' | '--neu-surface-raised' | '--neu-surface-rgb' | '--neu-table-badge-danger-bg' | '--neu-table-badge-danger-text' | '--neu-table-badge-success-bg' | '--neu-table-badge-success-text' | '--neu-table-badge-warning-bg' | '--neu-table-badge-warning-text' | '--neu-table-cell-block' | '--neu-table-cell-block-compact' | '--neu-table-cell-block-relaxed' | '--neu-table-cell-inline' | '--neu-table-density-compact-padding' | '--neu-table-density-relaxed-padding' | '--neu-table-group-background' | '--neu-table-header-height' | '--neu-table-max-height' | '--neu-table-selected-background' | '--neu-table-space-sm' | '--neu-table-space-xs' | '--neu-table-state-block' | '--neu-table-sticky-offset' | '--neu-table-stripe-background' | '--neu-table-virtual-block-size' | '--neu-terminal-bg' | '--neu-terminal-border' | '--neu-terminal-error' | '--neu-terminal-font' | '--neu-terminal-muted' | '--neu-terminal-prompt' | '--neu-terminal-text' | '--neu-text' | '--neu-text-2xl' | '--neu-text-3xl' | '--neu-text-4xl' | '--neu-text-base' | '--neu-text-disabled' | '--neu-text-inverse' | '--neu-text-lg' | '--neu-text-muted' | '--neu-text-primary' | '--neu-text-secondary' | '--neu-text-sm' | '--neu-text-xl' | '--neu-text-xs' | '--neu-toast-bg' | '--neu-toast-radius' | '--neu-toast-shadow' | '--neu-toolbar-bg' | '--neu-toolbar-color' | '--neu-toolbar-primary-bg' | '--neu-toolbar-primary-color' | '--neu-tooltip-bg' | '--neu-tooltip-fg' | '--neu-tooltip-radius' | '--neu-tooltip-shadow' | '--neu-transition' | '--neu-transition-bounce' | '--neu-transition-slow' | '--neu-tree-table-cell-block' | '--neu-tree-table-cell-inline' | '--neu-tree-table-selected-background' | '--neu-tree-table-virtual-block-size' | '--neu-warning' | '--neu-warning-bg' | '--neu-warning-text' | '--neu-z-base' | '--neu-z-dropdown' | '--neu-z-modal' | '--neu-z-overlay' | '--neu-z-sidebar' | '--neu-z-sticky' | '--neu-z-toast';"
+          "declaration": "type NeuTokenName = '--neu-accent' | '--neu-alert-danger-bg' | '--neu-alert-danger-border' | '--neu-alert-danger-text' | '--neu-alert-dismiss-hover-bg' | '--neu-alert-error-bg' | '--neu-alert-error-border' | '--neu-alert-error-text' | '--neu-alert-info-bg' | '--neu-alert-info-border' | '--neu-alert-info-text' | '--neu-alert-success-bg' | '--neu-alert-success-border' | '--neu-alert-success-text' | '--neu-alert-warning-bg' | '--neu-alert-warning-border' | '--neu-alert-warning-text' | '--neu-autocomplete-option-height' | '--neu-bg' | '--neu-block-ui-bg' | '--neu-block-ui-radius' | '--neu-border' | '--neu-border-color' | '--neu-border-focus' | '--neu-border-hover' | '--neu-border-subtle' | '--neu-button-background' | '--neu-button-background-hover' | '--neu-button-border' | '--neu-button-foreground' | '--neu-button-solid-bg' | '--neu-button-solid-border' | '--neu-button-solid-fg' | '--neu-button-solid-hover-bg' | '--neu-cmd-bg' | '--neu-cmd-highlight' | '--neu-cmd-radius' | '--neu-cmd-shadow' | '--neu-code-block-accent' | '--neu-code-block-bar-bg' | '--neu-code-block-bg' | '--neu-code-block-border' | '--neu-code-block-copy-bg' | '--neu-code-block-copy-border' | '--neu-code-block-copy-hover-bg' | '--neu-code-block-copy-hover-border' | '--neu-code-block-copy-hover-text' | '--neu-code-block-copy-text' | '--neu-code-block-muted' | '--neu-code-block-text' | '--neu-context-menu-bg' | '--neu-context-menu-border' | '--neu-context-menu-color' | '--neu-context-menu-disabled-color' | '--neu-context-menu-hover' | '--neu-context-menu-radius' | '--neu-context-menu-shadow' | '--neu-dialog-body-flex' | '--neu-dialog-body-max-height' | '--neu-dialog-body-padding' | '--neu-dialog-footer-padding' | '--neu-dialog-footer-wrap' | '--neu-dialog-height' | '--neu-dialog-inset' | '--neu-dialog-margin' | '--neu-dialog-max-height' | '--neu-dialog-width-full' | '--neu-dialog-width-lg' | '--neu-dialog-width-md' | '--neu-dialog-width-sm' | '--neu-dialog-width-xl' | '--neu-error' | '--neu-error-bg' | '--neu-error-text' | '--neu-focus-color' | '--neu-focus-ring' | '--neu-focus-ring-alpha' | '--neu-focus-ring-color' | '--neu-focus-ring-offset' | '--neu-focus-ring-strong' | '--neu-focus-ring-strong-alpha' | '--neu-focus-ring-width' | '--neu-font-mono' | '--neu-font-sans' | '--neu-font-weight-semibold' | '--neu-header-height' | '--neu-image-viewer-arrow-bg' | '--neu-image-viewer-arrow-hover' | '--neu-image-viewer-bg' | '--neu-image-viewer-btn-hover' | '--neu-image-viewer-caption' | '--neu-image-viewer-muted' | '--neu-info' | '--neu-info-bg' | '--neu-info-text' | '--neu-input-background' | '--neu-input-border' | '--neu-input-focus-border' | '--neu-input-focus-ring' | '--neu-knob-display-color' | '--neu-knob-label-color' | '--neu-knob-track' | '--neu-meter-radius' | '--neu-meter-track' | '--neu-meter-track-bg' | '--neu-nav-toggle-bg' | '--neu-nav-toggle-bg-hover' | '--neu-nav-toggle-border' | '--neu-nav-toggle-color' | '--neu-nav-toggle-offset-top' | '--neu-nav-toggle-shadow' | '--neu-nav-toggle-size' | '--neu-notification-unread-bg' | '--neu-number-input-btn-size' | '--neu-number-input-height' | '--neu-number-input-stacked-min-width' | '--neu-number-input-width' | '--neu-on-primary' | '--neu-otp-cell-bg' | '--neu-otp-cell-border' | '--neu-otp-cell-focus-border' | '--neu-otp-cell-radius' | '--neu-otp-cell-size' | '--neu-otp-gap' | '--neu-overlay-bg' | '--neu-overlay-bg-soft' | '--neu-popover-bg' | '--neu-popover-border' | '--neu-popover-color' | '--neu-popover-max-width' | '--neu-popover-min-width' | '--neu-popover-padding' | '--neu-popover-radius' | '--neu-popover-shadow' | '--neu-primary' | '--neu-primary-100' | '--neu-primary-200' | '--neu-primary-50' | '--neu-primary-alpha' | '--neu-primary-contrast' | '--neu-primary-dark' | '--neu-primary-fg' | '--neu-primary-light' | '--neu-primary-soft' | '--neu-primary-solid' | '--neu-primary-solid-fg' | '--neu-primary-solid-hover' | '--neu-radius' | '--neu-radius-2xl' | '--neu-radius-full' | '--neu-radius-lg' | '--neu-radius-md' | '--neu-radius-sm' | '--neu-radius-xl' | '--neu-radius-xs' | '--neu-scroll-area-thumb' | '--neu-secondary' | '--neu-secondary-dark' | '--neu-secondary-fg' | '--neu-select-option-height' | '--neu-shadow' | '--neu-shadow-glow' | '--neu-shadow-lg' | '--neu-shadow-sm' | '--neu-shadow-xs' | '--neu-sidebar-bg' | '--neu-sidebar-collapsed-width' | '--neu-sidebar-width' | '--neu-space-1' | '--neu-space-10' | '--neu-space-12' | '--neu-space-16' | '--neu-space-2' | '--neu-space-3' | '--neu-space-4' | '--neu-space-5' | '--neu-space-6' | '--neu-space-8' | '--neu-spinner-track' | '--neu-split-button-primary-divider' | '--neu-splitter-handle-bg' | '--neu-splitter-handle-size' | '--neu-stepper-connector-gap' | '--neu-stepper-indicator-radius' | '--neu-stepper-indicator-size' | '--neu-success' | '--neu-success-bg' | '--neu-success-text' | '--neu-surface' | '--neu-surface-1' | '--neu-surface-2' | '--neu-surface-3' | '--neu-surface-hover' | '--neu-surface-inverse' | '--neu-surface-muted' | '--neu-surface-raised' | '--neu-surface-rgb' | '--neu-table-badge-danger-bg' | '--neu-table-badge-danger-text' | '--neu-table-badge-success-bg' | '--neu-table-badge-success-text' | '--neu-table-badge-warning-bg' | '--neu-table-badge-warning-text' | '--neu-table-cell-block' | '--neu-table-cell-block-compact' | '--neu-table-cell-block-relaxed' | '--neu-table-cell-inline' | '--neu-table-density-compact-padding' | '--neu-table-density-relaxed-padding' | '--neu-table-group-background' | '--neu-table-header-height' | '--neu-table-max-height' | '--neu-table-selected-background' | '--neu-table-space-sm' | '--neu-table-space-xs' | '--neu-table-state-block' | '--neu-table-sticky-offset' | '--neu-table-stripe-background' | '--neu-table-virtual-block-size' | '--neu-terminal-bg' | '--neu-terminal-border' | '--neu-terminal-error' | '--neu-terminal-font' | '--neu-terminal-muted' | '--neu-terminal-prompt' | '--neu-terminal-text' | '--neu-text' | '--neu-text-2xl' | '--neu-text-3xl' | '--neu-text-4xl' | '--neu-text-base' | '--neu-text-disabled' | '--neu-text-inverse' | '--neu-text-lg' | '--neu-text-muted' | '--neu-text-primary' | '--neu-text-secondary' | '--neu-text-sm' | '--neu-text-xl' | '--neu-text-xs' | '--neu-toast-bg' | '--neu-toast-radius' | '--neu-toast-shadow' | '--neu-toolbar-bg' | '--neu-toolbar-color' | '--neu-toolbar-primary-bg' | '--neu-toolbar-primary-color' | '--neu-tooltip-bg' | '--neu-tooltip-fg' | '--neu-tooltip-radius' | '--neu-tooltip-shadow' | '--neu-transition' | '--neu-transition-bounce' | '--neu-transition-slow' | '--neu-tree-table-cell-block' | '--neu-tree-table-cell-inline' | '--neu-tree-table-selected-background' | '--neu-tree-table-virtual-block-size' | '--neu-warning' | '--neu-warning-bg' | '--neu-warning-text' | '--neu-watermark-color' | '--neu-watermark-size' | '--neu-z-base' | '--neu-z-dropdown' | '--neu-z-modal' | '--neu-z-overlay' | '--neu-z-sidebar' | '--neu-z-sticky' | '--neu-z-toast';"
         },
         {
           "name": "provideNeuIconResolver",
@@ -6290,6 +6337,63 @@
           "name": "NeuInputTagsReorderedEvent",
           "kind": "InterfaceDeclaration",
           "declaration": "export interface NeuInputTagsReorderedEvent<V> {\n    readonly originalEvent: Event;\n    readonly value: V;\n    readonly from: number;\n    readonly to: number;\n}"
+        }
+      ]
+    },
+    "@neural-ui/core/json-editor": {
+      "types": "./types/neural-ui-core-json-editor.d.ts",
+      "sha256": "a6e1c5f470a28152275c750e3e2c44a8c9e4dbd213fab6e04fc610c39dc14614",
+      "symbols": [
+        {
+          "name": "NeuJsonEditorComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-json-editor",
+          "inputs": [
+            {
+              "name": "value",
+              "alias": "value",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "label",
+              "alias": "label",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "rows",
+              "alias": "rows",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "readonly",
+              "alias": "readonly",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "validate",
+              "alias": "validate",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<((data: unknown) => string | null) | undefined>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "value",
+              "alias": "valueChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "committed",
+              "alias": "committed",
+              "type": "import(\"@angular/core\").OutputEmitterRef<unknown>"
+            }
+          ],
+          "members": []
         }
       ]
     },
@@ -8800,6 +8904,51 @@
         }
       ]
     },
+    "@neural-ui/core/pdf-viewer": {
+      "types": "./types/neural-ui-core-pdf-viewer.d.ts",
+      "sha256": "482e82cbbbd75449ef25047ec6d1ab699293c251c76d18b163010c38bce9effd",
+      "symbols": [
+        {
+          "name": "NeuPdfViewerComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-pdf-viewer",
+          "inputs": [
+            {
+              "name": "source",
+              "alias": "source",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<Blob | Uint8Array<ArrayBufferLike>>"
+            },
+            {
+              "name": "workerSrc",
+              "alias": "workerSrc",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "filename",
+              "alias": "filename",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "pageChange",
+              "alias": "pageChange",
+              "type": "import(\"@angular/core\").OutputEmitterRef<number>"
+            },
+            {
+              "name": "loadError",
+              "alias": "loadError",
+              "type": "import(\"@angular/core\").OutputEmitterRef<string>"
+            }
+          ],
+          "members": []
+        }
+      ]
+    },
     "@neural-ui/core/phone-input": {
       "types": "./types/neural-ui-core-phone-input.d.ts",
       "sha256": "b88f57dad2e411430fccf805ce611b7ffa03c59256ea44f75b861094ecf36ba8",
@@ -9978,6 +10127,73 @@
             }
           ],
           "outputs": [],
+          "members": []
+        }
+      ]
+    },
+    "@neural-ui/core/saved-views": {
+      "types": "./types/neural-ui-core-saved-views.d.ts",
+      "sha256": "d19ac5ae5c38008cdfc348cccd232e9098d0d10b6005a17af29a9527b44eb77b",
+      "symbols": [
+        {
+          "name": "NeuSavedView",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuSavedView<T> {\n    readonly name: string;\n    readonly value: T;\n}"
+        },
+        {
+          "name": "NeuSavedViewsComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-saved-views",
+          "inputs": [
+            {
+              "name": "value",
+              "alias": "value",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<T>"
+            },
+            {
+              "name": "views",
+              "alias": "views",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<readonly NeuSavedView<T>[]>"
+            },
+            {
+              "name": "label",
+              "alias": "label",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "disabled",
+              "alias": "disabled",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "shareable",
+              "alias": "shareable",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "views",
+              "alias": "viewsChange",
+              "type": "import(\"@angular/core\").ModelSignal<readonly NeuSavedView<T>[]>"
+            },
+            {
+              "name": "applied",
+              "alias": "applied",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuSavedView<T>>"
+            },
+            {
+              "name": "shared",
+              "alias": "shared",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuSavedView<T>>"
+            }
+          ],
           "members": []
         }
       ]
@@ -15732,8 +15948,18 @@
     },
     "@neural-ui/core/uploader": {
       "types": "./types/neural-ui-core-uploader.d.ts",
-      "sha256": "c4b5d098861096de0785834144eec2710924cb11b4c01051cfe8c44eb834acfc",
+      "sha256": "7bb3af0c95a514bd2019ec9eb9c0a36a34728823559af97cde2c9b96d8376b7b",
       "symbols": [
+        {
+          "name": "NeuChunkTransport",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NeuChunkTransport = (chunk: NeuUploadChunk) => Promise<void>;"
+        },
+        {
+          "name": "NeuUploadChunk",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuUploadChunk {\n    readonly file: File;\n    readonly offset: number;\n    readonly data: Blob;\n    readonly last: boolean;\n    readonly signal: AbortSignal;\n}"
+        },
         {
           "name": "NeuUploaderComponent",
           "kind": "ClassDeclaration",
@@ -15999,6 +16225,30 @@
               "type": "import(\"@angular/core\").InputSignal<string>"
             },
             {
+              "name": "uploadChunk",
+              "alias": "uploadChunk",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<NeuChunkTransport | undefined>"
+            },
+            {
+              "name": "chunkSize",
+              "alias": "chunkSize",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "pauseLabel",
+              "alias": "pauseLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "resumeLabel",
+              "alias": "resumeLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
               "name": "inputId",
               "alias": "inputId",
               "required": false,
@@ -16019,6 +16269,11 @@
             {
               "name": "fileRemoved",
               "alias": "fileRemoved",
+              "type": "import(\"@angular/core\").OutputEmitterRef<File>"
+            },
+            {
+              "name": "uploaded",
+              "alias": "uploaded",
               "type": "import(\"@angular/core\").OutputEmitterRef<File>"
             },
             {
@@ -16062,7 +16317,7 @@
         {
           "name": "NeuUploaderFileStatus",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type NeuUploaderFileStatus = 'idle' | 'uploading' | 'success' | 'error';"
+          "declaration": "export type NeuUploaderFileStatus = 'idle' | 'paused' | 'uploading' | 'success' | 'error';"
         },
         {
           "name": "NeuUploaderSize",
@@ -16185,6 +16440,46 @@
           "name": "NeuVirtualListScrollTarget",
           "kind": "TypeAliasDeclaration",
           "declaration": "type NeuVirtualListScrollTarget<K extends NeuVirtualListKey> = {\n    readonly index: number;\n    readonly align?: 'nearest' | 'start' | 'center' | 'end';\n} | {\n    readonly key: K;\n    readonly align?: 'nearest' | 'start' | 'center' | 'end';\n};"
+        }
+      ]
+    },
+    "@neural-ui/core/watermark": {
+      "types": "./types/neural-ui-core-watermark.d.ts",
+      "sha256": "0cefe03842d445c22f4be09a07de7980f3a5781abcf1a2c0205b46be8e2d0de8",
+      "symbols": [
+        {
+          "name": "NeuWatermarkComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-watermark",
+          "inputs": [
+            {
+              "name": "text",
+              "alias": "text",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "rotation",
+              "alias": "rotation",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "opacity",
+              "alias": "opacity",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "spacing",
+              "alias": "spacing",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            }
+          ],
+          "outputs": [],
+          "members": []
         }
       ]
     }
@@ -17496,6 +17791,16 @@
       "default": "#92400e"
     },
     {
+      "name": "--neu-watermark-color",
+      "category": "semantic",
+      "default": "currentColor"
+    },
+    {
+      "name": "--neu-watermark-size",
+      "category": "semantic",
+      "default": "1rem"
+    },
+    {
       "name": "--neu-z-base",
       "category": "foundation",
       "default": "1"
@@ -17534,6 +17839,6 @@
   "assets": {
     "styles.scss": "9b9dc43287b9d53269441e4d0a90d7d732c3cfc2db7981c53281b265c6a5230d",
     "styles/_tokens.scss": "8d7fa5944a3e72cc6542b88efd54cb452e713fc94f9849e5bea103fa87e5b142",
-    "token-manifest.json": "49674e8354e1504ebff85a46d14d78e8f6277ce3917ca51e2ea26e1eff463f59"
+    "token-manifest.json": "3f4a13ecb8679dc476c813200a1c9305ea52baa26a668512eeb03e758b1e3c0c"
   }
 }

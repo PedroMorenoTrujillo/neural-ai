@@ -1,4 +1,4 @@
-# Public API — @neural-ui/core@2.4.0
+# Public API — @neural-ui/core@2.5.0
 
 Generated from the installed npm declarations, filtered by the reviewed upstream support policy. Read only the relevant entrypoint. Angular metadata and private implementation methods are excluded.
 
@@ -12,6 +12,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/avatar](avatar.md) | 5 |
 | [@neural-ui/core/avatar-group](avatar-group.md) | 1 |
 | [@neural-ui/core/badge](badge.md) | 4 |
+| [@neural-ui/core/barcode-scanner](barcode-scanner.md) | 2 |
 | [@neural-ui/core/block-ui](block-ui.md) | 2 |
 | [@neural-ui/core/bottom-sheet](bottom-sheet.md) | 2 |
 | [@neural-ui/core/breadcrumb](breadcrumb.md) | 2 |
@@ -53,6 +54,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/input-mask](input-mask.md) | 1 |
 | [@neural-ui/core/input-otp](input-otp.md) | 1 |
 | [@neural-ui/core/input-tags](input-tags.md) | 15 |
+| [@neural-ui/core/json-editor](json-editor.md) | 1 |
 | [@neural-ui/core/kanban](kanban.md) | 15 |
 | [@neural-ui/core/key-filter](key-filter.md) | 3 |
 | [@neural-ui/core/knob](knob.md) | 1 |
@@ -69,6 +71,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/pagination](pagination.md) | 2 |
 | [@neural-ui/core/panel](panel.md) | 5 |
 | [@neural-ui/core/password](password.md) | 1 |
+| [@neural-ui/core/pdf-viewer](pdf-viewer.md) | 1 |
 | [@neural-ui/core/phone-input](phone-input.md) | 4 |
 | [@neural-ui/core/pick-list](pick-list.md) | 16 |
 | [@neural-ui/core/popover](popover.md) | 3 |
@@ -78,6 +81,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/rating](rating.md) | 1 |
 | [@neural-ui/core/rich-text-editor](rich-text-editor.md) | 5 |
 | [@neural-ui/core/ripple](ripple.md) | 1 |
+| [@neural-ui/core/saved-views](saved-views.md) | 2 |
 | [@neural-ui/core/scheduler](scheduler.md) | 9 |
 | [@neural-ui/core/scroll-top](scroll-top.md) | 4 |
 | [@neural-ui/core/select](select.md) | 36 |
@@ -108,8 +112,9 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/tree](tree.md) | 33 |
 | [@neural-ui/core/tree-select](tree-select.md) | 16 |
 | [@neural-ui/core/tree-table](tree-table.md) | 99 |
-| [@neural-ui/core/uploader](uploader.md) | 6 |
+| [@neural-ui/core/uploader](uploader.md) | 8 |
 | [@neural-ui/core/url-state](url-state.md) | 1 |
 | [@neural-ui/core/virtual-list](virtual-list.md) | 6 |
+| [@neural-ui/core/watermark](watermark.md) | 1 |
 
 [Public design tokens](tokens.md)

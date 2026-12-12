@@ -1,11 +1,11 @@
 # Installation and configuration
 
-Baseline: @neural-ui/core **2.4.0**, Angular/CDK **22**. Inspect the application's existing versions before installing. Do not use a floating latest tag for this verified baseline.
+Baseline: @neural-ui/core **2.5.0**, Angular/CDK **22**. Inspect the application's existing versions before installing. Do not use a floating latest tag for this verified baseline.
 
 In an existing Angular 22 application:
 
 ```sh
-npm install @neural-ui/core@2.4.0 @angular/cdk@22
+npm install @neural-ui/core@2.5.0 @angular/cdk@22
 npm ls @neural-ui/core @angular/core @angular/common @angular/forms @angular/router @angular/cdk
 ```
 
@@ -24,6 +24,8 @@ Load the global stylesheet once in the Angular build's global SCSS:
 Do not also register it a second time via a schematic. The ng-add schematic is available, but this skill tests the manual path. In a CSS-only application, create a global SCSS file and register it in angular.json. Shared overlay styles are included by the public style entrypoint.
 
 Import components into the standalone component that owns the template. Follow [the generated API index](api/index.md), rather than importing UI components from the root barrel. For example the verified [forms example](../examples/forms.ts) uses /input, /select and /button.
+
+For `@neural-ui/core/pdf-viewer`, install `pdfjs-dist@6.5.438`. Serve its matching `build/pdf.worker.min.mjs` from the application origin as JavaScript. Bind that URL to `workerSrc` and pass a Blob or Uint8Array as `source`. For `@neural-ui/core/barcode-scanner`, install `@zxing/library@^0.21.3`. Request camera access only on user action and keep image selection available when camera access is denied. Neither peer is needed for unrelated components.
 
 Basic components need no global Neural provider. The optional provideNeuralUI root export configures locale, timeZone, now and theme.preset; see [the root configuration contract](api/core.md). Do not invent a theme mode option in that provider.
 

@@ -152,6 +152,10 @@
     "NeuQrCodeComponent": [
       "toSvg"
     ],
+    "NeuBarcodeScannerComponent": [
+      "start",
+      "stop"
+    ],
     "NeuSignaturePadComponent": [
       "clear",
       "toPng",

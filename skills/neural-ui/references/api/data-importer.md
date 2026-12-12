@@ -1,6 +1,6 @@
 # @neural-ui/core/data-importer
 
-Verified against @neural-ui/core@2.4.0. Generated; do not edit.
+Verified against @neural-ui/core@2.5.0. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -14,6 +14,7 @@ Selector: `neu-data-importer`
 | label | no | `import("@angular/core").InputSignal<string>` |
 | confirmLabel | no | `import("@angular/core").InputSignal<string>` |
 | disabled | no | `import("@angular/core").InputSignal<boolean>` |
+| editable | no | `import("@angular/core").InputSignal<boolean>` |
 
 | Output | Type |
 | --- | --- |
