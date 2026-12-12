@@ -44,7 +44,7 @@ try {
   assert.equal((await call(client, 'get_api', { ...nativeScope, entrypoint: '@neural-ui/native/button', symbol: 'NeuButtonComponent' })).contract.selector, 'neu-button');
   assert.ok((await call(client, 'list_components', { ...nativeScope })).total > 0);
   assert.ok((await call(client, 'search_documentation', { ...nativeScope, query: 'safe area' })).results.length > 0);
-  for (const id of ['forms', 'collections', 'navigation', 'overlays', 'theme']) {
+  for (const id of ['forms', 'collections', 'navigation', 'overlays', 'theme', 'haptics', 'section-list', 'breadcrumb', 'pagination', 'detail-list', 'command-palette', 'table', 'scheduler', 'kanban', 'dashboard-grid']) {
     const example = await call(client, 'get_example', { ...nativeScope, id });
     assert.equal((await call(client, 'validate_usage', { ...nativeScope, source: example.text })).valid, true);
   }

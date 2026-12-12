@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/native",
-  "version": "0.1.0-beta.21",
+  "version": "0.1.0-beta.23",
   "entrypoints": {
     "@neural-ui/native": {
       "types": "./dist/index.d.ts",
-      "sha256": "42f7c5bdeace97d0f8cb175b5fa9754a41f87f18d7bc241d06c090132b3e2d73",
+      "sha256": "d526a06eac986e90e39f5b5839030c116e49544243f3cfe67fef4cf6180a4eee",
       "symbols": [
         {
           "name": "formatMask",
@@ -439,6 +439,51 @@
           "name": "NeuBottomSheetHeight",
           "kind": "TypeAliasDeclaration",
           "declaration": "export type NeuBottomSheetHeight = 'auto' | 'sm' | 'md' | 'lg' | 'full';"
+        },
+        {
+          "name": "NeuBreadcrumbComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-breadcrumb",
+          "inputs": [
+            {
+              "name": "items",
+              "alias": "items",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuBreadcrumbItem[]>"
+            },
+            {
+              "name": "separator",
+              "alias": "separator",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "expandLabel",
+              "alias": "expandLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "collapseLabel",
+              "alias": "collapseLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "selected",
+              "alias": "selected",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuBreadcrumbItem>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuBreadcrumbItem",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuBreadcrumbItem {\n    readonly id: string;\n    readonly label: string;\n    readonly disabled?: boolean;\n}"
         },
         {
           "name": "NeuButtonComponent",
@@ -1140,6 +1185,62 @@
           "declaration": "export type NeuColorScheme = 'system' | 'light' | 'dark';"
         },
         {
+          "name": "NeuCommand",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuCommand {\n    readonly id: string;\n    readonly label: string;\n    readonly detail?: string;\n    readonly keywords?: readonly string[];\n    readonly disabled?: boolean;\n}"
+        },
+        {
+          "name": "NeuCommandPaletteComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-command-palette",
+          "inputs": [
+            {
+              "name": "commands",
+              "alias": "commands",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuCommand[]>"
+            },
+            {
+              "name": "query",
+              "alias": "query",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "searchLabel",
+              "alias": "searchLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "placeholder",
+              "alias": "placeholder",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "query",
+              "alias": "queryChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "commandAction",
+              "alias": "commandAction",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuCommand>"
+            }
+          ],
+          "members": []
+        },
+        {
           "name": "NeuConfirmDialogComponent",
           "kind": "ClassDeclaration",
           "angularKind": "component",
@@ -1301,6 +1402,92 @@
               "type": "import(\"@angular/core\").OutputEmitterRef<void>"
             }
           ],
+          "members": []
+        },
+        {
+          "name": "NeuDashboardGridComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-dashboard-grid",
+          "inputs": [
+            {
+              "name": "order",
+              "alias": "order",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<readonly string[]>"
+            },
+            {
+              "name": "columns",
+              "alias": "columns",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "minTileWidth",
+              "alias": "minTileWidth",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "framed",
+              "alias": "framed",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "editing",
+              "alias": "editing",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "earlierLabel",
+              "alias": "earlierLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "laterLabel",
+              "alias": "laterLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "order",
+              "alias": "orderChange",
+              "type": "import(\"@angular/core\").ModelSignal<readonly string[]>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuDashboardTileDirective",
+          "kind": "ClassDeclaration",
+          "angularKind": "directive",
+          "selector": "ng-template[neuDashboardTile]",
+          "inputs": [
+            {
+              "name": "id",
+              "alias": "neuDashboardTile",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "label",
+              "alias": "label",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "span",
+              "alias": "span",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            }
+          ],
+          "outputs": [],
           "members": []
         },
         {
@@ -1557,6 +1744,45 @@
               "name": "touch",
               "alias": "touch",
               "type": "import(\"@angular/core\").OutputEmitterRef<void>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuDetailItem",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuDetailItem {\n    readonly id: string;\n    readonly label: string;\n    readonly value: string;\n    readonly action?: string;\n}"
+        },
+        {
+          "name": "NeuDetailListComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-detail-list",
+          "inputs": [
+            {
+              "name": "items",
+              "alias": "items",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuDetailItem[]>"
+            },
+            {
+              "name": "columns",
+              "alias": "columns",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "emptyValue",
+              "alias": "emptyValue",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "action",
+              "alias": "action",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuDetailItem>"
             }
           ],
           "members": []
@@ -2525,6 +2751,89 @@
           "members": []
         },
         {
+          "name": "NeuKanbanCard",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuKanbanCard {\n    readonly id: string;\n    readonly column: string;\n    readonly title: string;\n    readonly description?: string;\n    readonly tag?: string;\n    readonly disabled?: boolean;\n}"
+        },
+        {
+          "name": "NeuKanbanColumn",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuKanbanColumn {\n    readonly id: string;\n    readonly label: string;\n    readonly limit?: number;\n}"
+        },
+        {
+          "name": "NeuKanbanComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-kanban",
+          "inputs": [
+            {
+              "name": "columns",
+              "alias": "columns",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuKanbanColumn[]>"
+            },
+            {
+              "name": "cards",
+              "alias": "cards",
+              "required": true,
+              "type": "import(\"@angular/core\").ModelSignal<readonly NeuKanbanCard[]>"
+            },
+            {
+              "name": "current",
+              "alias": "current",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "readonly",
+              "alias": "readonly",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "moveLabel",
+              "alias": "moveLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "fullLabel",
+              "alias": "fullLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "cards",
+              "alias": "cardsChange",
+              "type": "import(\"@angular/core\").ModelSignal<readonly NeuKanbanCard[]>"
+            },
+            {
+              "name": "current",
+              "alias": "currentChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "cardMove",
+              "alias": "cardMove",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuKanbanMove>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuKanbanMove",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuKanbanMove {\n    readonly id: string;\n    readonly from: string;\n    readonly to: string;\n}"
+        },
+        {
           "name": "NeuListboxComponent",
           "kind": "ClassDeclaration",
           "angularKind": "component",
@@ -2982,6 +3291,70 @@
           "name": "NeuOption",
           "kind": "InterfaceDeclaration",
           "declaration": "export interface NeuOption {\n    readonly id: string;\n    readonly label: string;\n    readonly description?: string;\n    readonly disabled?: boolean;\n}"
+        },
+        {
+          "name": "NeuPaginationComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-pagination",
+          "inputs": [
+            {
+              "name": "total",
+              "alias": "total",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "pageSize",
+              "alias": "pageSize",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "page",
+              "alias": "page",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<number>"
+            },
+            {
+              "name": "maxVisible",
+              "alias": "maxVisible",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "pageLabel",
+              "alias": "pageLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "previousLabel",
+              "alias": "previousLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "nextLabel",
+              "alias": "nextLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "page",
+              "alias": "pageChange",
+              "type": "import(\"@angular/core\").ModelSignal<number>"
+            }
+          ],
+          "members": []
         },
         {
           "name": "NeuPanelComponent",
@@ -3461,6 +3834,91 @@
             }
           ],
           "members": []
+        },
+        {
+          "name": "NeuSchedulerComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-scheduler",
+          "inputs": [
+            {
+              "name": "date",
+              "alias": "date",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "events",
+              "alias": "events",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuSchedulerEvent[]>"
+            },
+            {
+              "name": "locale",
+              "alias": "locale",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "firstDay",
+              "alias": "firstDay",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<0 | 1>"
+            },
+            {
+              "name": "view",
+              "alias": "view",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<\"auto\" | \"day\" | \"week\">"
+            },
+            {
+              "name": "selection",
+              "alias": "selection",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "previousLabel",
+              "alias": "previousLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "nextLabel",
+              "alias": "nextLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "date",
+              "alias": "dateChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "selection",
+              "alias": "selectionChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "selected",
+              "alias": "selected",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuSchedulerEvent>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuSchedulerEvent",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuSchedulerEvent {\n    readonly id: string;\n    readonly title: string;\n    readonly date: string;\n    readonly start: string;\n    readonly end: string;\n    readonly detail?: string;\n}"
         },
         {
           "name": "NeuSectionListComponent",
@@ -4264,6 +4722,90 @@
             }
           ],
           "members": []
+        },
+        {
+          "name": "NeuTableColumn",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuTableColumn<Row> {\n    readonly key: string;\n    readonly label: string;\n    readonly value: (row: Row) => string | number;\n    readonly format?: (row: Row) => string;\n    readonly align?: \"start\" | \"end\";\n    readonly sortable?: boolean;\n}"
+        },
+        {
+          "name": "NeuTableComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-table",
+          "inputs": [
+            {
+              "name": "rows",
+              "alias": "rows",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly Row[]>"
+            },
+            {
+              "name": "columns",
+              "alias": "columns",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuTableColumn<Row>[]>"
+            },
+            {
+              "name": "query",
+              "alias": "query",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "selection",
+              "alias": "selection",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "sort",
+              "alias": "sort",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<NeuTableSort | null>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "ascendingLabel",
+              "alias": "ascendingLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "descendingLabel",
+              "alias": "descendingLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "selection",
+              "alias": "selectionChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "sort",
+              "alias": "sortChange",
+              "type": "import(\"@angular/core\").ModelSignal<NeuTableSort | null>"
+            },
+            {
+              "name": "selected",
+              "alias": "selected",
+              "type": "import(\"@angular/core\").OutputEmitterRef<Row>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuTableSort",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuTableSort {\n    readonly key: string;\n    readonly direction: \"asc\" | \"desc\";\n}"
         },
         {
           "name": "NeuTabPanelComponent",
@@ -5460,6 +6002,57 @@
         }
       ]
     },
+    "@neural-ui/native/breadcrumb": {
+      "types": "./dist/breadcrumb/index.d.ts",
+      "sha256": "7055dd7808ed4541a5f5776344bc0403a9752f749920a183d1263bc1a4b8e0d8",
+      "symbols": [
+        {
+          "name": "NeuBreadcrumbComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-breadcrumb",
+          "inputs": [
+            {
+              "name": "items",
+              "alias": "items",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuBreadcrumbItem[]>"
+            },
+            {
+              "name": "separator",
+              "alias": "separator",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "expandLabel",
+              "alias": "expandLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "collapseLabel",
+              "alias": "collapseLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "selected",
+              "alias": "selected",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuBreadcrumbItem>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuBreadcrumbItem",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuBreadcrumbItem {\n    readonly id: string;\n    readonly label: string;\n    readonly disabled?: boolean;\n}"
+        }
+      ]
+    },
     "@neural-ui/native/button": {
       "types": "./dist/button/index.d.ts",
       "sha256": "86c073df766369e08e0cf8f3ced994229259d2fd212f4e0d0442f4abcc1440fe",
@@ -6202,6 +6795,68 @@
         }
       ]
     },
+    "@neural-ui/native/command-palette": {
+      "types": "./dist/command-palette/index.d.ts",
+      "sha256": "5447b634ac6e11ede720f485547362ce0f5b87cc4249438f31c6c6733ec55114",
+      "symbols": [
+        {
+          "name": "NeuCommand",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuCommand {\n    readonly id: string;\n    readonly label: string;\n    readonly detail?: string;\n    readonly keywords?: readonly string[];\n    readonly disabled?: boolean;\n}"
+        },
+        {
+          "name": "NeuCommandPaletteComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-command-palette",
+          "inputs": [
+            {
+              "name": "commands",
+              "alias": "commands",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuCommand[]>"
+            },
+            {
+              "name": "query",
+              "alias": "query",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "searchLabel",
+              "alias": "searchLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "placeholder",
+              "alias": "placeholder",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "query",
+              "alias": "queryChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "commandAction",
+              "alias": "commandAction",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuCommand>"
+            }
+          ],
+          "members": []
+        }
+      ]
+    },
     "@neural-ui/native/confirm-dialog": {
       "types": "./dist/confirm-dialog/index.d.ts",
       "sha256": "4e1029b3d350bf46371f00d3a65fa6144664b71dc55a6daa38894d75265c4f86",
@@ -6374,6 +7029,98 @@
               "type": "import(\"@angular/core\").OutputEmitterRef<void>"
             }
           ],
+          "members": []
+        }
+      ]
+    },
+    "@neural-ui/native/dashboard-grid": {
+      "types": "./dist/dashboard-grid/index.d.ts",
+      "sha256": "eba0cfe61c435317a96c7dd0aade86327d93e06a40c688154a44c729da3ec914",
+      "symbols": [
+        {
+          "name": "NeuDashboardGridComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-dashboard-grid",
+          "inputs": [
+            {
+              "name": "order",
+              "alias": "order",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<readonly string[]>"
+            },
+            {
+              "name": "columns",
+              "alias": "columns",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "minTileWidth",
+              "alias": "minTileWidth",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "framed",
+              "alias": "framed",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "editing",
+              "alias": "editing",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "earlierLabel",
+              "alias": "earlierLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "laterLabel",
+              "alias": "laterLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "order",
+              "alias": "orderChange",
+              "type": "import(\"@angular/core\").ModelSignal<readonly string[]>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuDashboardTileDirective",
+          "kind": "ClassDeclaration",
+          "angularKind": "directive",
+          "selector": "ng-template[neuDashboardTile]",
+          "inputs": [
+            {
+              "name": "id",
+              "alias": "neuDashboardTile",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "label",
+              "alias": "label",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "span",
+              "alias": "span",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            }
+          ],
+          "outputs": [],
           "members": []
         }
       ]
@@ -6642,6 +7389,51 @@
               "name": "touch",
               "alias": "touch",
               "type": "import(\"@angular/core\").OutputEmitterRef<void>"
+            }
+          ],
+          "members": []
+        }
+      ]
+    },
+    "@neural-ui/native/detail-list": {
+      "types": "./dist/detail-list/index.d.ts",
+      "sha256": "c08af98e79e63a5785fe2eb94ebe7f9e86d642034c8c3d933bce659b5e05da74",
+      "symbols": [
+        {
+          "name": "NeuDetailItem",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuDetailItem {\n    readonly id: string;\n    readonly label: string;\n    readonly value: string;\n    readonly action?: string;\n}"
+        },
+        {
+          "name": "NeuDetailListComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-detail-list",
+          "inputs": [
+            {
+              "name": "items",
+              "alias": "items",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuDetailItem[]>"
+            },
+            {
+              "name": "columns",
+              "alias": "columns",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "emptyValue",
+              "alias": "emptyValue",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "action",
+              "alias": "action",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuDetailItem>"
             }
           ],
           "members": []
@@ -7799,6 +8591,95 @@
         }
       ]
     },
+    "@neural-ui/native/kanban": {
+      "types": "./dist/kanban/index.d.ts",
+      "sha256": "da30555a0d1d702d7db65b00d58ec0cb911b6fc43ae752be2abb383b30abe4fa",
+      "symbols": [
+        {
+          "name": "NeuKanbanCard",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuKanbanCard {\n    readonly id: string;\n    readonly column: string;\n    readonly title: string;\n    readonly description?: string;\n    readonly tag?: string;\n    readonly disabled?: boolean;\n}"
+        },
+        {
+          "name": "NeuKanbanColumn",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuKanbanColumn {\n    readonly id: string;\n    readonly label: string;\n    readonly limit?: number;\n}"
+        },
+        {
+          "name": "NeuKanbanComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-kanban",
+          "inputs": [
+            {
+              "name": "columns",
+              "alias": "columns",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuKanbanColumn[]>"
+            },
+            {
+              "name": "cards",
+              "alias": "cards",
+              "required": true,
+              "type": "import(\"@angular/core\").ModelSignal<readonly NeuKanbanCard[]>"
+            },
+            {
+              "name": "current",
+              "alias": "current",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "readonly",
+              "alias": "readonly",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "moveLabel",
+              "alias": "moveLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "fullLabel",
+              "alias": "fullLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "cards",
+              "alias": "cardsChange",
+              "type": "import(\"@angular/core\").ModelSignal<readonly NeuKanbanCard[]>"
+            },
+            {
+              "name": "current",
+              "alias": "currentChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "cardMove",
+              "alias": "cardMove",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuKanbanMove>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuKanbanMove",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuKanbanMove {\n    readonly id: string;\n    readonly from: string;\n    readonly to: string;\n}"
+        }
+      ]
+    },
     "@neural-ui/native/listbox": {
       "types": "./dist/listbox/index.d.ts",
       "sha256": "3a1162b2c663b9abfa90c173cf64ba6ca0afafcbf67f5c605bd624b543a92a49",
@@ -8289,6 +9170,76 @@
               "name": "touch",
               "alias": "touch",
               "type": "import(\"@angular/core\").OutputEmitterRef<void>"
+            }
+          ],
+          "members": []
+        }
+      ]
+    },
+    "@neural-ui/native/pagination": {
+      "types": "./dist/pagination/index.d.ts",
+      "sha256": "5e67bf513a40544a4ea397c736dea72c01d861fa022f1cc93c9283b32ea8c96e",
+      "symbols": [
+        {
+          "name": "NeuPaginationComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-pagination",
+          "inputs": [
+            {
+              "name": "total",
+              "alias": "total",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "pageSize",
+              "alias": "pageSize",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "page",
+              "alias": "page",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<number>"
+            },
+            {
+              "name": "maxVisible",
+              "alias": "maxVisible",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "pageLabel",
+              "alias": "pageLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "previousLabel",
+              "alias": "previousLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "nextLabel",
+              "alias": "nextLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "page",
+              "alias": "pageChange",
+              "type": "import(\"@angular/core\").ModelSignal<number>"
             }
           ],
           "members": []
@@ -8813,6 +9764,97 @@
             }
           ],
           "members": []
+        }
+      ]
+    },
+    "@neural-ui/native/scheduler": {
+      "types": "./dist/scheduler/index.d.ts",
+      "sha256": "d5ec7e20e3d1b2727122dd79520eb27d8ef0a4d5f6a82553b1db6b29ab2c1148",
+      "symbols": [
+        {
+          "name": "NeuSchedulerComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-scheduler",
+          "inputs": [
+            {
+              "name": "date",
+              "alias": "date",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "events",
+              "alias": "events",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuSchedulerEvent[]>"
+            },
+            {
+              "name": "locale",
+              "alias": "locale",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "firstDay",
+              "alias": "firstDay",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<0 | 1>"
+            },
+            {
+              "name": "view",
+              "alias": "view",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<\"auto\" | \"day\" | \"week\">"
+            },
+            {
+              "name": "selection",
+              "alias": "selection",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "previousLabel",
+              "alias": "previousLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "nextLabel",
+              "alias": "nextLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "date",
+              "alias": "dateChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "selection",
+              "alias": "selectionChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "selected",
+              "alias": "selected",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuSchedulerEvent>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuSchedulerEvent",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuSchedulerEvent {\n    readonly id: string;\n    readonly title: string;\n    readonly date: string;\n    readonly start: string;\n    readonly end: string;\n    readonly detail?: string;\n}"
         }
       ]
     },
@@ -9671,6 +10713,96 @@
             }
           ],
           "members": []
+        }
+      ]
+    },
+    "@neural-ui/native/table": {
+      "types": "./dist/table/index.d.ts",
+      "sha256": "e89fb9e2b97c1e961ebb96c054847bb10f00e56c3f16d04a766b12ae016facb8",
+      "symbols": [
+        {
+          "name": "NeuTableColumn",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuTableColumn<Row> {\n    readonly key: string;\n    readonly label: string;\n    readonly value: (row: Row) => string | number;\n    readonly format?: (row: Row) => string;\n    readonly align?: \"start\" | \"end\";\n    readonly sortable?: boolean;\n}"
+        },
+        {
+          "name": "NeuTableComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-table",
+          "inputs": [
+            {
+              "name": "rows",
+              "alias": "rows",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly Row[]>"
+            },
+            {
+              "name": "columns",
+              "alias": "columns",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuTableColumn<Row>[]>"
+            },
+            {
+              "name": "query",
+              "alias": "query",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "selection",
+              "alias": "selection",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "sort",
+              "alias": "sort",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<NeuTableSort | null>"
+            },
+            {
+              "name": "emptyLabel",
+              "alias": "emptyLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "ascendingLabel",
+              "alias": "ascendingLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "descendingLabel",
+              "alias": "descendingLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "selection",
+              "alias": "selectionChange",
+              "type": "import(\"@angular/core\").ModelSignal<string>"
+            },
+            {
+              "name": "sort",
+              "alias": "sortChange",
+              "type": "import(\"@angular/core\").ModelSignal<NeuTableSort | null>"
+            },
+            {
+              "name": "selected",
+              "alias": "selected",
+              "type": "import(\"@angular/core\").OutputEmitterRef<Row>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuTableSort",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuTableSort {\n    readonly key: string;\n    readonly direction: \"asc\" | \"desc\";\n}"
         }
       ]
     },

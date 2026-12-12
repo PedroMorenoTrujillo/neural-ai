@@ -10,7 +10,7 @@ import { tokenDefaults } from '../../scripts/native-api.mjs';
 const catalog = loadCatalog('native');
 test('Native catalogue has exact npm-derived bindings, tokens and canonical references', () => {
   assert.deepEqual(catalog.api, JSON.parse(readFileSync(root+'evidence/native-api.json')));
-  assert.equal(Object.keys(catalog.api.entrypoints).length,69);
+  assert.equal(Object.keys(catalog.api.entrypoints).length,77);
   assert.equal(catalog.api.tokens.length,28);
   for(const doc of [...catalog.documents,...catalog.examples]) assert.equal(doc.text,readFileSync(root+doc.source,'utf8'));
   const input=catalog.api.entrypoints['@neural-ui/native/input'].symbols.find(x=>x.name==='NeuInputComponent');
@@ -71,7 +71,7 @@ test('real MCP client selects Native on every tool and keeps Web defaults isolat
     const docs=await call(client,'search_documentation',{...scope,query:'safe area'});
     const resource=await client.readResource({uri:docs.results[0].uri});
     assert(resource.contents[0].text.includes(docs.results[0].excerpt));
-    for(const id of ['forms','collections','navigation','overlays','theme','haptics','section-list']){
+    for(const id of ['forms','collections','navigation','overlays','theme','haptics','section-list','breadcrumb','pagination','detail-list','command-palette','table','scheduler','kanban','dashboard-grid']){
       const example=await call(client,'get_example',{...scope,id});
       const report=await call(client,'validate_usage',{...scope,source:example.text});
       assert.equal(report.valid,true,JSON.stringify(report));
