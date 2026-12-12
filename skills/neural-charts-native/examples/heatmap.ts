@@ -40,5 +40,8 @@ export class ShiftHeatmap {
       { id: 'tue-am', rowId: 'am', columnId: 'tue', value: 12 },
     ],
   } as const satisfies NativeHeatmapData;
-  readonly options = intervals;
+  readonly options = {
+    ...intervals,
+    space: { mode: 'matrix', camera: { tilt: 18, rotation: -12 } },
+  } as const satisfies NativeChartOptions<'heatmap'>;
 }

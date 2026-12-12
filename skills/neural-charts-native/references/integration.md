@@ -46,6 +46,10 @@ For a numeric or time line chart, enable its X viewport and pass its template re
 
 Use `NativeChartDrilldown` with `NativeChartDrilldownData` for hierarchical navigation. Set a root node and explicit datum-to-node links. Listen to `navigationChange` for the selected node and trail. [Component API](https://charts-native.neuralui.org/docs/api)
 
+## 3D views
+
+Use the family-specific `NativeChartOptions` type to check `space`. For a heatmap set `space.mode` to `matrix`. For contour data choose `surface` or `wireframe`. Leave `space` out for a flat view. Read `PlanSpaceCamera` and `PlanSpaceOptions` from `@neural-charts/native` when typing camera settings. The [heatmap screen](../examples/heatmap.ts) shows a tilted camera.
+
 ## Verify touch and accessibility
 
 On iOS and Android, touch and hold a data mark to inspect its tooltip. Release on the chart to keep the selection. Verify the gesture in an installed app.

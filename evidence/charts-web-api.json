@@ -1,12 +1,32 @@
 {
   "schemaVersion": 1,
   "package": "@neural-charts/web",
-  "version": "1.2.2",
+  "version": "1.5.1",
   "entrypoints": {
     "@neural-charts/web": {
       "types": "./dist/index.d.ts",
-      "sha256": "274b541917fb640f5324ef57888bcafe248c0049fb5d0d52a132b30cd83b12a4",
+      "sha256": "a3ea88b02c508d135576fc733dd5ba3b23ebd9e258e1e42f1b7bc050e137e26c",
       "symbols": [
+        {
+          "name": "addGanttTask",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function addGanttTask(data: ChartGanttData, task: ChartGanttTask): ChartResult<ChartGanttData>;"
+        },
+        {
+          "name": "applyChartDrawingChange",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function applyChartDrawingChange(drawings: readonly ChartDrawing[], change: ChartDrawingChange): ChartResult<readonly ChartDrawing[]>;"
+        },
+        {
+          "name": "applyGanttTaskEdit",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function applyGanttTaskEdit(data: ChartGanttData, edit: ChartGanttTaskEdit): ChartResult<ChartGanttData>;"
+        },
+        {
+          "name": "applyNetworkNodeEdit",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function applyNetworkNodeEdit(data: ChartNetworkData, edit: Pick<ChartNetworkNodeEdit, 'id'> & {\n    readonly position: ChartNetworkPosition | null;\n}): ChartResult<ChartNetworkData>;"
+        },
         {
           "name": "ChartAccessibilityOptions",
           "kind": "InterfaceDeclaration",
@@ -18,19 +38,34 @@
           "declaration": "export interface ChartActivePoint {\n    readonly id: ChartPointId;\n    readonly key: string;\n}"
         },
         {
+          "name": "ChartAdditionalYAxisOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartAdditionalYAxisOptions extends Omit<ChartAxisOptions, \"mirrorCategoryLabels\"> {\n    readonly id: string;\n}"
+        },
+        {
           "name": "ChartAxisLabelContext",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartAxisLabelContext extends ContentContext {\n    readonly axis: \"x\" | \"y\" | \"secondaryY\";\n    readonly index: number;\n    readonly tick: Readonly<{\n        label: string;\n        value?: number | string;\n        type?: string;\n    }>;\n}"
+          "declaration": "export interface ChartAxisLabelContext extends ContentContext {\n    readonly axis: \"x\" | \"y\" | \"secondaryY\";\n    readonly valueAxisId?: string;\n    readonly index: number;\n    readonly tick: Readonly<{\n        label: string;\n        value?: number | string;\n        type?: string;\n    }>;\n}"
         },
         {
           "name": "ChartAxisOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartAxisOptions {\n    readonly visible?: boolean;\n    readonly title?: string;\n    readonly titleStyle?: ChartTextStyle;\n    readonly numberFormat?: ChartNumberFormat;\n    readonly labels?: Readonly<{\n        maxLines?: 1 | 2 | 3;\n        maxCharacters?: number;\n        rotation?: number;\n        layout?: ChartLabelLayout;\n        style?: Omit<ChartTextStyle, \"align\">;\n    }>;\n}"
+          "declaration": "export interface ChartAxisOptions {\n    readonly visible?: boolean;\n    readonly title?: string;\n    readonly accessibilityDescription?: string;\n    readonly mirrorCategoryLabels?: boolean;\n    readonly titleStyle?: ChartTextStyle;\n    readonly numberFormat?: ChartNumberFormat;\n    readonly labels?: Readonly<{\n        maxLines?: 1 | 2 | 3;\n        maxCharacters?: number;\n        rotation?: number;\n        layout?: ChartLabelLayout;\n        style?: Omit<ChartTextStyle, \"align\">;\n    }>;\n}"
         },
         {
           "name": "chartCapabilities",
           "kind": "VariableDeclaration",
-          "declaration": "chartCapabilities: {\n    readonly abands: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ad: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ao: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly apo: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly aroon: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly aroonoscillator: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly atr: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly bb: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly candlestick: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly cci: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly chaikin: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly cmf: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly cmo: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly dema: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly disparityindex: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly dmi: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly dpo: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ema: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly flags: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly heikinashi: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly hlc: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly hollowcandlestick: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ikh: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly keltnerchannels: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly klinger: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly linearregression: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly linearregressionangle: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly linearregressionintercept: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly linearregressionslope: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly macd: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly mfi: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly momentum: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly natr: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly obv: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ohlc: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly pc: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly pivotpoints: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly pointandfigure: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ppo: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly priceenvelopes: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly psar: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly renko: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly roc: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly rsi: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly slowstochastic: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly sma: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly stochastic: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly supertrend: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly tema: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly trendline: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly trix: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly vbp: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly vwap: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly williamsr: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly wma: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly zigzag: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly fan: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly regression: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly flame: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"x\";\n        readonly measured: true;\n    };\n    readonly violin: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly dendrogram: {\n        readonly axes: \"hierarchy\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly parallel: {\n        readonly axes: \"parallel\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly heatmap: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly venn: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly wordcloud: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly pictorial: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly tilemap: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly contour: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly dependencywheel: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly arcdiagram: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly chord: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly bullet: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly variwide: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"y\";\n        readonly measured: true;\n    };\n    readonly xrange: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"x\";\n        readonly measured: true;\n    };\n    readonly timeline: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"x\";\n        readonly measured: true;\n    };\n    readonly vector: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly windbarb: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly line: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly column: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly bar: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly area: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly spline: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly areaspline: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly streamgraph: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly arearange: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly areasplinerange: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly columnrange: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly boxplot: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly errorbar: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly mixed: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly waterfall: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly lollipop: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly dumbbell: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly columnpyramid: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly scatter: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly bubble: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly polygon: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly histogram: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly bellcurve: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly pareto: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"x\";\n        readonly measured: false;\n    };\n    readonly pie: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly donut: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly gauge: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly variablepie: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly item: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly treemap: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly sunburst: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly funnel: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly pyramid: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly sankey: {\n        readonly axes: \"none\";\n        readonly viewport: \"xy\";\n        readonly measured: true;\n    };\n    readonly treegraph: {\n        readonly axes: \"none\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly organization: {\n        readonly axes: \"none\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly networkgraph: {\n        readonly axes: \"none\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly packedbubble: {\n        readonly axes: \"none\";\n        readonly viewport: \"xy\";\n        readonly measured: true;\n    };\n    readonly radar: {\n        readonly axes: \"radial\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly polar: {\n        readonly axes: \"radial\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly windrose: {\n        readonly axes: \"radial\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly radialbar: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n}"
+          "declaration": "chartCapabilities: {\n    readonly abands: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ad: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ao: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly apo: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly aroon: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly aroonoscillator: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly atr: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly bb: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly candlestick: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly cci: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly chaikin: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly cmf: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly cmo: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly dema: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly disparityindex: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly dmi: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly dpo: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ema: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly flags: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly heikinashi: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly hlc: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly hollowcandlestick: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ikh: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly keltnerchannels: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly klinger: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly linearregression: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly linearregressionangle: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly linearregressionintercept: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly linearregressionslope: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly macd: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly mfi: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly momentum: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly natr: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly obv: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ohlc: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly pc: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly pivotpoints: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly pointandfigure: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly ppo: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly priceenvelopes: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly psar: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly renko: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly roc: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly rsi: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly slowstochastic: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly sma: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly stochastic: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly supertrend: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly tema: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly trendline: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly trix: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly vbp: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly vwap: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly williamsr: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly wma: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly zigzag: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"xy\";\n    };\n    readonly fan: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly regression: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly flame: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"x\";\n        readonly measured: true;\n    };\n    readonly violin: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly dendrogram: {\n        readonly axes: \"hierarchy\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly parallel: {\n        readonly axes: \"parallel\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly heatmap: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly venn: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly wordcloud: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly pictorial: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly tilemap: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly contour: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly dependencywheel: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly arcdiagram: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly chord: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly bullet: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly variwide: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"y\";\n        readonly measured: true;\n    };\n    readonly xrange: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"x\";\n        readonly measured: true;\n    };\n    readonly timeline: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"x\";\n        readonly measured: true;\n    };\n    readonly vector: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly windbarb: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly line: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly column: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly bar: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly area: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly spline: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly areaspline: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly streamgraph: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly arearange: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly areasplinerange: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly columnrange: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly boxplot: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly errorbar: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly mixed: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly waterfall: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: false;\n    };\n    readonly lollipop: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly dumbbell: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly columnpyramid: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly scatter: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly bubble: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly polygon: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly histogram: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly bellcurve: {\n        readonly axes: \"cartesian\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly pareto: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"x\";\n        readonly measured: false;\n    };\n    readonly pie: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly donut: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly gauge: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: false;\n    };\n    readonly variablepie: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly item: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly treemap: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly sunburst: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly funnel: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly pyramid: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly sankey: {\n        readonly axes: \"none\";\n        readonly viewport: \"xy\";\n        readonly measured: true;\n    };\n    readonly treegraph: {\n        readonly axes: \"none\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly organization: {\n        readonly axes: \"none\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly networkgraph: {\n        readonly axes: \"none\";\n        readonly viewport: \"any\";\n        readonly measured: true;\n    };\n    readonly packedbubble: {\n        readonly axes: \"none\";\n        readonly viewport: \"xy\";\n        readonly measured: true;\n    };\n    readonly radar: {\n        readonly axes: \"radial\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly polar: {\n        readonly axes: \"radial\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly stellar: {\n        readonly axes: \"radial\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly windrose: {\n        readonly axes: \"radial\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly radialbar: {\n        readonly axes: \"none\";\n        readonly viewport: false;\n        readonly measured: true;\n    };\n    readonly gantt: {\n        readonly axes: \"cartesian\";\n        readonly viewport: \"x\";\n        readonly measured: true;\n    };\n}"
+        },
+        {
+          "name": "ChartColumnPlacement",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartColumnPlacement = NonNullable<ChartLayoutOptions['columnPlacement']>;"
+        },
+        {
+          "name": "ChartColumnPlacementSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartColumnPlacementSeries = NonNullable<ChartColumnPlacement['series']>[number];"
         },
         {
           "name": "ChartContentContext",
@@ -70,7 +105,7 @@
         {
           "name": "ChartController",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartController {\n    update(data: ChartData, options?: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateOptions(options: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateContent(content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    getFrame(): PlanFrame;\n    getSelection(): readonly ChartPointId[];\n    getHiddenSeriesIds(): readonly string[];\n    setViewport(value: PlanViewportValue): ChartResult<PlanViewportValue>;\n    zoomBy(factor: number): ChartResult<PlanViewportValue>;\n    resetViewport(): ChartResult<PlanViewportValue>;\n    exportSvg(options?: import(\"./export-layout.js\").SvgExportOptions): string;\n    exportCsv(options?: import(\"./export.js\").CsvExportOptions): ChartResult<string>;\n    exportPng(options?: import(\"./export.js\").PngExportOptions): Promise<Blob>;\n    destroy(): void;\n}"
+          "declaration": "export interface ChartController {\n    update(data: ChartData, options?: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateOptions(options: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateContent(content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    getFrame(): PlanFrame;\n    getSelection(): readonly ChartPointId[];\n    getHiddenSeriesIds(): readonly string[];\n    setViewport(value: PlanViewportValue): ChartResult<PlanViewportValue>;\n    zoomBy(factor: number): ChartResult<PlanViewportValue>;\n    resetViewport(): ChartResult<PlanViewportValue>;\n    setSpaceCamera(camera: ChartSpaceCamera): ChartResult<number>;\n    resetSpaceCamera(): ChartResult<number>;\n    getSpaceCamera(): ChartSpaceCamera | undefined;\n    exportSvg(options?: import(\"./export-layout.js\").SvgExportOptions): string;\n    exportCsv(options?: import(\"./export.js\").CsvExportOptions): ChartResult<string>;\n    exportPng(options?: import(\"./export.js\").PngExportOptions): Promise<Blob>;\n    exportPdf(options?: import(\"./export.js\").PdfExportOptions): Promise<Blob>;\n    destroy(): void;\n}"
         },
         {
           "name": "ChartData",
@@ -98,14 +133,199 @@
           "declaration": "export type ChartDiagnostic = Readonly<{\n    code: string;\n    reason: string;\n    path: string;\n    message: string;\n}>;"
         },
         {
+          "name": "ChartDistributionSampleSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartDistributionSampleSeries = NonNullable<RootLayout['sampleSeries']>;"
+        },
+        {
           "name": "ChartDownloadFormat",
           "kind": "EnumDeclaration",
-          "declaration": "export declare enum ChartDownloadFormat {\n    Csv = \"csv\",\n    Png = \"png\",\n    Svg = \"svg\"\n}"
+          "declaration": "export declare enum ChartDownloadFormat {\n    Csv = \"csv\",\n    Png = \"png\",\n    Svg = \"svg\",\n    Pdf = \"pdf\"\n}"
         },
         {
           "name": "ChartDownloadMenuPosition",
           "kind": "EnumDeclaration",
           "declaration": "export declare enum ChartDownloadMenuPosition {\n    Top = \"top\",\n    Bottom = \"bottom\"\n}"
+        },
+        {
+          "name": "ChartDrawing",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartDrawing = Base & (Readonly<{\n    kind: 'line';\n    from: ChartDrawingAnchor;\n    to: ChartDrawingAnchor;\n    arrow?: boolean;\n}> | Readonly<{\n    kind: 'rect';\n    from: ChartDrawingAnchor;\n    to: ChartDrawingAnchor;\n    radius?: number;\n}> | Readonly<{\n    kind: 'circle';\n    at: ChartDrawingAnchor;\n    radius: number;\n}> | Readonly<{\n    kind: 'path';\n    points: readonly ChartDrawingAnchor[];\n    closed?: boolean;\n}> | Readonly<{\n    kind: 'text';\n    at: ChartDrawingAnchor;\n    text: string;\n    fontSize?: number;\n}>);"
+        },
+        {
+          "name": "ChartDrawingAnchor",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartDrawingAnchor = Readonly<{\n    kind: 'plot';\n    x: number;\n    y: number;\n}> | Readonly<{\n    kind: 'point';\n    id: ChartPointId;\n    dx?: number;\n    dy?: number;\n}>;"
+        },
+        {
+          "name": "ChartDrawingChange",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartDrawingChange = Readonly<{\n    type: 'add' | 'replace';\n    drawing: ChartDrawing;\n}> | Readonly<{\n    type: 'remove';\n    id: string;\n}>;"
+        },
+        {
+          "name": "ChartDrawingStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartDrawingStyle {\n    readonly stroke?: string;\n    readonly fill?: string;\n    readonly strokeWidth?: number;\n    readonly opacity?: number;\n    readonly dash?: \"solid\" | \"dashed\" | \"dotted\";\n}"
+        },
+        {
+          "name": "ChartDumbbellMarkers",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartDumbbellMarkers {\n    readonly low?: ChartDumbbellMarkerStyle;\n    readonly high?: ChartDumbbellMarkerStyle;\n}"
+        },
+        {
+          "name": "ChartDumbbellMarkerStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartDumbbellMarkerStyle {\n    readonly shape?: \"circle\" | \"square\" | \"diamond\" | \"triangle\";\n    readonly radius?: number;\n    readonly fill?: string;\n    readonly stroke?: string;\n    readonly strokeWidth?: number;\n}"
+        },
+        {
+          "name": "ChartFillGradient",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartFillGradient = ChartLinearGradient | ChartRadialGradient;"
+        },
+        {
+          "name": "ChartFillPattern",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartFillPattern = 'none' | 'diagonal' | 'dots' | 'crosshatch';"
+        },
+        {
+          "name": "ChartGanttColumn",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartGanttColumn = GanttColumnHeading & (Readonly<{\n    field: 'label' | 'start' | 'end' | 'completed' | 'resource';\n}> | Readonly<{\n    field: 'custom';\n    format?: 'text' | 'number' | 'percent' | 'date';\n    values: readonly Readonly<{\n        rowId: string;\n        value: string | number | null;\n    }>[];\n}>);"
+        },
+        {
+          "name": "ChartGanttData",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartGanttData = Extract<ChartData, {\n    type: 'gantt';\n}>;"
+        },
+        {
+          "name": "ChartGanttDragEvent",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttDragEvent {\n    readonly phase: \"start\" | \"preview\" | \"cancel\";\n    readonly taskId: string;\n    readonly action: Exclude<ChartGanttTaskEdit[\"action\"], \"reassign\">;\n    readonly proposal?: ChartGanttTaskEdit;\n}"
+        },
+        {
+          "name": "ChartGanttEditingOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttEditingOptions extends ChartGanttEditRules {\n    readonly tasks?: readonly ChartGanttTaskEditRules[];\n    readonly dragThreshold?: number;\n    readonly livePreview?: boolean;\n}"
+        },
+        {
+          "name": "ChartGanttEditRules",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttEditRules {\n    readonly move?: boolean;\n    readonly resize?: boolean;\n    readonly resizeStart?: boolean;\n    readonly resizeEnd?: boolean;\n    readonly reassign?: boolean;\n    readonly step?: number;\n    readonly minDuration?: number;\n    readonly minStart?: number;\n    readonly maxEnd?: number;\n}"
+        },
+        {
+          "name": "ChartGanttNavigatorOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttNavigatorOptions {\n    readonly presets?: readonly (Readonly<{\n        label: string;\n        span: number;\n        unit?: never;\n        amount?: never;\n    }> | Readonly<{\n        label?: string;\n        unit: \"day\" | \"week\" | \"month\" | \"year\";\n        amount?: number;\n        span?: never;\n    }>)[];\n    readonly showReset?: boolean;\n}"
+        },
+        {
+          "name": "ChartGanttOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttOptions extends Omit<NonNullable<PlanOptions[\"gantt\"]>, \"firstRow\"> {\n    readonly rowHeight?: number;\n    readonly barCornerRadius?: number;\n    readonly columns?: readonly ChartGanttColumn[];\n    readonly tableStyle?: ChartGanttTableStyle;\n    readonly labels?: readonly ChartGanttTaskLabel[];\n    readonly taskStyles?: readonly ChartGanttTaskStyle[];\n    readonly rowBands?: readonly ChartGanttRowBand[];\n    readonly pdfScope?: \"view\" | \"schedule\";\n    readonly navigator?: ChartGanttNavigatorOptions;\n    readonly timeline?: ChartGanttTimelineOptions;\n    readonly editing?: ChartGanttEditingOptions;\n}"
+        },
+        {
+          "name": "ChartGanttRowBand",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttRowBand {\n    readonly id: string;\n    readonly rowId: string;\n    readonly from: number;\n    readonly to: number;\n    readonly label?: string;\n    readonly color?: string;\n    readonly pattern?: ChartFillPattern;\n    readonly placement?: \"below\" | \"above\";\n}"
+        },
+        {
+          "name": "ChartGanttSymbolCommand",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartGanttSymbolCommand = Readonly<{\n    type: 'M' | 'L';\n    x: number;\n    y: number;\n}> | Readonly<{\n    type: 'Q';\n    cx: number;\n    cy: number;\n    x: number;\n    y: number;\n}> | Readonly<{\n    type: 'C';\n    c1x: number;\n    c1y: number;\n    c2x: number;\n    c2y: number;\n    x: number;\n    y: number;\n}> | Readonly<{\n    type: 'Z';\n}>;"
+        },
+        {
+          "name": "ChartGanttTableRowStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttTableRowStyle {\n    readonly rowId: string;\n    readonly background?: string;\n    readonly text?: GanttTableTextStyle;\n}"
+        },
+        {
+          "name": "ChartGanttTableStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttTableStyle {\n    readonly headerBackground?: string;\n    readonly rowBackground?: string;\n    readonly alternateRowBackground?: string;\n    readonly headerText?: GanttTableTextStyle;\n    readonly cellText?: GanttTableTextStyle;\n    readonly rows?: readonly ChartGanttTableRowStyle[];\n}"
+        },
+        {
+          "name": "ChartGanttTask",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartGanttTask = ChartGanttData['tasks'][number];"
+        },
+        {
+          "name": "ChartGanttTaskChange",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttTaskChange {\n    readonly taskId: string;\n    readonly previous: Readonly<{\n        start: number;\n        end: number;\n        resourceId?: string;\n    }>;\n    readonly next: ChartGanttTaskChange[\"previous\"];\n}"
+        },
+        {
+          "name": "ChartGanttTaskEdit",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttTaskEdit extends ChartGanttTaskChange {\n    readonly action: \"move\" | \"resize-start\" | \"resize-end\" | \"reassign\";\n    readonly source: \"pointer\" | \"keyboard\";\n    readonly related?: readonly ChartGanttTaskChange[];\n}"
+        },
+        {
+          "name": "ChartGanttTaskEditRules",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttTaskEditRules extends ChartGanttEditRules {\n    readonly taskId: string;\n    readonly group?: string;\n}"
+        },
+        {
+          "name": "ChartGanttTaskLabel",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttTaskLabel {\n    readonly taskId: string;\n    readonly text?: string;\n    readonly symbol?: ChartGanttTaskSymbol;\n    readonly placement?: \"above\" | \"inside\";\n}"
+        },
+        {
+          "name": "ChartGanttTaskStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttTaskStyle {\n    readonly taskId: string;\n    readonly color?: string;\n    readonly pattern?: ChartFillPattern;\n}"
+        },
+        {
+          "name": "ChartGanttTaskSymbol",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartGanttTaskSymbol = 'circle' | 'diamond' | 'check' | 'flag' | ChartGanttVectorSymbol;"
+        },
+        {
+          "name": "ChartGanttTimelineLevel",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttTimelineLevel {\n    readonly unit: ChartGanttTimelineUnit;\n    readonly format?: Omit<ChartDateFormat, \"timeZone\">;\n}"
+        },
+        {
+          "name": "ChartGanttTimelineOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttTimelineOptions {\n    readonly levels?: readonly ChartGanttTimelineLevel[];\n    readonly timeZone?: string;\n}"
+        },
+        {
+          "name": "ChartGanttTimelineUnit",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartGanttTimelineUnit = 'day' | 'hour' | 'minute' | 'second';"
+        },
+        {
+          "name": "ChartGanttVectorSymbol",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGanttVectorSymbol {\n    readonly type: \"path\";\n    readonly commands: readonly ChartGanttSymbolCommand[];\n    readonly size?: number;\n    readonly fill?: boolean;\n    readonly strokeWidth?: number;\n    readonly ariaLabel?: string;\n}"
+        },
+        {
+          "name": "ChartGaugeCompositionData",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartGaugeCompositionData = Extract<ChartData, {\n    type: 'gauge';\n    readings: readonly unknown[];\n}>;"
+        },
+        {
+          "name": "ChartGaugeReading",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartGaugeReading = ChartGaugeCompositionData['readings'][number];"
+        },
+        {
+          "name": "ChartGaugeReadingStyle",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartGaugeReadingStyle = NonNullable<ChartLayoutOptions['gaugeReadings']>[number];"
+        },
+        {
+          "name": "ChartGradientStop",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGradientStop {\n    readonly offset: number;\n    readonly color: string;\n    readonly opacity?: number;\n}"
+        },
+        {
+          "name": "ChartHeatmapBackdrop",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartHeatmapBackdrop {\n    readonly dataUrl: string;\n    readonly opacity?: number;\n}"
+        },
+        {
+          "name": "ChartHierarchyLayoutOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanHierarchyLayoutOptions {\n    readonly orientation?: \"horizontal\" | \"vertical\";\n    readonly treeNodes?: PlanTreeNodeShape;\n    readonly organizationChildren?: PlanOrganizationChildrenLayout;\n}"
         },
         {
           "name": "ChartLabelLayout",
@@ -115,7 +335,7 @@
         {
           "name": "ChartLayoutOptions",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type ChartLayoutOptions = RootLayout & Partial<Omit<NonNullable<PlanOptions['circular']>, 'gaugeStyle'>> & Readonly<{\n    style?: 'solid' | 'needle';\n    stackGroups?: PlanOptions['stackGroups'];\n    bands?: Extract<PlanSpec, {\n        family: 'bullet';\n    }>['bands'];\n    shape?: Pictorial['shape'];\n    gap?: number;\n    background?: boolean;\n    levels?: Contour['levels'];\n    segmentBudget?: number;\n}>;"
+          "declaration": "export type ChartLayoutOptions = RootLayout & Partial<Omit<NonNullable<PlanOptions['circular']>, 'gaugeStyle'>> & Readonly<{\n    style?: 'solid' | 'needle';\n    stackGroups?: PlanOptions['stackGroups'];\n    columnPlacement?: PlanOptions['columnPlacement'];\n    centerGap?: PlanOptions['centerGap'];\n    bands?: Extract<PlanSpec, {\n        family: 'bullet';\n    }>['bands'];\n    shape?: Pictorial['shape'];\n    gap?: number;\n    background?: boolean;\n    levels?: Contour['levels'];\n    segmentBudget?: number;\n}>;"
         },
         {
           "name": "ChartLegendContext",
@@ -123,9 +343,69 @@
           "declaration": "export interface ChartLegendContext extends ContentContext {\n    readonly id: string;\n    readonly name: string;\n    readonly color: string;\n    readonly visible: boolean;\n}"
         },
         {
+          "name": "ChartLinearGradient",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartLinearGradient {\n    readonly type: \"linear\";\n    readonly angle?: number;\n    readonly stops: readonly ChartGradientStop[];\n}"
+        },
+        {
+          "name": "ChartMessages",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartMessages = Readonly<Partial<Record<keyof typeof translations, string>>>;"
+        },
+        {
+          "name": "ChartMixedErrorbarSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartMixedErrorbarSeries = Extract<Extract<ChartData, {\n    type: 'mixed';\n}>['series'][number], {\n    type: 'errorbar';\n}>;"
+        },
+        {
+          "name": "ChartMixedIntervalColumnPoint",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartMixedIntervalColumnPoint = ChartMixedIntervalColumnSeries['data'][number];"
+        },
+        {
+          "name": "ChartMixedIntervalColumnSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartMixedIntervalColumnSeries = Extract<Extract<ChartData, {\n    type: 'mixed';\n}>['series'][number], {\n    type: 'interval-column';\n}>;"
+        },
+        {
+          "name": "ChartMixedWindPoint",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartMixedWindPoint = ChartMixedWindSeries['data'][number];"
+        },
+        {
+          "name": "ChartMixedWindSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartMixedWindSeries = Extract<Extract<ChartData, {\n    type: 'mixed';\n}>['series'][number], {\n    type: 'windbarb';\n}>;"
+        },
+        {
           "name": "ChartMountOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartMountOptions {\n    readonly instanceId: string;\n    readonly content?: import(\"./content.js\").ChartContentPorts;\n    readonly onPointActivate?: (event: Readonly<{\n        id: ChartPointId;\n        observation: PlanObservation;\n        source: \"pointer\" | \"keyboard\";\n        revision: number;\n    }>) => void;\n    readonly onHiddenSeriesChange?: (ids: readonly string[]) => void;\n    readonly onSelectionChange?: (ids: readonly ChartPointId[]) => void;\n    readonly onViewportChange?: (value: PlanViewportValue) => void;\n    readonly onDiagnostic?: (diagnostic: ChartDiagnostic) => void;\n    readonly synchronization?: import(\"./synchronization.js\").ChartSynchronization;\n}"
+          "declaration": "export interface ChartMountOptions {\n    readonly instanceId: string;\n    readonly content?: import(\"./content.js\").ChartContentPorts;\n    readonly onPointActivate?: (event: Readonly<{\n        id: ChartPointId;\n        observation: PlanObservation;\n        source: \"pointer\" | \"keyboard\";\n        revision: number;\n    }>) => void;\n    readonly onPlotActivate?: (event: ChartPlotActivation) => void;\n    readonly onHiddenSeriesChange?: (ids: readonly string[]) => void;\n    readonly onSelectionChange?: (ids: readonly ChartPointId[]) => void;\n    readonly onViewportChange?: (value: PlanViewportValue) => void;\n    readonly onGanttTaskEdit?: (event: ChartGanttTaskEdit) => void;\n    readonly onGanttDrag?: (event: ChartGanttDragEvent) => void;\n    readonly onNetworkNodeEdit?: (edit: ChartNetworkNodeEdit) => void;\n    readonly onDiagnostic?: (diagnostic: ChartDiagnostic) => void;\n    readonly synchronization?: import(\"./synchronization.js\").ChartSynchronization;\n}"
+        },
+        {
+          "name": "ChartNetworkData",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartNetworkData = Extract<ChartData, {\n    type: 'networkgraph';\n}>;"
+        },
+        {
+          "name": "ChartNetworkEditingOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartNetworkEditingOptions {\n    readonly keyboardStep?: number;\n}"
+        },
+        {
+          "name": "ChartNetworkNode",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartNetworkNode = ChartNetworkData['nodes'][number];"
+        },
+        {
+          "name": "ChartNetworkNodeEdit",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartNetworkNodeEdit {\n    readonly id: ChartPointId;\n    readonly position: ChartNetworkPosition;\n    readonly source: \"pointer\" | \"keyboard\";\n}"
+        },
+        {
+          "name": "ChartNetworkPosition",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartNetworkPosition = NonNullable<ChartNetworkNode['position']>;"
         },
         {
           "name": "ChartNumberFormat",
@@ -135,12 +415,42 @@
         {
           "name": "ChartOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartOptions<T extends ChartType = ChartType> {\n    readonly title?: string;\n    readonly description?: string;\n    readonly animation?: Readonly<{\n        enabled?: boolean;\n        duration?: number;\n        revision?: number;\n    }>;\n    readonly capacity?: PlanOptions[\"capacity\"];\n    readonly scales?: PlanOptions[\"scales\"];\n    readonly hierarchy?: PlanOptions[\"hierarchy\"];\n    readonly referenceBands?: PlanOptions[\"referenceBands\"];\n    readonly referenceBandStyles?: readonly ChartReferenceBandStyle[];\n    readonly referenceLabels?: readonly Readonly<{\n        id: string;\n        text: string;\n    }>[];\n    readonly referenceStyles?: readonly ChartReferenceStyle[];\n    readonly annotations?: readonly Readonly<{\n        id: string;\n        point: ChartPointId;\n        text: string;\n        dx?: number;\n        dy?: number;\n    }>[];\n    readonly unit?: string;\n    readonly theme?: \"light\" | \"dark\";\n    readonly direction?: \"ltr\" | \"rtl\";\n    readonly themeTokens?: import(\"./theme.js\").ChartTheme;\n    readonly locale?: \"en\" | \"es\";\n    readonly width?: number;\n    readonly height?: number;\n    readonly responsive?: readonly ChartResponsiveRule[];\n    readonly accessibility?: ChartAccessibilityOptions;\n    readonly formatting?: Readonly<{\n        locale?: string;\n        number?: ChartNumberFormat;\n        date?: ChartDateFormat;\n    }>;\n    readonly layout?: ChartLayoutOptions;\n    readonly appearance?: Readonly<{\n        colors?: readonly string[];\n        series?: readonly ChartSeriesStyle[];\n        points?: readonly ChartPointStyle[];\n        bandColors?: readonly string[];\n        risingColor?: string;\n        fallingColor?: string;\n        lineWidth?: number;\n        markers?: boolean;\n        markerRadius?: number;\n        dataLabels?: boolean;\n        stackLabels?: boolean;\n        centerName?: string;\n        labelLimit?: number;\n        dataLabelLayout?: ChartLabelLayout;\n        titleStyle?: ChartTextStyle;\n        descriptionStyle?: ChartTextStyle;\n        minPlotWidth?: number;\n        waterfall?: \"waterfall\" extends T ? ChartWaterfallStyle : never;\n    }>;\n    readonly colorAxis?: T extends \"heatmap\" | \"tilemap\" ? Extract<PlanSpec, {\n        family: \"tilemap\";\n    }>[\"colorAxis\"] : never;\n    readonly axes?: Readonly<{\n        grid?: boolean;\n        x?: ChartAxisOptions;\n        y?: ChartAxisOptions;\n        secondaryY?: ChartAxisOptions;\n    }>;\n    readonly legend?: Readonly<{\n        visible?: boolean;\n        position?: \"top\" | \"bottom\" | \"left\" | \"right\";\n        interactive?: boolean;\n        reverse?: boolean;\n        maxLabelCharacters?: number;\n        itemSpacing?: number;\n        maxHeight?: number;\n    }>;\n    readonly tooltip?: Readonly<{\n        enabled?: boolean;\n        content?: \"point\" | \"shared\";\n        placement?: \"auto\" | \"docked\" | \"below\";\n        crosshair?: boolean;\n        pinnable?: boolean;\n        background?: string;\n        foreground?: string;\n        maxWidth?: number;\n        maxHeight?: number;\n    }>;\n    readonly downloadMenu?: readonly `${ChartDownloadFormat}`[];\n    readonly downloadMenuPosition?: `${ChartDownloadMenuPosition}`;\n    readonly toolbar?: Readonly<{\n        actions: readonly ChartToolbarAction[];\n        position?: ChartDownloadMenuPosition;\n    }>;\n    readonly viewport?: Readonly<{\n        axes: \"x\" | \"y\" | \"xy\";\n        value?: PlanViewportValue;\n        controls?: boolean;\n        zoom?: Readonly<ChartZoomOptions>;\n        pan?: boolean;\n        pinch?: boolean;\n        wheel?: false | \"ctrl\" | \"always\";\n    }>;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly selectedPoints?: readonly ChartPointId[];\n    readonly references?: PlanOptions[\"references\"];\n}"
+          "declaration": "export interface ChartOptions<T extends ChartType = ChartType> {\n    readonly title?: string;\n    readonly description?: string;\n    readonly animation?: Readonly<{\n        enabled?: boolean;\n        duration?: number;\n        revision?: number;\n        interpolateBars?: boolean;\n    }>;\n    readonly capacity?: PlanOptions[\"capacity\"];\n    readonly scales?: PlanOptions[\"scales\"];\n    readonly hierarchy?: PlanOptions[\"hierarchy\"];\n    readonly networkEditing?: ChartNetworkEditingOptions;\n    readonly space?: ChartSpaceOptions;\n    readonly gantt?: ChartGanttOptions;\n    readonly referenceBands?: PlanOptions[\"referenceBands\"];\n    readonly referenceBandStyles?: readonly ChartReferenceBandStyle[];\n    readonly referenceLabels?: readonly Readonly<{\n        id: string;\n        text: string;\n    }>[];\n    readonly referenceStyles?: readonly ChartReferenceStyle[];\n    readonly annotations?: readonly ChartPointAnnotation[];\n    readonly drawings?: readonly import(\"./drawing-types.js\").ChartDrawing[];\n    readonly unit?: string;\n    readonly theme?: \"light\" | \"dark\";\n    readonly direction?: \"ltr\" | \"rtl\";\n    readonly themeTokens?: import(\"./theme.js\").ChartTheme;\n    readonly locale?: \"en\" | \"es\";\n    readonly messages?: import(\"./locale.js\").ChartMessages;\n    readonly messagesLocale?: string;\n    readonly styledMode?: boolean;\n    readonly width?: number;\n    readonly height?: number;\n    readonly responsive?: readonly ChartResponsiveRule[];\n    readonly accessibility?: ChartAccessibilityOptions;\n    readonly formatting?: Readonly<{\n        locale?: string;\n        number?: ChartNumberFormat;\n        date?: ChartDateFormat;\n    }>;\n    readonly layout?: ChartLayoutOptions;\n    readonly appearance?: Readonly<{\n        colors?: readonly string[];\n        series?: readonly ChartSeriesStyle[];\n        points?: readonly ChartPointStyle[];\n        bandColors?: readonly string[];\n        risingColor?: string;\n        fallingColor?: string;\n        lineWidth?: number;\n        markers?: boolean;\n        markerRadius?: number;\n        dataLabels?: boolean;\n        stackLabels?: boolean;\n        centerName?: string;\n        labelLimit?: number;\n        dataLabelLayout?: ChartLabelLayout;\n        columnDataLabelRotation?: \"column\" extends T ? number : never;\n        titleStyle?: ChartTextStyle;\n        descriptionStyle?: ChartTextStyle;\n        minPlotWidth?: number;\n        waterfall?: \"waterfall\" extends T ? ChartWaterfallStyle : never;\n        heatmapInterpolation?: \"heatmap\" extends T ? \"none\" | \"bilinear\" : never;\n        contourShading?: \"contour\" extends T ? boolean : never;\n        heatmapBackdrop?: \"heatmap\" extends T ? import(\"./heatmap-backdrop.js\").ChartHeatmapBackdrop : never;\n        treemapLevels?: \"treemap\" extends T ? readonly ChartTreemapLevelStyle[] : never;\n        barCornerRadius?: \"column\" extends T ? number : never;\n    }>;\n    readonly colorAxis?: T extends \"treemap\" ? ChartTreemapColorAxisOptions : T extends \"stellar\" ? ChartStellarColorAxis : T extends \"heatmap\" | \"tilemap\" ? Extract<PlanSpec, {\n        family: \"tilemap\";\n    }>[\"colorAxis\"] : never;\n    readonly axes?: Readonly<{\n        grid?: boolean;\n        x?: ChartAxisOptions;\n        y?: ChartAxisOptions;\n        secondaryY?: ChartAxisOptions;\n        additionalY?: readonly ChartAdditionalYAxisOptions[];\n    }>;\n    readonly legend?: Readonly<{\n        visible?: boolean;\n        position?: \"top\" | \"bottom\" | \"left\" | \"right\";\n        interactive?: boolean;\n        reverse?: boolean;\n        maxLabelCharacters?: number;\n        itemSpacing?: number;\n        maxHeight?: number;\n    }>;\n    readonly tooltip?: Readonly<{\n        enabled?: boolean;\n        content?: \"point\" | \"shared\";\n        placement?: \"auto\" | \"docked\" | \"below\";\n        crosshair?: boolean;\n        pinnable?: boolean;\n        showMissing?: \"heatmap\" extends T ? boolean : never;\n        background?: string;\n        foreground?: string;\n        maxWidth?: number;\n        maxHeight?: number;\n    }>;\n    readonly downloadMenu?: readonly `${ChartDownloadFormat}`[];\n    readonly downloadMenuPosition?: `${ChartDownloadMenuPosition}`;\n    readonly toolbar?: Readonly<{\n        actions: readonly ChartToolbarAction[];\n        position?: ChartDownloadMenuPosition;\n    }>;\n    readonly viewport?: Readonly<{\n        axes: \"x\" | \"y\" | \"xy\";\n        value?: PlanViewportValue;\n        controls?: boolean;\n        zoom?: Readonly<ChartZoomOptions>;\n        pan?: boolean;\n        pinch?: boolean;\n        wheel?: false | \"ctrl\" | \"always\";\n        axisZoom?: boolean;\n    }>;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly selectedPoints?: readonly ChartPointId[];\n    readonly references?: PlanOptions[\"references\"];\n}"
+        },
+        {
+          "name": "ChartOrganizationChildrenLayout",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PlanOrganizationChildrenLayout = 'row' | 'hanging';"
+        },
+        {
+          "name": "ChartPackedBubbleData",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartPackedBubbleData = Extract<ChartData, {\n    type: 'packedbubble';\n}>;"
+        },
+        {
+          "name": "ChartPackedBubbleTransfer",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartPackedBubbleTransfer {\n    readonly id: ChartPointId;\n    readonly toSeriesId: string;\n}"
+        },
+        {
+          "name": "ChartPackedBubbleTransferResult",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartPackedBubbleTransferResult {\n    readonly data: ChartPackedBubbleData;\n    readonly from: ChartPointId;\n    readonly to: ChartPointId;\n}"
         },
         {
           "name": "ChartPlanningPorts",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartPlanningPorts {\n    readonly measureWords?: (requests: readonly import(\"@neural-charts/core\").PlanWordCloudMeasurementRequest[]) => readonly import(\"@neural-charts/core\").PlanWordCloudMeasurement[];\n    readonly fontKey?: string;\n}"
+          "declaration": "export interface ChartPlanningPorts {\n    readonly measureWords?: (requests: readonly import(\"@neural-charts/core\").PlanWordCloudMeasurementRequest[]) => readonly import(\"@neural-charts/core\").PlanWordCloudMeasurement[];\n    readonly fontKey?: string;\n    readonly includeContinuousPlot?: boolean;\n}"
+        },
+        {
+          "name": "ChartPlotActivation",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartPlotActivation {\n    readonly x: Readonly<{\n        type: \"number\" | \"time\";\n        value: number;\n    }>;\n    readonly y: Readonly<{\n        type: \"number\" | \"time\";\n        value: number;\n    }>;\n    readonly source: \"pointer\";\n    readonly revision: number;\n}"
+        },
+        {
+          "name": "ChartPointAnnotation",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartPointAnnotation {\n    readonly id: string;\n    readonly point: ChartPointId;\n    readonly text: string;\n    readonly dx?: number;\n    readonly dy?: number;\n    readonly shape?: \"label\" | \"flag\";\n    readonly details?: string;\n}"
         },
         {
           "name": "ChartPointId",
@@ -150,7 +460,47 @@
         {
           "name": "ChartPointStyle",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartPointStyle extends ChartPointId {\n    readonly color: string;\n}"
+          "declaration": "export interface ChartPointStyle extends ChartPointId {\n    readonly color: string;\n    readonly flagShape?: \"square\" | \"circle\" | \"flag\";\n}"
+        },
+        {
+          "name": "ChartRadarBubbleSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartRadarBubbleSeries = Extract<ChartRadarLayer, {\n    mark: 'bubble';\n}>;"
+        },
+        {
+          "name": "ChartRadarData",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartRadarData = Extract<ChartData, {\n    type: 'radar';\n}>;"
+        },
+        {
+          "name": "ChartRadarGridShape",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartRadarGridShape = NonNullable<ChartLayoutOptions['polarGrid']>;"
+        },
+        {
+          "name": "ChartRadarLayer",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartRadarLayer = ChartRadarData['series'][number];"
+        },
+        {
+          "name": "ChartRadarMark",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartRadarMark = NonNullable<ChartRadarLayer['mark']>;"
+        },
+        {
+          "name": "ChartRadarRangeSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartRadarRangeSeries = Extract<ChartRadarLayer, {\n    mark: 'range';\n}>;"
+        },
+        {
+          "name": "ChartRadarSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartRadarSeries = Exclude<ChartRadarLayer, {\n    mark: 'range' | 'bubble';\n}>;"
+        },
+        {
+          "name": "ChartRadialGradient",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartRadialGradient {\n    readonly type: \"radial\";\n    readonly cx?: number;\n    readonly cy?: number;\n    readonly radius?: number;\n    readonly stops: readonly ChartGradientStop[];\n}"
         },
         {
           "name": "ChartReferenceBandStyle",
@@ -161,6 +511,16 @@
           "name": "ChartReferenceStyle",
           "kind": "InterfaceDeclaration",
           "declaration": "export interface ChartReferenceStyle {\n    readonly id: string;\n    readonly color?: string;\n    readonly dash?: \"solid\" | \"dashed\" | \"dotted\";\n    readonly width?: number;\n}"
+        },
+        {
+          "name": "ChartRegressionDegree",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartRegressionDegree = NonNullable<RootLayout['regressionDegree']>;"
+        },
+        {
+          "name": "ChartRegressionDegrees",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartRegressionDegrees = NonNullable<RootLayout['regressionDegrees']>;"
         },
         {
           "name": "ChartRenderContext",
@@ -178,9 +538,59 @@
           "declaration": "export type ChartResult<T> = Readonly<{\n    status: 'ok';\n    value: T;\n}> | Readonly<{\n    status: 'invalid';\n    diagnostic: ChartDiagnostic;\n}>;"
         },
         {
+          "name": "ChartScatterJitter",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartScatterJitter = NonNullable<RootLayout['jitter']>;"
+        },
+        {
+          "name": "ChartSeriesEntranceAnimation",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartSeriesEntranceAnimation {\n    readonly type?: \"auto\" | \"fade\" | \"wipe\" | \"none\";\n    readonly duration?: number;\n    readonly delay?: number;\n}"
+        },
+        {
           "name": "ChartSeriesStyle",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartSeriesStyle {\n    readonly id: string;\n    readonly color?: string;\n    readonly dash?: \"solid\" | \"dashed\" | \"dotted\";\n    readonly marker?: \"circle\" | \"square\" | \"diamond\" | \"triangle\";\n    readonly markerRadius?: number;\n    readonly fillOpacity?: number;\n    readonly markerFill?: string;\n    readonly markerStroke?: string;\n    readonly markerStrokeWidth?: number;\n    readonly pattern?: \"none\" | \"diagonal\" | \"dots\" | \"crosshatch\";\n}"
+          "declaration": "export interface ChartSeriesStyle {\n    readonly id: string;\n    readonly color?: string;\n    readonly dash?: \"solid\" | \"dashed\" | \"dotted\";\n    readonly marker?: \"circle\" | \"square\" | \"diamond\" | \"triangle\";\n    readonly markerRadius?: number;\n    readonly fillOpacity?: number;\n    readonly markerFill?: string;\n    readonly markerStroke?: string;\n    readonly markerStrokeWidth?: number;\n    readonly dumbbellMarkers?: ChartDumbbellMarkers;\n    readonly fillGradient?: ChartFillGradient;\n    readonly entranceAnimation?: ChartSeriesEntranceAnimation;\n    readonly pattern?: ChartFillPattern;\n}"
+        },
+        {
+          "name": "ChartSpaceCamera",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartSpaceCamera = import('@neural-charts/core').PlanSpaceCamera;"
+        },
+        {
+          "name": "ChartSpaceOptions",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartSpaceOptions = import('@neural-charts/core').PlanSpaceOptions & Readonly<{\n    interactive?: boolean;\n}>;"
+        },
+        {
+          "name": "ChartStellarBubble",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartStellarBubble = Extract<ChartStellarSeries, {\n    type: 'bubbles';\n}>['data'][number];"
+        },
+        {
+          "name": "ChartStellarColorAxis",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartStellarColorAxis = NonNullable<Extract<PlanSpec, {\n    family: 'stellar';\n}>['colorAxis']> & Readonly<{\n    title?: string;\n    numberFormat?: ChartNumberFormat;\n}>;"
+        },
+        {
+          "name": "ChartStellarData",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartStellarData = Extract<ChartData, {\n    type: 'stellar';\n}>;"
+        },
+        {
+          "name": "ChartStellarLayout",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartStellarLayout = NonNullable<ChartLayoutOptions['stellarLayout']>;"
+        },
+        {
+          "name": "ChartStellarSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartStellarSeries = ChartStellarData['series'][number];"
+        },
+        {
+          "name": "ChartStellarSlice",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartStellarSlice = Extract<ChartStellarSeries, {\n    type: 'ring';\n}>['data'][number];"
         },
         {
           "name": "ChartSyncGroup",
@@ -210,7 +620,7 @@
         {
           "name": "ChartToolbarAction",
           "kind": "EnumDeclaration",
-          "declaration": "export declare enum ChartToolbarAction {\n    Csv = \"download-csv\",\n    Png = \"download-png\",\n    Svg = \"download-svg\",\n    Zoom = \"zoom\",\n    ZoomIn = \"zoom-in\",\n    ZoomOut = \"zoom-out\",\n    ResetZoom = \"reset\"\n}"
+          "declaration": "export declare enum ChartToolbarAction {\n    Csv = \"download-csv\",\n    Png = \"download-png\",\n    Svg = \"download-svg\",\n    Pdf = \"download-pdf\",\n    Zoom = \"zoom\",\n    ZoomIn = \"zoom-in\",\n    ZoomOut = \"zoom-out\",\n    ResetZoom = \"reset\"\n}"
         },
         {
           "name": "ChartToolbarPosition",
@@ -228,6 +638,21 @@
           "declaration": "export interface ChartTooltipRow {\n    readonly seriesId: string;\n    readonly name: string;\n    readonly color: string;\n    readonly point: PlanObservation | null;\n}"
         },
         {
+          "name": "ChartTreemapColorAxisOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartTreemapColorAxisOptions extends PlanTreemapColorAxisSpec {\n    readonly title?: string;\n    readonly numberFormat?: ChartNumberFormat;\n}"
+        },
+        {
+          "name": "ChartTreemapLevelStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartTreemapLevelStyle {\n    readonly depth: number;\n    readonly fill?: string;\n    readonly stroke?: string;\n    readonly strokeWidth?: number;\n    readonly labelColor?: string;\n    readonly labels?: boolean;\n}"
+        },
+        {
+          "name": "ChartTreeNodeShape",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PlanTreeNodeShape = 'circle' | 'box';"
+        },
+        {
           "name": "ChartType",
           "kind": "TypeAliasDeclaration",
           "declaration": "export type ChartType = PlanSpec['family'];"
@@ -235,7 +660,7 @@
         {
           "name": "chartTypes",
           "kind": "VariableDeclaration",
-          "declaration": "chartTypes: readonly (\"timeline\" | \"item\" | \"area\" | \"line\" | \"polygon\" | \"organization\" | \"contour\" | \"regression\" | \"fan\" | \"violin\" | \"flame\" | \"dendrogram\" | \"parallel\" | \"heatmap\" | \"venn\" | \"tilemap\" | \"pictorial\" | \"bullet\" | \"variwide\" | \"sankey\" | \"vector\" | \"abands\" | \"ad\" | \"ao\" | \"apo\" | \"aroon\" | \"aroonoscillator\" | \"atr\" | \"bb\" | \"candlestick\" | \"cci\" | \"chaikin\" | \"cmf\" | \"cmo\" | \"dema\" | \"disparityindex\" | \"dmi\" | \"dpo\" | \"ema\" | \"flags\" | \"heikinashi\" | \"hlc\" | \"hollowcandlestick\" | \"ikh\" | \"keltnerchannels\" | \"klinger\" | \"linearregression\" | \"linearregressionangle\" | \"linearregressionintercept\" | \"linearregressionslope\" | \"macd\" | \"mfi\" | \"momentum\" | \"natr\" | \"obv\" | \"ohlc\" | \"pc\" | \"pivotpoints\" | \"pointandfigure\" | \"ppo\" | \"priceenvelopes\" | \"psar\" | \"renko\" | \"roc\" | \"rsi\" | \"slowstochastic\" | \"sma\" | \"stochastic\" | \"supertrend\" | \"tema\" | \"trendline\" | \"trix\" | \"vbp\" | \"vwap\" | \"williamsr\" | \"wma\" | \"zigzag\" | \"wordcloud\" | \"dependencywheel\" | \"chord\" | \"arcdiagram\" | \"xrange\" | \"spline\" | \"column\" | \"mixed\" | \"pie\" | \"donut\" | \"gauge\" | \"scatter\" | \"windrose\" | \"radialbar\" | \"polar\" | \"arearange\" | \"areasplinerange\" | \"areaspline\" | \"streamgraph\" | \"columnrange\" | \"boxplot\" | \"errorbar\" | \"lollipop\" | \"columnpyramid\" | \"dumbbell\" | \"variablepie\" | \"sunburst\" | \"treegraph\" | \"networkgraph\" | \"packedbubble\" | \"histogram\" | \"bellcurve\" | \"treemap\" | \"waterfall\" | \"funnel\" | \"pyramid\" | \"pareto\" | \"radar\" | \"bubble\" | \"windbarb\")[]"
+          "declaration": "chartTypes: readonly (\"timeline\" | \"item\" | \"area\" | \"line\" | \"polygon\" | \"organization\" | \"contour\" | \"stellar\" | \"errorbar\" | \"regression\" | \"fan\" | \"violin\" | \"flame\" | \"dendrogram\" | \"parallel\" | \"heatmap\" | \"venn\" | \"tilemap\" | \"treemap\" | \"pictorial\" | \"gantt\" | \"bullet\" | \"variwide\" | \"sankey\" | \"vector\" | \"abands\" | \"ad\" | \"ao\" | \"apo\" | \"aroon\" | \"aroonoscillator\" | \"atr\" | \"bb\" | \"candlestick\" | \"cci\" | \"chaikin\" | \"cmf\" | \"cmo\" | \"dema\" | \"disparityindex\" | \"dmi\" | \"dpo\" | \"ema\" | \"flags\" | \"heikinashi\" | \"hlc\" | \"hollowcandlestick\" | \"ikh\" | \"keltnerchannels\" | \"klinger\" | \"linearregression\" | \"linearregressionangle\" | \"linearregressionintercept\" | \"linearregressionslope\" | \"macd\" | \"mfi\" | \"momentum\" | \"natr\" | \"obv\" | \"ohlc\" | \"pc\" | \"pivotpoints\" | \"pointandfigure\" | \"ppo\" | \"priceenvelopes\" | \"psar\" | \"renko\" | \"roc\" | \"rsi\" | \"slowstochastic\" | \"sma\" | \"stochastic\" | \"supertrend\" | \"tema\" | \"trendline\" | \"trix\" | \"vbp\" | \"vwap\" | \"williamsr\" | \"wma\" | \"zigzag\" | \"wordcloud\" | \"dependencywheel\" | \"chord\" | \"arcdiagram\" | \"xrange\" | \"spline\" | \"column\" | \"mixed\" | \"pie\" | \"donut\" | \"gauge\" | \"scatter\" | \"windrose\" | \"radialbar\" | \"polar\" | \"arearange\" | \"areasplinerange\" | \"windbarb\" | \"bubble\" | \"areaspline\" | \"streamgraph\" | \"columnrange\" | \"boxplot\" | \"lollipop\" | \"columnpyramid\" | \"dumbbell\" | \"variablepie\" | \"sunburst\" | \"treegraph\" | \"networkgraph\" | \"packedbubble\" | \"histogram\" | \"bellcurve\" | \"waterfall\" | \"funnel\" | \"pyramid\" | \"pareto\" | \"radar\")[]"
         },
         {
           "name": "ChartWaterfallStyle",
@@ -270,7 +695,7 @@
         {
           "name": "describeChartData",
           "kind": "FunctionDeclaration",
-          "declaration": "export declare function describeChartData(data: ChartData, hidden?: readonly string[], locale?: 'en' | 'es', page?: ChartTablePage): ChartResult<ChartDataTable>;"
+          "declaration": "export declare function describeChartData(data: ChartData, hidden?: readonly string[], locale?: 'en' | 'es', page?: ChartTablePage, messageOverrides?: ChartMessages): ChartResult<ChartDataTable>;"
         },
         {
           "name": "exportChartCsv",
@@ -283,14 +708,19 @@
           "declaration": "export declare function formatChartTitle(data: Pick<ChartData, 'type'>, options: ChartOptions, ports?: ChartContentPorts): string;"
         },
         {
+          "name": "PdfExportOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PdfExportOptions extends PngExportOptions {\n    readonly scope?: \"view\" | \"schedule\";\n    readonly maxPages?: number;\n}"
+        },
+        {
           "name": "PlanFrame",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanFrame {\n    readonly financial?: Readonly<{\n        layout: \"price\" | \"indicator\" | \"ordinal\" | \"volume-profile\";\n    }>;\n    readonly circular?: import(\"./circular-plan-types.js\").PlanCircularFrame;\n    readonly radialSummary?: import(\"./circular-plan-types.js\").PlanRadialSummary;\n    readonly mixedAxes?: PlanMixedAxesLayout;\n    readonly mixedRanges?: import(\"./mixed-range-plan-types.js\").PlanMixedRangesLayout;\n    readonly stackGroups?: PlanStackGroupsLayout;\n    readonly heatmapData?: readonly PlanHeatmapSummary[];\n    readonly heatmapLayout?: PlanHeatmapLayout;\n    readonly vennData?: readonly PlanVennSummary[];\n    readonly vennLayout?: PlanVennLayout;\n    readonly contour?: PlanContourLayout;\n    readonly colorAxis?: PlanColorAxisFrame;\n    readonly tilemapData?: readonly PlanTilemapSummary[];\n    readonly tilemapLayout?: PlanTilemapLayout;\n    readonly pictorialGlyphs?: readonly PlanPictorialGlyph[];\n    readonly pictorialData?: readonly PlanPictorialSummary[];\n    readonly pictorialLayout?: PlanPictorialLayoutSummary;\n    readonly wordcloudData?: readonly PlanWordCloudSummary[];\n    readonly wordcloudLayout?: PlanWordCloudLayout;\n    readonly bulletData?: readonly PlanBulletSummary[];\n    readonly bulletBands?: readonly PlanBulletBandGeometry[];\n    readonly bulletTargets?: readonly PlanBulletTargetGeometry[];\n    readonly bulletOrientation?: \"horizontal\" | \"vertical\";\n    readonly bulletGrid?: readonly Readonly<{\n        x1: number;\n        y1: number;\n        x2: number;\n        y2: number;\n    }>[];\n    readonly categoryBands?: readonly PlanVariwideCategoryBand[];\n    readonly variwideData?: readonly PlanVariwideSummary[];\n    readonly variwideLayout?: Readonly<{\n        status: \"ready\" | \"no-positive-width\";\n        incomplete: boolean;\n    }>;\n    readonly intervals?: readonly PlanIntervalSummary[];\n    readonly events?: readonly PlanTimelineSummary[];\n    readonly distribution?: PlanDistributionSummary;\n    readonly secondaryGrid?: readonly Readonly<{\n        y: number;\n        label: string;\n        value?: number;\n        type?: \"number\" | \"time\";\n    }>[];\n    readonly schema: \"nc-plan/1\";\n    readonly family: PlanSpec[\"family\"] | \"bar\";\n    readonly title: string;\n    readonly description: string;\n    readonly unit: string;\n    readonly width: number;\n    readonly height: number;\n    readonly legend: readonly PlanLegendItem[];\n    readonly series: readonly PlanSeries[];\n    readonly observations: readonly PlanObservation[];\n    readonly grid: readonly Readonly<{\n        y: number;\n        label: string;\n        value?: number;\n        type?: \"number\" | \"time\";\n    }>[];\n    readonly labels: readonly Readonly<{\n        x: number;\n        label: string;\n        value?: number;\n        type?: \"number\" | \"time\";\n    }>[];\n    readonly yLabels?: readonly Readonly<{\n        id: string;\n        y: number;\n        label: string;\n    }>[];\n    readonly annotations?: readonly PlanAnnotation[];\n    readonly viewport?: PlanViewportState;\n    readonly references?: readonly PlanProjectedReference[];\n    readonly referenceBands?: readonly import(\"./reference-band-plan-types.js\").PlanProjectedReferenceBand[];\n    readonly regression?: PlanRegressionLayout;\n    readonly fan?: PlanFanLayout;\n    readonly violin?: PlanViolinLayout;\n    readonly flame?: PlanFlameLayout;\n    readonly dendrogram?: PlanDendrogramLayout;\n    readonly parallel?: PlanParallelLayout;\n    readonly polarGrid?: PlanPolarGrid;\n}"
+          "declaration": "export interface PlanFrame {\n    readonly space?: import(\"./space-types.js\").PlanSpaceFrame;\n    readonly cartesianOrientation?: \"horizontal\";\n    readonly stellar?: import(\"./stellar-plan-types.js\").PlanStellarFrame;\n    readonly financial?: Readonly<{\n        layout: \"price\" | \"indicator\" | \"ordinal\" | \"volume-profile\";\n    }>;\n    readonly circular?: import(\"./circular-plan-types.js\").PlanCircularFrame;\n    readonly gaugeComposition?: import(\"./gauge-composition-types.js\").PlanGaugeCompositionFrame;\n    readonly columnRangeOrientation?: \"horizontal\";\n    readonly radialSummary?: import(\"./circular-plan-types.js\").PlanRadialSummary;\n    readonly mixedAxes?: PlanMixedAxesLayout;\n    readonly additionalYAxes?: readonly PlanAdditionalYAxisFrame[];\n    readonly mixedNumeric?: PlanMixedNumericLayout;\n    readonly mixedRanges?: import(\"./mixed-range-plan-types.js\").PlanMixedRangesLayout;\n    readonly mixedErrorbars?: import(\"./mixed-range-plan-types.js\").PlanMixedErrorbarLayout;\n    readonly stackGroups?: PlanStackGroupsLayout;\n    readonly heatmapData?: readonly PlanHeatmapSummary[];\n    readonly heatmapLayout?: PlanHeatmapLayout;\n    readonly vennData?: readonly PlanVennSummary[];\n    readonly vennLayout?: PlanVennLayout;\n    readonly contour?: PlanContourLayout;\n    readonly colorAxis?: PlanColorAxisFrame;\n    readonly tilemapData?: readonly PlanTilemapSummary[];\n    readonly tilemapLayout?: PlanTilemapLayout;\n    readonly pictorialGlyphs?: readonly PlanPictorialGlyph[];\n    readonly pictorialData?: readonly PlanPictorialSummary[];\n    readonly pictorialLayout?: PlanPictorialLayoutSummary;\n    readonly wordcloudData?: readonly PlanWordCloudSummary[];\n    readonly wordcloudLayout?: PlanWordCloudLayout;\n    readonly bulletData?: readonly PlanBulletSummary[];\n    readonly bulletBands?: readonly PlanBulletBandGeometry[];\n    readonly bulletTargets?: readonly PlanBulletTargetGeometry[];\n    readonly bulletOrientation?: \"horizontal\" | \"vertical\";\n    readonly bulletGrid?: readonly Readonly<{\n        x1: number;\n        y1: number;\n        x2: number;\n        y2: number;\n    }>[];\n    readonly categoryBands?: readonly PlanVariwideCategoryBand[];\n    readonly variwideData?: readonly PlanVariwideSummary[];\n    readonly variwideLayout?: Readonly<{\n        status: \"ready\" | \"no-positive-width\";\n        incomplete: boolean;\n    }>;\n    readonly intervals?: readonly PlanIntervalSummary[];\n    readonly ganttTasks?: readonly PlanGanttTaskSummary[];\n    readonly ganttRows?: import(\"./gantt-plan-types.js\").PlanGanttRows;\n    readonly ganttDependencies?: readonly PlanGanttDependency[];\n    readonly events?: readonly PlanTimelineSummary[];\n    readonly distribution?: PlanDistributionSummary;\n    readonly secondaryGrid?: readonly Readonly<{\n        y: number;\n        label: string;\n        value?: number;\n        type?: \"number\" | \"time\";\n    }>[];\n    readonly schema: \"nc-plan/1\";\n    readonly family: PlanSpec[\"family\"] | \"bar\";\n    readonly title: string;\n    readonly description: string;\n    readonly unit: string;\n    readonly width: number;\n    readonly height: number;\n    readonly legend: readonly PlanLegendItem[];\n    readonly series: readonly PlanSeries[];\n    readonly observations: readonly PlanObservation[];\n    readonly grid: readonly Readonly<{\n        y: number;\n        label: string;\n        value?: number;\n        type?: \"number\" | \"time\";\n    }>[];\n    readonly labels: readonly Readonly<{\n        x: number;\n        label: string;\n        value?: number;\n        type?: \"number\" | \"time\";\n    }>[];\n    readonly yLabels?: readonly Readonly<{\n        id: string;\n        y: number;\n        label: string;\n        value?: number;\n        type?: \"number\" | \"time\";\n    }>[];\n    readonly annotations?: readonly PlanAnnotation[];\n    readonly viewport?: PlanViewportState;\n    readonly continuousPlot?: Readonly<{\n        x: Readonly<{\n            domain: readonly [\n                number,\n                number\n            ];\n            range: readonly [\n                number,\n                number\n            ];\n            type: \"number\" | \"time\";\n            log?: boolean;\n        }>;\n        y: Readonly<{\n            domain: readonly [\n                number,\n                number\n            ];\n            range: readonly [\n                number,\n                number\n            ];\n            type: \"number\" | \"time\";\n            log?: boolean;\n        }>;\n    }>;\n    readonly references?: readonly PlanProjectedReference[];\n    readonly referenceBands?: readonly import(\"./reference-band-plan-types.js\").PlanProjectedReferenceBand[];\n    readonly regression?: PlanRegressionLayout;\n    readonly fan?: PlanFanLayout;\n    readonly violin?: PlanViolinLayout;\n    readonly flame?: PlanFlameLayout;\n    readonly dendrogram?: PlanDendrogramLayout;\n    readonly parallel?: PlanParallelLayout;\n    readonly polarGrid?: PlanPolarGrid;\n}"
         },
         {
           "name": "PlanObservation",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface PlanObservation {\n    readonly financial?: PlanFinancialValue;\n    readonly valueAxis?: \"primary\" | \"secondary\";\n    readonly regression?: PlanRegressionValue;\n    readonly fan?: PlanFanValue;\n    readonly violin?: PlanViolinValue;\n    readonly flame?: PlanFlameValue;\n    readonly dendrogram?: PlanDendrogramValue;\n    readonly parallel?: PlanParallelValue;\n    readonly heatmap?: PlanHeatmapValue;\n    readonly venn?: PlanVennValue;\n    readonly contour?: PlanContourValue;\n    readonly tilemap?: PlanTilemapValue;\n    readonly pictorial?: PlanPictorialValue;\n    readonly interval?: PlanIntervalValue;\n    readonly event?: PlanTimelineEvent;\n    readonly relationship?: PlanRelationshipMetadata;\n    readonly bullet?: PlanBulletValue;\n    readonly variwide?: PlanVariwideValue;\n    readonly sankey?: (Readonly<{\n        type: \"node\";\n        incoming: number;\n        outgoing: number;\n    }> | Readonly<{\n        type: \"link\";\n        from: string;\n        to: string;\n        fromLabel: string;\n        toLabel: string;\n    }>) & Readonly<{\n        geometryOmitted?: true;\n    }>;\n    readonly vector?: Readonly<{\n        dx: number;\n        dy: number;\n    }>;\n    readonly wind?: Readonly<{\n        direction: number | null;\n    }>;\n    readonly yValue?: number;\n    readonly node?: Readonly<{\n        incoming: number;\n        outgoing: number;\n    }> & (Readonly<{\n        depth: number;\n        directed?: true;\n    }> | Readonly<{\n        directed: false;\n        depth?: never;\n    }>);\n    readonly stem?: Readonly<{\n        x: number;\n        startY: number;\n        endY: number;\n    }>;\n    readonly minimumValue?: number;\n    readonly q1Value?: number;\n    readonly medianValue?: number;\n    readonly q3Value?: number;\n    readonly maximumValue?: number;\n    readonly lowValue?: number;\n    readonly highValue?: number;\n    readonly valueUnit?: \"%\";\n    readonly id: Readonly<{\n        seriesId: string;\n        pointId: string;\n    }>;\n    readonly label: string;\n    readonly seriesName: string;\n    readonly value: number;\n    readonly x: number;\n    readonly y: number;\n    readonly color: string;\n    readonly group?: Readonly<{\n        key: string;\n        label: string;\n        coordinate: number;\n    }>;\n    readonly hit?: PlanHitRegion;\n    readonly percentage?: number;\n    readonly xValue?: number;\n    readonly sizeValue?: number;\n    readonly subtotal?: boolean;\n    readonly incomplete?: boolean;\n    readonly computedKind?: \"subtotal\" | \"total\";\n}"
+          "declaration": "export interface PlanObservation {\n    readonly zValue?: number;\n    readonly stellar?: import(\"./stellar-plan-types.js\").PlanStellarValue;\n    readonly errorbar?: import(\"./mixed-range-plan-types.js\").PlanMixedErrorbarGlyph;\n    readonly financial?: PlanFinancialValue;\n    readonly valueAxis?: \"primary\" | \"secondary\";\n    readonly valueAxisId?: string;\n    readonly regression?: PlanRegressionValue;\n    readonly fan?: PlanFanValue;\n    readonly violin?: PlanViolinValue;\n    readonly flame?: PlanFlameValue;\n    readonly dendrogram?: PlanDendrogramValue;\n    readonly parallel?: PlanParallelValue;\n    readonly heatmap?: PlanHeatmapValue;\n    readonly venn?: PlanVennValue;\n    readonly contour?: PlanContourValue;\n    readonly tilemap?: PlanTilemapValue;\n    readonly treemap?: PlanTreemapValue;\n    readonly pictorial?: PlanPictorialValue;\n    readonly interval?: PlanIntervalValue;\n    readonly intervalColumn?: Readonly<{\n        start: number;\n        end: number;\n    }>;\n    readonly gantt?: PlanGanttTaskSummary;\n    readonly event?: PlanTimelineEvent;\n    readonly relationship?: PlanRelationshipMetadata;\n    readonly bullet?: PlanBulletValue;\n    readonly variwide?: PlanVariwideValue;\n    readonly sankey?: (Readonly<{\n        type: \"node\";\n        incoming: number;\n        outgoing: number;\n    }> | Readonly<{\n        type: \"link\";\n        from: string;\n        to: string;\n        fromLabel: string;\n        toLabel: string;\n    }>) & Readonly<{\n        geometryOmitted?: true;\n    }>;\n    readonly vector?: Readonly<{\n        dx: number;\n        dy: number;\n    }>;\n    readonly wind?: Readonly<{\n        direction: number | null;\n    }>;\n    readonly yValue?: number;\n    readonly node?: Readonly<{\n        incoming: number;\n        outgoing: number;\n    }> & (Readonly<{\n        depth: number;\n        directed?: true;\n        shape?: PlanTreeNodeShape;\n    }> | Readonly<{\n        directed: false;\n        depth?: never;\n    }>);\n    readonly stem?: Readonly<{\n        x: number;\n        startY: number;\n        endY: number;\n    }>;\n    readonly minimumValue?: number;\n    readonly q1Value?: number;\n    readonly medianValue?: number;\n    readonly q3Value?: number;\n    readonly maximumValue?: number;\n    readonly lowValue?: number;\n    readonly highValue?: number;\n    readonly valueUnit?: \"%\";\n    readonly id: Readonly<{\n        seriesId: string;\n        pointId: string;\n    }>;\n    readonly label: string;\n    readonly seriesName: string;\n    readonly value: number;\n    readonly x: number;\n    readonly y: number;\n    readonly color: string;\n    readonly group?: Readonly<{\n        key: string;\n        label: string;\n        coordinate: number;\n    }>;\n    readonly hit?: PlanHitRegion;\n    readonly percentage?: number;\n    readonly xValue?: number;\n    readonly sizeValue?: number;\n    readonly subtotal?: boolean;\n    readonly incomplete?: boolean;\n    readonly computedKind?: \"subtotal\" | \"total\";\n}"
         },
         {
           "name": "planWebChart",
@@ -308,6 +738,11 @@
           "declaration": "export declare function rasterizeChartSvg(svg: string, document: Document, settings?: PngExportOptions): Promise<Blob>;"
         },
         {
+          "name": "removeGanttTask",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function removeGanttTask(data: ChartGanttData, taskId: string): ChartResult<ChartGanttData>;"
+        },
+        {
           "name": "renderChartSvg",
           "kind": "FunctionDeclaration",
           "declaration": "export declare function renderChartSvg(data: ChartData, options: ChartOptions, settings: SvgRenderOptions): ChartResult<string>;"
@@ -323,15 +758,91 @@
           "declaration": "export interface SvgRenderOptions extends SvgExportOptions {\n    readonly instanceId: string;\n    readonly ports?: ChartPlanningPorts;\n}"
         },
         {
+          "name": "transferPackedBubblePoint",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function transferPackedBubblePoint(data: ChartPackedBubbleData, transfer: ChartPackedBubbleTransfer): ChartResult<ChartPackedBubbleTransferResult>;"
+        },
+        {
           "name": "validateChartContent",
           "kind": "FunctionDeclaration",
           "declaration": "export declare function validateChartContent(input: ChartContentPorts | undefined): ChartResult<ChartContentPorts | undefined>;"
         }
       ]
     },
+    "@neural-charts/web/audio": {
+      "types": "./dist/audio.d.ts",
+      "sha256": "b246f791c0fd5452dbdb7684b4085793fb9d4fe3a48ca73f0345cb057a9c7b9e",
+      "symbols": [
+        {
+          "name": "ChartSonificationOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartSonificationOptions {\n    readonly onState?: (state: ChartSonificationState) => void;\n    readonly onEvent?: (event: SonificationEvent) => void;\n    readonly createAudioContext?: () => AudioContext;\n}"
+        },
+        {
+          "name": "ChartSonificationPlayer",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartSonificationPlayer {\n    getState(): ChartSonificationState;\n    play(): Promise<void>;\n    pause(): void;\n    stop(): void;\n    seek(positionMs: number): void;\n    preview(index: number): Promise<void>;\n    destroy(): void;\n}"
+        },
+        {
+          "name": "ChartSonificationState",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartSonificationState {\n    readonly status: \"idle\" | \"playing\" | \"paused\" | \"ended\";\n    readonly positionMs: number;\n}"
+        },
+        {
+          "name": "createChartSonification",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createChartSonification(plan: SonificationPlan, options?: ChartSonificationOptions): ChartSonificationPlayer;"
+        },
+        {
+          "name": "planSonification",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function planSonification(options: SonificationOptions): SonificationPlan;"
+        },
+        {
+          "name": "SonificationCue",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationCue {\n    readonly id: string;\n    readonly time: number;\n    readonly label: string;\n    readonly midi?: number;\n    readonly volume?: number;\n    readonly noteMs?: number;\n}"
+        },
+        {
+          "name": "SonificationEvent",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationEvent {\n    readonly id: string;\n    readonly trackId: string | null;\n    readonly label: string;\n    readonly time: number;\n    readonly value: number | null;\n    readonly startMs: number;\n    readonly durationMs: number;\n    readonly frequencyHz: number;\n    readonly volume: number;\n    readonly instrument: SonificationInstrument;\n}"
+        },
+        {
+          "name": "SonificationInstrument",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type SonificationInstrument = 'sine' | 'triangle' | 'square' | 'sawtooth';"
+        },
+        {
+          "name": "SonificationOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationOptions {\n    readonly tracks: readonly SonificationTrack[];\n    readonly cues?: readonly SonificationCue[];\n    readonly timeDomain?: SonificationRange;\n    readonly durationMs?: number;\n}"
+        },
+        {
+          "name": "SonificationPlan",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationPlan {\n    readonly events: readonly SonificationEvent[];\n    readonly durationMs: number;\n    readonly timeDomain: SonificationRange | null;\n}"
+        },
+        {
+          "name": "SonificationRange",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type SonificationRange = readonly [\n    minimum: number,\n    maximum: number\n];"
+        },
+        {
+          "name": "SonificationSample",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationSample {\n    readonly id: string;\n    readonly time: number;\n    readonly value: number | null;\n    readonly label?: string;\n}"
+        },
+        {
+          "name": "SonificationTrack",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationTrack {\n    readonly id: string;\n    readonly samples: readonly SonificationSample[];\n    readonly instrument?: SonificationInstrument;\n    readonly valueDomain?: SonificationRange;\n    readonly midiRange?: SonificationRange;\n    readonly volume?: number;\n    readonly noteMs?: number;\n}"
+        }
+      ]
+    },
     "@neural-charts/web/cartesian": {
       "types": "./dist/cartesian.d.ts",
-      "sha256": "3436db6e7b8e4526f093cd9f6e38aab202d8fbfa20086829ab1a1744f47e183a",
+      "sha256": "7df9b6f4fde241484704776af6b5cdb48e9833cde44bf3512069e38fbf51a6fa",
       "symbols": [
         {
           "name": "CartesianChartData",
@@ -339,9 +850,19 @@
           "declaration": "export type CartesianChartData = Extract<ChartData, {\n    type: 'line' | 'spline' | 'area' | 'areaspline' | 'column';\n}>;"
         },
         {
+          "name": "ChartColumnPlacement",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartColumnPlacement = NonNullable<ChartLayoutOptions['columnPlacement']>;"
+        },
+        {
+          "name": "ChartColumnPlacementSeries",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartColumnPlacementSeries = NonNullable<ChartColumnPlacement['series']>[number];"
+        },
+        {
           "name": "ChartController",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartController {\n    update(data: ChartData, options?: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateOptions(options: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateContent(content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    getFrame(): PlanFrame;\n    getSelection(): readonly ChartPointId[];\n    getHiddenSeriesIds(): readonly string[];\n    setViewport(value: PlanViewportValue): ChartResult<PlanViewportValue>;\n    zoomBy(factor: number): ChartResult<PlanViewportValue>;\n    resetViewport(): ChartResult<PlanViewportValue>;\n    exportSvg(options?: import(\"./export-layout.js\").SvgExportOptions): string;\n    exportCsv(options?: import(\"./export.js\").CsvExportOptions): ChartResult<string>;\n    exportPng(options?: import(\"./export.js\").PngExportOptions): Promise<Blob>;\n    destroy(): void;\n}"
+          "declaration": "export interface ChartController {\n    update(data: ChartData, options?: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateOptions(options: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateContent(content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    getFrame(): PlanFrame;\n    getSelection(): readonly ChartPointId[];\n    getHiddenSeriesIds(): readonly string[];\n    setViewport(value: PlanViewportValue): ChartResult<PlanViewportValue>;\n    zoomBy(factor: number): ChartResult<PlanViewportValue>;\n    resetViewport(): ChartResult<PlanViewportValue>;\n    setSpaceCamera(camera: ChartSpaceCamera): ChartResult<number>;\n    resetSpaceCamera(): ChartResult<number>;\n    getSpaceCamera(): ChartSpaceCamera | undefined;\n    exportSvg(options?: import(\"./export-layout.js\").SvgExportOptions): string;\n    exportCsv(options?: import(\"./export.js\").CsvExportOptions): ChartResult<string>;\n    exportPng(options?: import(\"./export.js\").PngExportOptions): Promise<Blob>;\n    exportPdf(options?: import(\"./export.js\").PdfExportOptions): Promise<Blob>;\n    destroy(): void;\n}"
         },
         {
           "name": "ChartData",
@@ -351,7 +872,7 @@
         {
           "name": "ChartDownloadFormat",
           "kind": "EnumDeclaration",
-          "declaration": "export declare enum ChartDownloadFormat {\n    Csv = \"csv\",\n    Png = \"png\",\n    Svg = \"svg\"\n}"
+          "declaration": "export declare enum ChartDownloadFormat {\n    Csv = \"csv\",\n    Png = \"png\",\n    Svg = \"svg\",\n    Pdf = \"pdf\"\n}"
         },
         {
           "name": "ChartDownloadMenuPosition",
@@ -359,19 +880,49 @@
           "declaration": "export declare enum ChartDownloadMenuPosition {\n    Top = \"top\",\n    Bottom = \"bottom\"\n}"
         },
         {
+          "name": "ChartFillGradient",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartFillGradient = ChartLinearGradient | ChartRadialGradient;"
+        },
+        {
+          "name": "ChartGradientStop",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartGradientStop {\n    readonly offset: number;\n    readonly color: string;\n    readonly opacity?: number;\n}"
+        },
+        {
+          "name": "ChartLinearGradient",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartLinearGradient {\n    readonly type: \"linear\";\n    readonly angle?: number;\n    readonly stops: readonly ChartGradientStop[];\n}"
+        },
+        {
           "name": "ChartMountOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartMountOptions {\n    readonly instanceId: string;\n    readonly content?: import(\"./content.js\").ChartContentPorts;\n    readonly onPointActivate?: (event: Readonly<{\n        id: ChartPointId;\n        observation: PlanObservation;\n        source: \"pointer\" | \"keyboard\";\n        revision: number;\n    }>) => void;\n    readonly onHiddenSeriesChange?: (ids: readonly string[]) => void;\n    readonly onSelectionChange?: (ids: readonly ChartPointId[]) => void;\n    readonly onViewportChange?: (value: PlanViewportValue) => void;\n    readonly onDiagnostic?: (diagnostic: ChartDiagnostic) => void;\n    readonly synchronization?: import(\"./synchronization.js\").ChartSynchronization;\n}"
+          "declaration": "export interface ChartMountOptions {\n    readonly instanceId: string;\n    readonly content?: import(\"./content.js\").ChartContentPorts;\n    readonly onPointActivate?: (event: Readonly<{\n        id: ChartPointId;\n        observation: PlanObservation;\n        source: \"pointer\" | \"keyboard\";\n        revision: number;\n    }>) => void;\n    readonly onPlotActivate?: (event: ChartPlotActivation) => void;\n    readonly onHiddenSeriesChange?: (ids: readonly string[]) => void;\n    readonly onSelectionChange?: (ids: readonly ChartPointId[]) => void;\n    readonly onViewportChange?: (value: PlanViewportValue) => void;\n    readonly onGanttTaskEdit?: (event: ChartGanttTaskEdit) => void;\n    readonly onGanttDrag?: (event: ChartGanttDragEvent) => void;\n    readonly onNetworkNodeEdit?: (edit: ChartNetworkNodeEdit) => void;\n    readonly onDiagnostic?: (diagnostic: ChartDiagnostic) => void;\n    readonly synchronization?: import(\"./synchronization.js\").ChartSynchronization;\n}"
         },
         {
           "name": "ChartOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartOptions<T extends ChartType = ChartType> {\n    readonly title?: string;\n    readonly description?: string;\n    readonly animation?: Readonly<{\n        enabled?: boolean;\n        duration?: number;\n        revision?: number;\n    }>;\n    readonly capacity?: PlanOptions[\"capacity\"];\n    readonly scales?: PlanOptions[\"scales\"];\n    readonly hierarchy?: PlanOptions[\"hierarchy\"];\n    readonly referenceBands?: PlanOptions[\"referenceBands\"];\n    readonly referenceBandStyles?: readonly ChartReferenceBandStyle[];\n    readonly referenceLabels?: readonly Readonly<{\n        id: string;\n        text: string;\n    }>[];\n    readonly referenceStyles?: readonly ChartReferenceStyle[];\n    readonly annotations?: readonly Readonly<{\n        id: string;\n        point: ChartPointId;\n        text: string;\n        dx?: number;\n        dy?: number;\n    }>[];\n    readonly unit?: string;\n    readonly theme?: \"light\" | \"dark\";\n    readonly direction?: \"ltr\" | \"rtl\";\n    readonly themeTokens?: import(\"./theme.js\").ChartTheme;\n    readonly locale?: \"en\" | \"es\";\n    readonly width?: number;\n    readonly height?: number;\n    readonly responsive?: readonly ChartResponsiveRule[];\n    readonly accessibility?: ChartAccessibilityOptions;\n    readonly formatting?: Readonly<{\n        locale?: string;\n        number?: ChartNumberFormat;\n        date?: ChartDateFormat;\n    }>;\n    readonly layout?: ChartLayoutOptions;\n    readonly appearance?: Readonly<{\n        colors?: readonly string[];\n        series?: readonly ChartSeriesStyle[];\n        points?: readonly ChartPointStyle[];\n        bandColors?: readonly string[];\n        risingColor?: string;\n        fallingColor?: string;\n        lineWidth?: number;\n        markers?: boolean;\n        markerRadius?: number;\n        dataLabels?: boolean;\n        stackLabels?: boolean;\n        centerName?: string;\n        labelLimit?: number;\n        dataLabelLayout?: ChartLabelLayout;\n        titleStyle?: ChartTextStyle;\n        descriptionStyle?: ChartTextStyle;\n        minPlotWidth?: number;\n        waterfall?: \"waterfall\" extends T ? ChartWaterfallStyle : never;\n    }>;\n    readonly colorAxis?: T extends \"heatmap\" | \"tilemap\" ? Extract<PlanSpec, {\n        family: \"tilemap\";\n    }>[\"colorAxis\"] : never;\n    readonly axes?: Readonly<{\n        grid?: boolean;\n        x?: ChartAxisOptions;\n        y?: ChartAxisOptions;\n        secondaryY?: ChartAxisOptions;\n    }>;\n    readonly legend?: Readonly<{\n        visible?: boolean;\n        position?: \"top\" | \"bottom\" | \"left\" | \"right\";\n        interactive?: boolean;\n        reverse?: boolean;\n        maxLabelCharacters?: number;\n        itemSpacing?: number;\n        maxHeight?: number;\n    }>;\n    readonly tooltip?: Readonly<{\n        enabled?: boolean;\n        content?: \"point\" | \"shared\";\n        placement?: \"auto\" | \"docked\" | \"below\";\n        crosshair?: boolean;\n        pinnable?: boolean;\n        background?: string;\n        foreground?: string;\n        maxWidth?: number;\n        maxHeight?: number;\n    }>;\n    readonly downloadMenu?: readonly `${ChartDownloadFormat}`[];\n    readonly downloadMenuPosition?: `${ChartDownloadMenuPosition}`;\n    readonly toolbar?: Readonly<{\n        actions: readonly ChartToolbarAction[];\n        position?: ChartDownloadMenuPosition;\n    }>;\n    readonly viewport?: Readonly<{\n        axes: \"x\" | \"y\" | \"xy\";\n        value?: PlanViewportValue;\n        controls?: boolean;\n        zoom?: Readonly<ChartZoomOptions>;\n        pan?: boolean;\n        pinch?: boolean;\n        wheel?: false | \"ctrl\" | \"always\";\n    }>;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly selectedPoints?: readonly ChartPointId[];\n    readonly references?: PlanOptions[\"references\"];\n}"
+          "declaration": "export interface ChartOptions<T extends ChartType = ChartType> {\n    readonly title?: string;\n    readonly description?: string;\n    readonly animation?: Readonly<{\n        enabled?: boolean;\n        duration?: number;\n        revision?: number;\n        interpolateBars?: boolean;\n    }>;\n    readonly capacity?: PlanOptions[\"capacity\"];\n    readonly scales?: PlanOptions[\"scales\"];\n    readonly hierarchy?: PlanOptions[\"hierarchy\"];\n    readonly networkEditing?: ChartNetworkEditingOptions;\n    readonly space?: ChartSpaceOptions;\n    readonly gantt?: ChartGanttOptions;\n    readonly referenceBands?: PlanOptions[\"referenceBands\"];\n    readonly referenceBandStyles?: readonly ChartReferenceBandStyle[];\n    readonly referenceLabels?: readonly Readonly<{\n        id: string;\n        text: string;\n    }>[];\n    readonly referenceStyles?: readonly ChartReferenceStyle[];\n    readonly annotations?: readonly ChartPointAnnotation[];\n    readonly drawings?: readonly import(\"./drawing-types.js\").ChartDrawing[];\n    readonly unit?: string;\n    readonly theme?: \"light\" | \"dark\";\n    readonly direction?: \"ltr\" | \"rtl\";\n    readonly themeTokens?: import(\"./theme.js\").ChartTheme;\n    readonly locale?: \"en\" | \"es\";\n    readonly messages?: import(\"./locale.js\").ChartMessages;\n    readonly messagesLocale?: string;\n    readonly styledMode?: boolean;\n    readonly width?: number;\n    readonly height?: number;\n    readonly responsive?: readonly ChartResponsiveRule[];\n    readonly accessibility?: ChartAccessibilityOptions;\n    readonly formatting?: Readonly<{\n        locale?: string;\n        number?: ChartNumberFormat;\n        date?: ChartDateFormat;\n    }>;\n    readonly layout?: ChartLayoutOptions;\n    readonly appearance?: Readonly<{\n        colors?: readonly string[];\n        series?: readonly ChartSeriesStyle[];\n        points?: readonly ChartPointStyle[];\n        bandColors?: readonly string[];\n        risingColor?: string;\n        fallingColor?: string;\n        lineWidth?: number;\n        markers?: boolean;\n        markerRadius?: number;\n        dataLabels?: boolean;\n        stackLabels?: boolean;\n        centerName?: string;\n        labelLimit?: number;\n        dataLabelLayout?: ChartLabelLayout;\n        columnDataLabelRotation?: \"column\" extends T ? number : never;\n        titleStyle?: ChartTextStyle;\n        descriptionStyle?: ChartTextStyle;\n        minPlotWidth?: number;\n        waterfall?: \"waterfall\" extends T ? ChartWaterfallStyle : never;\n        heatmapInterpolation?: \"heatmap\" extends T ? \"none\" | \"bilinear\" : never;\n        contourShading?: \"contour\" extends T ? boolean : never;\n        heatmapBackdrop?: \"heatmap\" extends T ? import(\"./heatmap-backdrop.js\").ChartHeatmapBackdrop : never;\n        treemapLevels?: \"treemap\" extends T ? readonly ChartTreemapLevelStyle[] : never;\n        barCornerRadius?: \"column\" extends T ? number : never;\n    }>;\n    readonly colorAxis?: T extends \"treemap\" ? ChartTreemapColorAxisOptions : T extends \"stellar\" ? ChartStellarColorAxis : T extends \"heatmap\" | \"tilemap\" ? Extract<PlanSpec, {\n        family: \"tilemap\";\n    }>[\"colorAxis\"] : never;\n    readonly axes?: Readonly<{\n        grid?: boolean;\n        x?: ChartAxisOptions;\n        y?: ChartAxisOptions;\n        secondaryY?: ChartAxisOptions;\n        additionalY?: readonly ChartAdditionalYAxisOptions[];\n    }>;\n    readonly legend?: Readonly<{\n        visible?: boolean;\n        position?: \"top\" | \"bottom\" | \"left\" | \"right\";\n        interactive?: boolean;\n        reverse?: boolean;\n        maxLabelCharacters?: number;\n        itemSpacing?: number;\n        maxHeight?: number;\n    }>;\n    readonly tooltip?: Readonly<{\n        enabled?: boolean;\n        content?: \"point\" | \"shared\";\n        placement?: \"auto\" | \"docked\" | \"below\";\n        crosshair?: boolean;\n        pinnable?: boolean;\n        showMissing?: \"heatmap\" extends T ? boolean : never;\n        background?: string;\n        foreground?: string;\n        maxWidth?: number;\n        maxHeight?: number;\n    }>;\n    readonly downloadMenu?: readonly `${ChartDownloadFormat}`[];\n    readonly downloadMenuPosition?: `${ChartDownloadMenuPosition}`;\n    readonly toolbar?: Readonly<{\n        actions: readonly ChartToolbarAction[];\n        position?: ChartDownloadMenuPosition;\n    }>;\n    readonly viewport?: Readonly<{\n        axes: \"x\" | \"y\" | \"xy\";\n        value?: PlanViewportValue;\n        controls?: boolean;\n        zoom?: Readonly<ChartZoomOptions>;\n        pan?: boolean;\n        pinch?: boolean;\n        wheel?: false | \"ctrl\" | \"always\";\n        axisZoom?: boolean;\n    }>;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly selectedPoints?: readonly ChartPointId[];\n    readonly references?: PlanOptions[\"references\"];\n}"
+        },
+        {
+          "name": "ChartPlotActivation",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartPlotActivation {\n    readonly x: Readonly<{\n        type: \"number\" | \"time\";\n        value: number;\n    }>;\n    readonly y: Readonly<{\n        type: \"number\" | \"time\";\n        value: number;\n    }>;\n    readonly source: \"pointer\";\n    readonly revision: number;\n}"
+        },
+        {
+          "name": "ChartRadialGradient",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartRadialGradient {\n    readonly type: \"radial\";\n    readonly cx?: number;\n    readonly cy?: number;\n    readonly radius?: number;\n    readonly stops: readonly ChartGradientStop[];\n}"
+        },
+        {
+          "name": "ChartSeriesEntranceAnimation",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ChartSeriesEntranceAnimation {\n    readonly type?: \"auto\" | \"fade\" | \"wipe\" | \"none\";\n    readonly duration?: number;\n    readonly delay?: number;\n}"
         },
         {
           "name": "ChartToolbarAction",
           "kind": "EnumDeclaration",
-          "declaration": "export declare enum ChartToolbarAction {\n    Csv = \"download-csv\",\n    Png = \"download-png\",\n    Svg = \"download-svg\",\n    Zoom = \"zoom\",\n    ZoomIn = \"zoom-in\",\n    ZoomOut = \"zoom-out\",\n    ResetZoom = \"reset\"\n}"
+          "declaration": "export declare enum ChartToolbarAction {\n    Csv = \"download-csv\",\n    Png = \"download-png\",\n    Svg = \"download-svg\",\n    Pdf = \"download-pdf\",\n    Zoom = \"zoom\",\n    ZoomIn = \"zoom-in\",\n    ZoomOut = \"zoom-out\",\n    ResetZoom = \"reset\"\n}"
         },
         {
           "name": "ChartToolbarPosition",
@@ -415,9 +966,70 @@
         }
       ]
     },
+    "@neural-charts/web/density": {
+      "types": "./dist/density.d.ts",
+      "sha256": "78ec7aca36f35d581719008faa34b27b4f4c6965399441ecdae1303123c4b812",
+      "symbols": [
+        {
+          "name": "createDenseScatterIndex",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createDenseScatterIndex<T extends DenseScatterPoint>(input: readonly T[]): DenseScatterIndex<T>;"
+        },
+        {
+          "name": "createLineEnvelope",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createLineEnvelope<T extends LineEnvelopePoint>(input: readonly T[]): LineEnvelope<T>;"
+        },
+        {
+          "name": "DenseScatterBounds",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface DenseScatterBounds {\n    readonly left: number;\n    readonly right: number;\n    readonly bottom: number;\n    readonly top: number;\n}"
+        },
+        {
+          "name": "DenseScatterIndex",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface DenseScatterIndex<T extends DenseScatterPoint> {\n    originals(): IterableIterator<T>;\n    sample(bounds: DenseScatterBounds, columns: number, rows: number): Uint32Array;\n    nearest(bounds: DenseScatterBounds, x: number, y: number): T | undefined;\n}"
+        },
+        {
+          "name": "DenseScatterPoint",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface DenseScatterPoint {\n    readonly id: string;\n    readonly x: number;\n    readonly y: number;\n}"
+        },
+        {
+          "name": "DensityCsvOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface DensityCsvOptions extends CsvExportOptions {\n    readonly signal?: AbortSignal;\n}"
+        },
+        {
+          "name": "exportDensityCsv",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function exportDensityCsv(points: Iterable<LineEnvelopePoint>, options?: DensityCsvOptions): Promise<Blob>;"
+        },
+        {
+          "name": "LineEnvelope",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LineEnvelope<T extends LineEnvelopePoint> {\n    select(window: LineEnvelopeWindow): LineEnvelopeResult<T>;\n    originals(): IterableIterator<T>;\n}"
+        },
+        {
+          "name": "LineEnvelopePoint",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LineEnvelopePoint {\n    readonly id: string;\n    readonly x: number;\n    readonly y: number | null;\n}"
+        },
+        {
+          "name": "LineEnvelopeResult",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type LineEnvelopeResult<T> = Readonly<{\n    status: 'ok';\n    points: readonly T[];\n    reduced: boolean;\n}> | Readonly<{\n    status: 'budget';\n    maxPoints: number;\n}>;"
+        },
+        {
+          "name": "LineEnvelopeWindow",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LineEnvelopeWindow {\n    readonly min: number;\n    readonly max: number;\n    readonly buckets?: number;\n    readonly maxPoints?: number;\n}"
+        }
+      ]
+    },
     "@neural-charts/web/drilldown": {
       "types": "./dist/drilldown.d.ts",
-      "sha256": "f2104ece6f6fae976ff166e312aab50b28a20b4cf5298f660ee4c48edfdd463d",
+      "sha256": "48fc83c43101de9ccc1ea483c7a0c0e50029860aaf2900e9b9324a6422f1feac",
       "symbols": [
         {
           "name": "ChartDrilldownController",
@@ -447,7 +1059,7 @@
         {
           "name": "ChartDrilldownOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartDrilldownOptions {\n    readonly chart?: ChartOptions;\n    readonly nodes?: Readonly<Record<string, ChartOptions>>;\n}"
+          "declaration": "export interface ChartDrilldownOptions {\n    readonly chart?: ChartOptions;\n    readonly nodes?: Readonly<Record<string, ChartOptions>>;\n    readonly activation?: \"point\" | \"button\";\n}"
         },
         {
           "name": "ChartDrilldownRoot",
@@ -468,12 +1080,12 @@
     },
     "@neural-charts/web/financial": {
       "types": "./dist/financial.d.ts",
-      "sha256": "cc80b77bde47041b096bf4454153059d41c90964d197d258662231940830ce7a",
+      "sha256": "f658fb64df3a6eda22622ffae0db863f5a6fd8324a5fca8ad353263ddcaa7fc6",
       "symbols": [
         {
           "name": "ChartController",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartController {\n    update(data: ChartData, options?: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateOptions(options: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateContent(content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    getFrame(): PlanFrame;\n    getSelection(): readonly ChartPointId[];\n    getHiddenSeriesIds(): readonly string[];\n    setViewport(value: PlanViewportValue): ChartResult<PlanViewportValue>;\n    zoomBy(factor: number): ChartResult<PlanViewportValue>;\n    resetViewport(): ChartResult<PlanViewportValue>;\n    exportSvg(options?: import(\"./export-layout.js\").SvgExportOptions): string;\n    exportCsv(options?: import(\"./export.js\").CsvExportOptions): ChartResult<string>;\n    exportPng(options?: import(\"./export.js\").PngExportOptions): Promise<Blob>;\n    destroy(): void;\n}"
+          "declaration": "export interface ChartController {\n    update(data: ChartData, options?: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateOptions(options: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateContent(content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    getFrame(): PlanFrame;\n    getSelection(): readonly ChartPointId[];\n    getHiddenSeriesIds(): readonly string[];\n    setViewport(value: PlanViewportValue): ChartResult<PlanViewportValue>;\n    zoomBy(factor: number): ChartResult<PlanViewportValue>;\n    resetViewport(): ChartResult<PlanViewportValue>;\n    setSpaceCamera(camera: ChartSpaceCamera): ChartResult<number>;\n    resetSpaceCamera(): ChartResult<number>;\n    getSpaceCamera(): ChartSpaceCamera | undefined;\n    exportSvg(options?: import(\"./export-layout.js\").SvgExportOptions): string;\n    exportCsv(options?: import(\"./export.js\").CsvExportOptions): ChartResult<string>;\n    exportPng(options?: import(\"./export.js\").PngExportOptions): Promise<Blob>;\n    exportPdf(options?: import(\"./export.js\").PdfExportOptions): Promise<Blob>;\n    destroy(): void;\n}"
         },
         {
           "name": "ChartData",
@@ -481,19 +1093,69 @@
           "declaration": "export type ChartData = Data<Source>;"
         },
         {
+          "name": "ChartFinancialOverlay",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ChartFinancialOverlay = NonNullable<RootLayout['financialOverlays']>[number];"
+        },
+        {
           "name": "ChartMountOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartMountOptions {\n    readonly instanceId: string;\n    readonly content?: import(\"./content.js\").ChartContentPorts;\n    readonly onPointActivate?: (event: Readonly<{\n        id: ChartPointId;\n        observation: PlanObservation;\n        source: \"pointer\" | \"keyboard\";\n        revision: number;\n    }>) => void;\n    readonly onHiddenSeriesChange?: (ids: readonly string[]) => void;\n    readonly onSelectionChange?: (ids: readonly ChartPointId[]) => void;\n    readonly onViewportChange?: (value: PlanViewportValue) => void;\n    readonly onDiagnostic?: (diagnostic: ChartDiagnostic) => void;\n    readonly synchronization?: import(\"./synchronization.js\").ChartSynchronization;\n}"
+          "declaration": "export interface ChartMountOptions {\n    readonly instanceId: string;\n    readonly content?: import(\"./content.js\").ChartContentPorts;\n    readonly onPointActivate?: (event: Readonly<{\n        id: ChartPointId;\n        observation: PlanObservation;\n        source: \"pointer\" | \"keyboard\";\n        revision: number;\n    }>) => void;\n    readonly onPlotActivate?: (event: ChartPlotActivation) => void;\n    readonly onHiddenSeriesChange?: (ids: readonly string[]) => void;\n    readonly onSelectionChange?: (ids: readonly ChartPointId[]) => void;\n    readonly onViewportChange?: (value: PlanViewportValue) => void;\n    readonly onGanttTaskEdit?: (event: ChartGanttTaskEdit) => void;\n    readonly onGanttDrag?: (event: ChartGanttDragEvent) => void;\n    readonly onNetworkNodeEdit?: (edit: ChartNetworkNodeEdit) => void;\n    readonly onDiagnostic?: (diagnostic: ChartDiagnostic) => void;\n    readonly synchronization?: import(\"./synchronization.js\").ChartSynchronization;\n}"
         },
         {
           "name": "ChartOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartOptions<T extends ChartType = ChartType> {\n    readonly title?: string;\n    readonly description?: string;\n    readonly animation?: Readonly<{\n        enabled?: boolean;\n        duration?: number;\n        revision?: number;\n    }>;\n    readonly capacity?: PlanOptions[\"capacity\"];\n    readonly scales?: PlanOptions[\"scales\"];\n    readonly hierarchy?: PlanOptions[\"hierarchy\"];\n    readonly referenceBands?: PlanOptions[\"referenceBands\"];\n    readonly referenceBandStyles?: readonly ChartReferenceBandStyle[];\n    readonly referenceLabels?: readonly Readonly<{\n        id: string;\n        text: string;\n    }>[];\n    readonly referenceStyles?: readonly ChartReferenceStyle[];\n    readonly annotations?: readonly Readonly<{\n        id: string;\n        point: ChartPointId;\n        text: string;\n        dx?: number;\n        dy?: number;\n    }>[];\n    readonly unit?: string;\n    readonly theme?: \"light\" | \"dark\";\n    readonly direction?: \"ltr\" | \"rtl\";\n    readonly themeTokens?: import(\"./theme.js\").ChartTheme;\n    readonly locale?: \"en\" | \"es\";\n    readonly width?: number;\n    readonly height?: number;\n    readonly responsive?: readonly ChartResponsiveRule[];\n    readonly accessibility?: ChartAccessibilityOptions;\n    readonly formatting?: Readonly<{\n        locale?: string;\n        number?: ChartNumberFormat;\n        date?: ChartDateFormat;\n    }>;\n    readonly layout?: ChartLayoutOptions;\n    readonly appearance?: Readonly<{\n        colors?: readonly string[];\n        series?: readonly ChartSeriesStyle[];\n        points?: readonly ChartPointStyle[];\n        bandColors?: readonly string[];\n        risingColor?: string;\n        fallingColor?: string;\n        lineWidth?: number;\n        markers?: boolean;\n        markerRadius?: number;\n        dataLabels?: boolean;\n        stackLabels?: boolean;\n        centerName?: string;\n        labelLimit?: number;\n        dataLabelLayout?: ChartLabelLayout;\n        titleStyle?: ChartTextStyle;\n        descriptionStyle?: ChartTextStyle;\n        minPlotWidth?: number;\n        waterfall?: \"waterfall\" extends T ? ChartWaterfallStyle : never;\n    }>;\n    readonly colorAxis?: T extends \"heatmap\" | \"tilemap\" ? Extract<PlanSpec, {\n        family: \"tilemap\";\n    }>[\"colorAxis\"] : never;\n    readonly axes?: Readonly<{\n        grid?: boolean;\n        x?: ChartAxisOptions;\n        y?: ChartAxisOptions;\n        secondaryY?: ChartAxisOptions;\n    }>;\n    readonly legend?: Readonly<{\n        visible?: boolean;\n        position?: \"top\" | \"bottom\" | \"left\" | \"right\";\n        interactive?: boolean;\n        reverse?: boolean;\n        maxLabelCharacters?: number;\n        itemSpacing?: number;\n        maxHeight?: number;\n    }>;\n    readonly tooltip?: Readonly<{\n        enabled?: boolean;\n        content?: \"point\" | \"shared\";\n        placement?: \"auto\" | \"docked\" | \"below\";\n        crosshair?: boolean;\n        pinnable?: boolean;\n        background?: string;\n        foreground?: string;\n        maxWidth?: number;\n        maxHeight?: number;\n    }>;\n    readonly downloadMenu?: readonly `${ChartDownloadFormat}`[];\n    readonly downloadMenuPosition?: `${ChartDownloadMenuPosition}`;\n    readonly toolbar?: Readonly<{\n        actions: readonly ChartToolbarAction[];\n        position?: ChartDownloadMenuPosition;\n    }>;\n    readonly viewport?: Readonly<{\n        axes: \"x\" | \"y\" | \"xy\";\n        value?: PlanViewportValue;\n        controls?: boolean;\n        zoom?: Readonly<ChartZoomOptions>;\n        pan?: boolean;\n        pinch?: boolean;\n        wheel?: false | \"ctrl\" | \"always\";\n    }>;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly selectedPoints?: readonly ChartPointId[];\n    readonly references?: PlanOptions[\"references\"];\n}"
+          "declaration": "export interface ChartOptions<T extends ChartType = ChartType> {\n    readonly title?: string;\n    readonly description?: string;\n    readonly animation?: Readonly<{\n        enabled?: boolean;\n        duration?: number;\n        revision?: number;\n        interpolateBars?: boolean;\n    }>;\n    readonly capacity?: PlanOptions[\"capacity\"];\n    readonly scales?: PlanOptions[\"scales\"];\n    readonly hierarchy?: PlanOptions[\"hierarchy\"];\n    readonly networkEditing?: ChartNetworkEditingOptions;\n    readonly space?: ChartSpaceOptions;\n    readonly gantt?: ChartGanttOptions;\n    readonly referenceBands?: PlanOptions[\"referenceBands\"];\n    readonly referenceBandStyles?: readonly ChartReferenceBandStyle[];\n    readonly referenceLabels?: readonly Readonly<{\n        id: string;\n        text: string;\n    }>[];\n    readonly referenceStyles?: readonly ChartReferenceStyle[];\n    readonly annotations?: readonly ChartPointAnnotation[];\n    readonly drawings?: readonly import(\"./drawing-types.js\").ChartDrawing[];\n    readonly unit?: string;\n    readonly theme?: \"light\" | \"dark\";\n    readonly direction?: \"ltr\" | \"rtl\";\n    readonly themeTokens?: import(\"./theme.js\").ChartTheme;\n    readonly locale?: \"en\" | \"es\";\n    readonly messages?: import(\"./locale.js\").ChartMessages;\n    readonly messagesLocale?: string;\n    readonly styledMode?: boolean;\n    readonly width?: number;\n    readonly height?: number;\n    readonly responsive?: readonly ChartResponsiveRule[];\n    readonly accessibility?: ChartAccessibilityOptions;\n    readonly formatting?: Readonly<{\n        locale?: string;\n        number?: ChartNumberFormat;\n        date?: ChartDateFormat;\n    }>;\n    readonly layout?: ChartLayoutOptions;\n    readonly appearance?: Readonly<{\n        colors?: readonly string[];\n        series?: readonly ChartSeriesStyle[];\n        points?: readonly ChartPointStyle[];\n        bandColors?: readonly string[];\n        risingColor?: string;\n        fallingColor?: string;\n        lineWidth?: number;\n        markers?: boolean;\n        markerRadius?: number;\n        dataLabels?: boolean;\n        stackLabels?: boolean;\n        centerName?: string;\n        labelLimit?: number;\n        dataLabelLayout?: ChartLabelLayout;\n        columnDataLabelRotation?: \"column\" extends T ? number : never;\n        titleStyle?: ChartTextStyle;\n        descriptionStyle?: ChartTextStyle;\n        minPlotWidth?: number;\n        waterfall?: \"waterfall\" extends T ? ChartWaterfallStyle : never;\n        heatmapInterpolation?: \"heatmap\" extends T ? \"none\" | \"bilinear\" : never;\n        contourShading?: \"contour\" extends T ? boolean : never;\n        heatmapBackdrop?: \"heatmap\" extends T ? import(\"./heatmap-backdrop.js\").ChartHeatmapBackdrop : never;\n        treemapLevels?: \"treemap\" extends T ? readonly ChartTreemapLevelStyle[] : never;\n        barCornerRadius?: \"column\" extends T ? number : never;\n    }>;\n    readonly colorAxis?: T extends \"treemap\" ? ChartTreemapColorAxisOptions : T extends \"stellar\" ? ChartStellarColorAxis : T extends \"heatmap\" | \"tilemap\" ? Extract<PlanSpec, {\n        family: \"tilemap\";\n    }>[\"colorAxis\"] : never;\n    readonly axes?: Readonly<{\n        grid?: boolean;\n        x?: ChartAxisOptions;\n        y?: ChartAxisOptions;\n        secondaryY?: ChartAxisOptions;\n        additionalY?: readonly ChartAdditionalYAxisOptions[];\n    }>;\n    readonly legend?: Readonly<{\n        visible?: boolean;\n        position?: \"top\" | \"bottom\" | \"left\" | \"right\";\n        interactive?: boolean;\n        reverse?: boolean;\n        maxLabelCharacters?: number;\n        itemSpacing?: number;\n        maxHeight?: number;\n    }>;\n    readonly tooltip?: Readonly<{\n        enabled?: boolean;\n        content?: \"point\" | \"shared\";\n        placement?: \"auto\" | \"docked\" | \"below\";\n        crosshair?: boolean;\n        pinnable?: boolean;\n        showMissing?: \"heatmap\" extends T ? boolean : never;\n        background?: string;\n        foreground?: string;\n        maxWidth?: number;\n        maxHeight?: number;\n    }>;\n    readonly downloadMenu?: readonly `${ChartDownloadFormat}`[];\n    readonly downloadMenuPosition?: `${ChartDownloadMenuPosition}`;\n    readonly toolbar?: Readonly<{\n        actions: readonly ChartToolbarAction[];\n        position?: ChartDownloadMenuPosition;\n    }>;\n    readonly viewport?: Readonly<{\n        axes: \"x\" | \"y\" | \"xy\";\n        value?: PlanViewportValue;\n        controls?: boolean;\n        zoom?: Readonly<ChartZoomOptions>;\n        pan?: boolean;\n        pinch?: boolean;\n        wheel?: false | \"ctrl\" | \"always\";\n        axisZoom?: boolean;\n    }>;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly selectedPoints?: readonly ChartPointId[];\n    readonly references?: PlanOptions[\"references\"];\n}"
+        },
+        {
+          "name": "compileFinancialCalendar",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function compileFinancialCalendar(domain: FinancialTimeRange, calendar: FinancialCalendarOptions): Result<FinancialCalendarWindow>;"
         },
         {
           "name": "createFinancialChart",
           "kind": "FunctionDeclaration",
           "declaration": "export declare function createFinancialChart(host: HTMLElement, data: FinancialChartData, options: ChartOptions, mount: ChartMountOptions): import(\"./types.js\").ChartResult<import(\"./types.js\").ChartController>;"
+        },
+        {
+          "name": "createFinancialNavigator",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createFinancialNavigator(host: HTMLElement, viewport: FinancialViewport, options?: FinancialNavigatorOptions): {\n    destroy(): void;\n};"
+        },
+        {
+          "name": "createFinancialOhlcGrouping",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createFinancialOhlcGrouping(data: readonly PlanFinancialPoint[]): FinancialOhlcGrouping;"
+        },
+        {
+          "name": "createFinancialRangeSource",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createFinancialRangeSource<T>(options: FinancialRangeSourceOptions<T>): FinancialRangeSource<T>;"
+        },
+        {
+          "name": "createFinancialTimeScale",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createFinancialTimeScale(domain: FinancialTimeRange, breaks?: readonly FinancialTimeRange[]): FinancialTimeScale;"
+        },
+        {
+          "name": "createFinancialViewport",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createFinancialViewport(initialDomain: FinancialTimeRange, options?: FinancialViewportOptions): FinancialViewport;"
+        },
+        {
+          "name": "FinancialCalendarOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialCalendarOptions {\n    readonly timeZone: string;\n    readonly sessions: readonly FinancialCalendarSession[];\n    readonly holidays?: readonly string[];\n}"
+        },
+        {
+          "name": "FinancialCalendarSession",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialCalendarSession {\n    readonly weekdays: readonly (1 | 2 | 3 | 4 | 5 | 6 | 7)[];\n    readonly openMinute: number;\n    readonly closeMinute: number;\n}"
+        },
+        {
+          "name": "FinancialCalendarWindow",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialCalendarWindow {\n    readonly domain: FinancialTimeRange;\n    readonly sessions: readonly FinancialTimeRange[];\n    readonly breaks: readonly FinancialTimeRange[];\n}"
         },
         {
           "name": "FinancialChartData",
@@ -506,14 +1168,175 @@
           "declaration": "export type FinancialGroupingUnit = keyof typeof interval | 'month';"
         },
         {
+          "name": "FinancialNavigatorOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialNavigatorOptions {\n    readonly source?: string;\n    readonly orientation?: \"horizontal\" | \"vertical\";\n    readonly mask?: \"inside\" | \"outside\";\n    readonly locale?: string;\n    readonly summary?: readonly Readonly<{\n        x: number;\n        y: number;\n    }>[];\n    readonly keyboardStep?: number;\n    readonly labels?: Readonly<{\n        range: string;\n        start: string;\n        end: string;\n    }>;\n    readonly formatTime?: (timestamp: number) => string;\n}"
+        },
+        {
           "name": "FinancialOhlcBucket",
           "kind": "InterfaceDeclaration",
           "declaration": "export interface FinancialOhlcBucket {\n    readonly point: PlanFinancialPoint;\n    readonly sourceIds: readonly string[];\n}"
         },
         {
+          "name": "FinancialOhlcGrouping",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialOhlcGrouping {\n    readonly count: number;\n    group(options: FinancialOhlcWindowOptions): FinancialOhlcWindowResult;\n}"
+        },
+        {
+          "name": "FinancialOhlcWindowOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialOhlcWindowOptions {\n    readonly window: readonly [\n        number,\n        number\n    ];\n    readonly width: number;\n    readonly minPixelsPerGroup?: number;\n    readonly unit?: FinancialGroupingUnit | \"none\";\n}"
+        },
+        {
+          "name": "FinancialOhlcWindowResult",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialOhlcWindowResult {\n    readonly window: readonly [\n        number,\n        number\n    ];\n    readonly visibleDomain: readonly [\n        number,\n        number\n    ] | null;\n    readonly unit: FinancialGroupingUnit | null;\n    readonly targetBuckets: number;\n    readonly fitsTarget: boolean;\n    readonly buckets: readonly FinancialOhlcBucket[];\n}"
+        },
+        {
+          "name": "FinancialRangeChunk",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialRangeChunk<T> {\n    readonly request: FinancialRangeRequest;\n    readonly value: T;\n}"
+        },
+        {
+          "name": "FinancialRangeRequest",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialRangeRequest {\n    readonly window: readonly [\n        number,\n        number\n    ];\n    readonly series?: string;\n    readonly resolution?: string;\n}"
+        },
+        {
+          "name": "FinancialRangeResult",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type FinancialRangeResult<T> = Readonly<{\n    status: 'ok';\n    value: T;\n    cached: boolean;\n}> | Readonly<{\n    status: 'superseded';\n}> | Readonly<{\n    status: 'error';\n    error: unknown;\n}>;"
+        },
+        {
+          "name": "FinancialRangeReuse",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialRangeReuse<T> {\n    readonly slice: (cached: FinancialRangeChunk<T>, target: FinancialRangeRequest) => T | undefined;\n    readonly merge?: (chunks: readonly FinancialRangeChunk<T>[], target: FinancialRangeRequest) => T | undefined;\n}"
+        },
+        {
+          "name": "FinancialRangeSource",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialRangeSource<T> {\n    load(request: FinancialRangeRequest, options?: {\n        readonly refresh?: boolean;\n    }): Promise<FinancialRangeResult<T>>;\n    destroy(): void;\n}"
+        },
+        {
+          "name": "FinancialRangeSourceOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialRangeSourceOptions<T> {\n    readonly fetch: (request: FinancialRangeRequest, signal: AbortSignal) => Promise<T>;\n    readonly maxCachedWindows?: number;\n    readonly reuse?: FinancialRangeReuse<T>;\n}"
+        },
+        {
+          "name": "FinancialScalarBucket",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialScalarBucket {\n    readonly point: FinancialWindowPoint;\n    readonly sourceIds: readonly string[];\n}"
+        },
+        {
+          "name": "FinancialScalarGroupingOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialScalarGroupingOptions extends FinancialOhlcWindowOptions {\n    readonly rule: FinancialScalarGroupingRule;\n    readonly origin?: number;\n}"
+        },
+        {
+          "name": "FinancialScalarGroupingRule",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type FinancialScalarGroupingRule = 'first' | 'last' | 'minimum' | 'maximum' | 'sum' | 'mean';"
+        },
+        {
+          "name": "FinancialScalarWindowResult",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialScalarWindowResult extends Omit<FinancialOhlcWindowResult, \"buckets\"> {\n    readonly buckets: readonly FinancialScalarBucket[];\n}"
+        },
+        {
+          "name": "FinancialTimeBoundaryBias",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type FinancialTimeBoundaryBias = 'earlier' | 'later';"
+        },
+        {
+          "name": "FinancialTimeRange",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type FinancialTimeRange = readonly [\n    number,\n    number\n];"
+        },
+        {
+          "name": "FinancialTimeScale",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialTimeScale {\n    readonly domain: FinancialTimeRange;\n    readonly breaks: readonly FinancialTimeRange[];\n    readonly duration: number;\n    toElapsed(timestamp: number): number | null;\n    fromElapsed(elapsed: number, bias?: FinancialTimeBoundaryBias): number | null;\n}"
+        },
+        {
+          "name": "FinancialViewport",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialViewport {\n    readonly minimumSpan: number;\n    getState(): FinancialViewportState;\n    setRange(range: FinancialTimeRange, source?: string): FinancialViewportState;\n    setDomain(domain: FinancialTimeRange, source?: string): FinancialViewportState;\n    reset(source?: string): FinancialViewportState;\n    subscribe(listener: (state: FinancialViewportState) => void): () => void;\n}"
+        },
+        {
+          "name": "FinancialViewportOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialViewportOptions {\n    readonly range?: FinancialTimeRange;\n    readonly minimumSpan?: number;\n    readonly breaks?: readonly FinancialTimeRange[];\n}"
+        },
+        {
+          "name": "FinancialViewportState",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialViewportState {\n    readonly domain: FinancialTimeRange;\n    readonly range: FinancialTimeRange;\n    readonly revision: number;\n    readonly source?: string;\n    readonly timeScale?: FinancialTimeScale;\n}"
+        },
+        {
+          "name": "FinancialWindowPoint",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialWindowPoint {\n    readonly id: string;\n    readonly x: number;\n    readonly value: number | null;\n}"
+        },
+        {
+          "name": "FinancialWindowResult",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FinancialWindowResult {\n    readonly baseline: Readonly<FinancialWindowPoint & {\n        value: number;\n    }> | null;\n    readonly points: readonly Readonly<FinancialWindowPoint & {\n        sourceValue: number | null;\n    }>[];\n}"
+        },
+        {
+          "name": "FinancialWindowTransform",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type FinancialWindowTransform = 'difference' | 'percent' | 'cumulative';"
+        },
+        {
           "name": "groupFinancialOhlc",
           "kind": "FunctionDeclaration",
           "declaration": "export declare function groupFinancialOhlc(data: readonly PlanFinancialPoint[], unit: FinancialGroupingUnit): readonly FinancialOhlcBucket[];"
+        },
+        {
+          "name": "groupFinancialOhlcForWindow",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function groupFinancialOhlcForWindow(data: readonly PlanFinancialPoint[], options: FinancialOhlcWindowOptions): FinancialOhlcWindowResult;"
+        },
+        {
+          "name": "groupFinancialScalarForWindow",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function groupFinancialScalarForWindow(data: readonly FinancialWindowPoint[], options: FinancialScalarGroupingOptions): FinancialScalarWindowResult;"
+        },
+        {
+          "name": "PlanFinancialXAxis",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PlanFinancialXAxis = Omit<import('./line-types.js').LineContinuousXAxis, 'type'> & (Readonly<{\n    type: 'time';\n    breaks?: readonly import('../plan/financial-time-scale.js').FinancialTimeRange[];\n}> | Readonly<{\n    type: 'linear';\n    breaks?: never;\n}>);"
+        },
+        {
+          "name": "transformFinancialWindow",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function transformFinancialWindow(data: readonly FinancialWindowPoint[], window: readonly [\n    number,\n    number\n], transform: FinancialWindowTransform): FinancialWindowResult;"
+        }
+      ]
+    },
+    "@neural-charts/web/live": {
+      "types": "./dist/live.d.ts",
+      "sha256": "9e7a0199127fac425824b0ad1f3f74901043626774f7af5adbcc30009576fa78",
+      "symbols": [
+        {
+          "name": "createLiveChartSource",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createLiveChartSource<T>({ load, onState, interval }: LiveChartSourceOptions<T>): LiveChartSource;"
+        },
+        {
+          "name": "LiveChartSource",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LiveChartSource {\n    start(): void;\n    stop(): void;\n    refresh(): void;\n    destroy(): void;\n}"
+        },
+        {
+          "name": "LiveChartSourceOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LiveChartSourceOptions<T> {\n    readonly load: (signal: AbortSignal) => Promise<T>;\n    readonly onState: (state: LiveChartState<T>) => void;\n    readonly interval?: number;\n}"
+        },
+        {
+          "name": "LiveChartState",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type LiveChartState<T> = Readonly<{\n    status: 'idle';\n}> | Readonly<{\n    status: 'loading';\n    value?: T;\n}> | Readonly<{\n    status: 'ready';\n    value: T;\n}> | Readonly<{\n    status: 'error';\n    error: unknown;\n    value?: T;\n}>;"
         }
       ]
     },
