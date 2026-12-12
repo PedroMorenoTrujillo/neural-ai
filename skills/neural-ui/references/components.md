@@ -1,6 +1,6 @@
 # Components and public imports
 
-Read the [API index](api/index.md), then only the relevant entrypoint. Those files are generated from published 2.3.2 declarations, with support exclusions from the reviewed upstream policy. They include exact selectors, required inputs, output types and exported domain types.
+Read the [API index](api/index.md), then only the relevant entrypoint. The index identifies the verified package version. The generated declarations include exact selectors, required inputs, output types and exported domain types.
 
 | Task | Start with |
 | --- | --- |
@@ -11,6 +11,9 @@ Read the [API index](api/index.md), then only the relevant entrypoint. Those fil
 | Overlays and feedback | [modal](api/modal.md), [popover](api/popover.md), [toast actions](api/toast.md), [copy text](api/code-block.md) |
 | Layout | [card](api/card.md), [panel](api/panel.md), [splitter](api/splitter.md), [dashboard-grid](api/dashboard-grid.md) |
 | Scheduling and images | [scheduler](api/scheduler.md), [image cropper](api/image-cropper.md) |
+| Document workflows | [signature pad](api/signature-pad.md), [QR code](api/qr-code.md), [file manager](api/file-manager.md), [data importer](api/data-importer.md) |
+
+Use the [state guide](state.md) for controlled file operations and batch paste. Check [optional dependencies](installation.md) before using QR Code or Data Importer.
 
 Naming traps verified in the package:
 

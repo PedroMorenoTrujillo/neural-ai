@@ -1,6 +1,6 @@
 # @neural-ui/core/table
 
-Verified against @neural-ui/core@2.3.5. Generated; do not edit.
+Verified against @neural-ui/core@2.4.0. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -327,6 +327,7 @@ Selector: `neu-table`
 | rangeChange | `OutputEmitterRef<NeuTableRangeChange>` |
 | rowAction | `OutputEmitterRef<NeuTableRowAction<T, K>>` |
 | editCommit | `OutputEmitterRef<NeuTableEditCommit<T, K, F>>` |
+| pasteResult | `OutputEmitterRef<NeuTablePasteResult<T, K, F>>` |
 | editCancel | `OutputEmitterRef<NeuTableEditCancel<T, K>>` |
 | rowReorder | `OutputEmitterRef<NeuTableRowMove<K>>` |
 | exportRequest | `OutputEmitterRef<NeuTableExportRequest<F>>` |
@@ -401,6 +402,7 @@ export interface NeuTableEditChange<K extends NeuTableKey> {
 
 ```typescript
 export interface NeuTableEditColumn<T, F extends string> {
+    readonly parsePaste?: (text: string, row: T) => unknown;
     readonly field: F;
     readonly read?: NeuTableValueAccessor<T>;
     readonly write?: (row: T, value: unknown) => T;
@@ -445,6 +447,7 @@ export type NeuTableEditingOptions<T, K extends NeuTableKey, F extends string> =
     readonly mode: 'none';
 } | {
     readonly mode: 'cell' | 'row';
+    readonly paste?: boolean;
     readonly activation: 'click' | 'double-click' | 'enter' | 'f2';
     readonly validate?: NeuTableEditValidation<T, K, F>;
     readonly commitOnBlur: boolean;
@@ -997,6 +1000,21 @@ Selector: `ng-template[neuTablePaginator]`
 
 | Output | Type |
 | --- | --- |
+
+## NeuTablePasteResult
+
+```typescript
+export type NeuTablePasteResult<T, K extends NeuTableKey, F extends string> = {
+    readonly ok: true;
+    readonly commits: readonly NeuTableEditCommit<T, K, F>[];
+} | {
+    readonly ok: false;
+    readonly reason: 'range' | 'readonly' | 'format' | 'validation' | 'stale';
+    readonly key?: K;
+    readonly columnId?: string;
+    readonly errors?: readonly NeuTableEditError[];
+};
+```
 
 ## NeuTableQuery
 

@@ -149,6 +149,16 @@
     ]
   },
   "publicImperativeMembers": {
+    "NeuQrCodeComponent": [
+      "toSvg"
+    ],
+    "NeuSignaturePadComponent": [
+      "clear",
+      "focus",
+      "reset",
+      "toPng",
+      "undo"
+    ],
     "NeuCommandPaletteComponent": [
       "close",
       "open"

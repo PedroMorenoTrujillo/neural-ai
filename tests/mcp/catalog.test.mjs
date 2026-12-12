@@ -6,6 +6,19 @@ import { analyzeSource } from '../../shared/usage-validator.mjs';
 import { root, webSkillSources } from './helpers.mjs';
 
 const catalog = loadCatalog();
+test('Web document workflows resolve through their supported entrypoints', () => {
+  for (const [name, slug] of [
+    ['NeuDataImporterComponent', 'data-importer'],
+    ['NeuFileManagerComponent', 'file-manager'],
+    ['NeuSignaturePadComponent', 'signature-pad'],
+    ['NeuQrCodeComponent', 'qr-code'],
+  ]) {
+    const item = components(catalog, name).find(entry => entry.name === name);
+    assert.equal(item?.entrypoint, '@neural-ui/core/' + slug);
+    assert.equal(item.selector, 'neu-' + slug);
+  }
+  assert.match(JSON.stringify(catalog.api.entrypoints['@neural-ui/core/table']), /pasteResult/);
+});
 test('packaged catalogue equals the canonical API and every reference/example', () => {
   assert.deepEqual(catalog.api, JSON.parse(readFileSync(root + 'evidence/api.json', 'utf8')));
   assert.deepEqual(catalog.documents.map(doc => doc.source).sort(), webSkillSources('references', '.md'));
