@@ -1,9 +1,9 @@
 {
-  "testedAt": "2026-12-12T08:56:49.452Z",
+  "testedAt": "2026-12-12T09:48:41.537Z",
   "package": "neural-ui-mcp",
-  "version": "0.6.5",
-  "filename": "neural-ui-mcp-0.6.5.tgz",
-  "sha256": "ddb14011d543054290caa8b1806b6dd2ada9648db82668430b3207c5698907b5",
+  "version": "0.6.6",
+  "filename": "neural-ui-mcp-0.6.6.tgz",
+  "sha256": "cd9efcc284039fe1177c857cb7b010dbd2c52679c6bac6bc971eeee6f923add7",
   "packedFiles": 27,
   "unpackedBytes": 1738501,
   "cleanInstall": true,
@@ -16,7 +16,7 @@
   "runtimeNetworkBlocked": true,
   "stdoutProtocolOnly": true,
   "corruptDataFailsClosed": true,
-  "nativeCatalogue": "0.1.0-beta.20",
+  "nativeCatalogue": "0.1.0-beta.21",
   "nativeAllFiveTools": true,
   "publishedToNpm": false,
   "hostAgentSessionsTested": []

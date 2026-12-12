@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "package": {
     "name": "@neural-ui/native",
-    "version": "0.1.0-beta.20",
-    "tarball": "https://registry.npmjs.org/@neural-ui/native/-/native-0.1.0-beta.20.tgz",
-    "integrity": "sha512-OGsYlhaauewvXMmzDUWBXrQnFHSr/jz0dZkUwlVBK6i9lAx+2SwgJzO1DTEU9NxPl82kQgNfyWpakGtmE5WIhA==",
-    "shasum": "3541c494718452d65df52eb9c0a69c31d3abe58a"
+    "version": "0.1.0-beta.21",
+    "tarball": "https://registry.npmjs.org/@neural-ui/native/-/native-0.1.0-beta.21.tgz",
+    "integrity": "sha512-TPdgVgzftI1bjbyyBqWUfg6yYP/CkogfgRL8UJiC6RLas5ujNvQSeCfuv+RN9rVcAAdTorYEtnJnq7+MID2Xiw==",
+    "shasum": "203eced80af9237d8bc12624be778d8531881227"
   },
   "source": {
     "repository": "https://github.com/PedroMorenoTrujillo/neural-native",
-    "commit": "23efc237a2ec61979649ee6da4b2d1c549275e13"
+    "commit": "d08f6f31d025be9732483b1020b6ca8580eb7727"
   },
   "framework": {
     "angular": "22.2.2",
@@ -17,5 +17,5 @@
   },
   "documentation": "https://native.neuralui.org/en/installation",
   "verifiedOn": "2026-12-12",
-  "publicationRun": "48954057005"
+  "publicationRun": "48958676562"
 }
