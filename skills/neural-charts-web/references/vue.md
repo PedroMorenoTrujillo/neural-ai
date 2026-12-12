@@ -1,4 +1,4 @@
-# Charts Vue 1.0.0
+# Charts Vue 1.1.0
 
 Run `npm install @neural-charts/vue` inside a Vue 3.5 application. npm installs the compatible Web renderer and Core automatically.
 

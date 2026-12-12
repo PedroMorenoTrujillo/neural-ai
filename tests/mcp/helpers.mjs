@@ -42,6 +42,18 @@ export async function assertChartsBrowser(client) {
     const chart = (name, args = {}) => call(client, name, { library, version, ...args });
     const api = await chart('get_api', { entrypoint, symbol: exported[adapter] });
     assert.equal(api.contract.name, exported[adapter]);
+    if (adapter === 'web') {
+      for (const [module, symbol] of [
+        ['live', 'createLiveChartSource'], ['density', 'createLineEnvelope'],
+        ['audio', 'createChartSonification'], ['financial', 'createFinancialViewport'],
+      ]) {
+        const result = await chart('get_api', { entrypoint: entrypoint + '/' + module, symbol });
+        assert.equal(result.contract.name, symbol);
+      }
+    } else {
+      const activation = await chart('get_api', { entrypoint, symbol: 'ChartPlotActivation' });
+      assert.equal(activation.contract.name, 'ChartPlotActivation');
+    }
     if (adapter === 'angular') {
       assert.equal(api.contract.selector, 'nc-chart');
       assert.ok(api.contract.inputs.some(field => field.alias === 'data' && field.required));
@@ -75,6 +87,9 @@ export async function assertChartsNative(client) {
   assert.ok(api.contract.outputs.some(output => output.alias === 'interactionChange'));
   assert.equal((await chart('get_api', { entrypoint: '@neural-charts/native/plan', symbol: 'planNativeChart' })).contract.name, 'planNativeChart');
   assert.equal((await chart('get_api', { entrypoint: '@neural-charts/native', symbol: 'NativeStellarData' })).contract.name, 'NativeStellarData');
+  for (const symbol of ['PlanSpaceOptions', 'PlanSpaceCamera']) {
+    assert.equal((await chart('get_api', { entrypoint: '@neural-charts/native', symbol })).contract.name, symbol);
+  }
   const docs = await chart('search_documentation', { query: 'heatmap colour' });
   assert.ok(docs.results[0].uri.startsWith('neural-charts-native://'));
   assert.ok((await client.readResource({ uri: docs.results[0].uri })).contents[0].text.includes(docs.results[0].excerpt));

@@ -1,15 +1,15 @@
 # Neural AI
 
-Skills oficiales de **Neural UI v2 Web**, **Neural Native**, **Neural Charts Native** y **Neural Charts Web**, con contratos verificables y un MCP compartido. La skill Web **0.1.11** usa **@neural-ui/core 2.4.0**. La skill Native 0.1.14 está verificada contra **@neural-ui/native 0.1.0-beta.21**, Angular Native 0.33.0 y Angular 22.2.2. La skill Charts Native **0.1.13** usa **@neural-charts/native 0.1.0-beta.23** con Charts Core **0.2.0**. Licencia MIT.
+Skills oficiales de **Neural UI v2 Web**, **Neural Native**, **Neural Charts Native** y **Neural Charts Web**, con contratos verificables y un MCP compartido. La skill Web **0.1.11** usa **@neural-ui/core 2.4.0**. La skill Native 0.1.14 está verificada contra **@neural-ui/native 0.1.0-beta.21**, Angular Native 0.33.0 y Angular 22.2.2. La skill Charts Native **0.1.14** usa **@neural-charts/native 0.1.0-beta.24** con Charts Core **0.3.0**. Licencia MIT.
 
 Cuatro skills especializadas, referencias bajo demanda y ejemplos compilables. El [servidor MCP local opcional](packages/mcp/README.md) se distribuye como [neural-ui-mcp en npm](https://www.npmjs.com/package/neural-ui-mcp) y mantiene seis catálogos separados. Las skills se instalan desde GitHub y el proyecto consumidor instala su librería y sus peers.
 
 ## Neural Charts en el navegador
 
-La [skill Neural Charts Web 0.2.0](skills/neural-charts-web/SKILL.md) incluye ejemplos comprobados para Charts Web 1.2.2, Charts Angular 1.1.1, Charts React 1.0.0 y Charts Vue 1.0.0. Selecciona `charts-web`, `charts-angular`, `charts-react` o `charts-vue` en el MCP según el paquete que use tu aplicación.
+La [skill Neural Charts Web 0.2.1](skills/neural-charts-web/SKILL.md) incluye ejemplos comprobados para Charts Web 1.5.1, Charts Angular 1.2.0, Charts React 1.1.0 y Charts Vue 1.1.0. Selecciona `charts-web`, `charts-angular`, `charts-react` o `charts-vue` en el MCP según el paquete que use tu aplicación.
 
 ```sh
-npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree/neural-charts-web-v0.2.0/skills/neural-charts-web --skill neural-charts-web --agent codex claude-code --copy --yes
+npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree/neural-charts-web-v0.2.1/skills/neural-charts-web --skill neural-charts-web --agent codex claude-code --copy --yes
 ```
 
 ## Neural Charts Native
@@ -17,14 +17,14 @@ npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree
 La [skill neural-charts-native](skills/neural-charts-native/SKILL.md) cubre datos y opciones tipados, personalización, mapas de calor, paneles coordinados, navegación por niveles y accesibilidad. Sus seis ejemplos se comprueban con plantillas Angular estrictas. [Documentación y demos](https://charts-native.neuralui.org/)
 
 ```sh
-npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree/neural-charts-native-v0.1.13/skills/neural-charts-native --skill neural-charts-native --agent codex claude-code --copy --yes
+npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree/neural-charts-native-v0.1.14/skills/neural-charts-native --skill neural-charts-native --agent codex claude-code --copy --yes
 ```
 
 También puedes descargar la skill desde [GitHub Releases](https://github.com/PedroMorenoTrujillo/neural-ai/releases) y copiar su carpeta completa a `.agents/skills` o `.claude/skills`. En el MCP selecciona `library: "charts-native"`.
 
 La skill también está disponible en [Skills.sh](https://www.skills.sh/pedromorenotrujillo/neural-ai/neural-ui). Consulta el [informe de distribución](docs/distribution.md) para la instalación con su CLI, la prueba en Angular limpio y el estado real de los directorios.
 
-El MCP requiere Node 22.22.3 o posterior y se puede iniciar con `npx --yes neural-ui-mcp@0.6.7`. Es un proceso stdio para conectar desde un cliente MCP. Consulta su [configuración para Codex y Claude Code](packages/mcp/README.md#conectar-codex-y-claude-code).
+El MCP requiere Node 22.22.3 o posterior y se puede iniciar con `npx --yes neural-ui-mcp@0.6.8`. Es un proceso stdio para conectar desde un cliente MCP. Consulta su [configuración para Codex y Claude Code](packages/mcp/README.md#conectar-codex-y-claude-code).
 
 ## Ampliación Native
 

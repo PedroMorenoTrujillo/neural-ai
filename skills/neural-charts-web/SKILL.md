@@ -4,16 +4,16 @@ description: Build or debug browser charts with @neural-charts/web, @neural-char
 license: MIT
 metadata:
   author: PedroMorenoTrujillo
-  version: "0.2.0"
-  charts-web-version: "1.2.2"
-  charts-angular-version: "1.1.1"
-  charts-react-version: "1.0.0"
-  charts-vue-version: "1.0.0"
+  version: "0.2.1"
+  charts-web-version: "1.5.1"
+  charts-angular-version: "1.2.0"
+  charts-react-version: "1.1.0"
+  charts-vue-version: "1.1.0"
 ---
 
 # Neural Charts for browsers
 
-Read the application's package manifest and lockfile. Select the adapter for the application and confirm its public contract before generating code. This skill is verified against Charts Web 1.2.2, Charts Angular 1.1.1, Charts React 1.0.0 and Charts Vue 1.0.0.
+Read the application's package manifest and lockfile. Select the adapter for the application and confirm its public contract before generating code. This skill is verified against Charts Web 1.5.1, Charts Angular 1.2.0, Charts React 1.1.0 and Charts Vue 1.1.0.
 
 | Application | Reference | Complete example | MCP library |
 | --- | --- | --- | --- |
