@@ -1,6 +1,6 @@
 # @neural-ui/core/pagination
 
-Verified against @neural-ui/core@2.3.5. Generated; do not edit.
+Verified against @neural-ui/core@2.4.0. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 

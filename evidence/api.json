@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/core",
-  "version": "2.3.5",
+  "version": "2.4.0",
   "entrypoints": {
     "@neural-ui/core": {
       "types": "./types/neural-ui-core.d.ts",
@@ -3012,6 +3012,62 @@
         }
       ]
     },
+    "@neural-ui/core/data-importer": {
+      "types": "./types/neural-ui-core-data-importer.d.ts",
+      "sha256": "a7e49954205db9ff180304a2ec36460e018fe52e9ecd5af4dfdcbf075706e7e2",
+      "symbols": [
+        {
+          "name": "NeuDataImporterComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-data-importer",
+          "inputs": [
+            {
+              "name": "columns",
+              "alias": "columns",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuImportColumn[]>"
+            },
+            {
+              "name": "label",
+              "alias": "label",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "confirmLabel",
+              "alias": "confirmLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "disabled",
+              "alias": "disabled",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "imported",
+              "alias": "imported",
+              "type": "import(\"@angular/core\").OutputEmitterRef<readonly Readonly<Record<string, string>>[]>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuImportColumn",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuImportColumn {\n    readonly key: string;\n    readonly label: string;\n    readonly required?: boolean;\n    readonly validate?: (value: string) => string | null;\n}"
+        },
+        {
+          "name": "RecordRow",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "type RecordRow = Readonly<Record<string, string>>;"
+        }
+      ]
+    },
     "@neural-ui/core/data-view": {
       "types": "./types/neural-ui-core-data-view.d.ts",
       "sha256": "97be7f1f81ed5e7abf783538fc8fb1717e80448ea34a2bb294ac6545cd155dc8",
@@ -4223,6 +4279,67 @@
           "name": "NeuEmptyStateTone",
           "kind": "TypeAliasDeclaration",
           "declaration": "export type NeuEmptyStateTone = 'neutral' | 'info' | 'warning' | 'danger' | 'success';"
+        }
+      ]
+    },
+    "@neural-ui/core/file-manager": {
+      "types": "./types/neural-ui-core-file-manager.d.ts",
+      "sha256": "3b631c33e48132b7545ca75e4155ee25e67cc7cae04dedb353a3db0678b9d29c",
+      "symbols": [
+        {
+          "name": "NeuFileEntry",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuFileEntry {\n    readonly id: string;\n    readonly parentId: string | null;\n    readonly name: string;\n    readonly kind: \"file\" | \"folder\";\n    readonly readonly?: boolean;\n}"
+        },
+        {
+          "name": "NeuFileManagerComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-file-manager",
+          "inputs": [
+            {
+              "name": "entries",
+              "alias": "entries",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<readonly NeuFileEntry[]>"
+            },
+            {
+              "name": "folderId",
+              "alias": "folderId",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<string | null>"
+            },
+            {
+              "name": "readonly",
+              "alias": "readonly",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "rootLabel",
+              "alias": "rootLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "folderId",
+              "alias": "folderIdChange",
+              "type": "import(\"@angular/core\").ModelSignal<string | null>"
+            },
+            {
+              "name": "request",
+              "alias": "request",
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuFileRequest>"
+            }
+          ],
+          "members": []
+        },
+        {
+          "name": "NeuFileRequest",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NeuFileRequest = {\n    kind: 'open' | 'remove';\n    entry: NeuFileEntry;\n} | {\n    kind: 'rename';\n    entry: NeuFileEntry;\n    name: string;\n} | {\n    kind: 'create';\n    parentId: string | null;\n    name: string;\n} | {\n    kind: 'upload';\n    parentId: string | null;\n    files: readonly File[];\n};"
         }
       ]
     },
@@ -7601,7 +7718,7 @@
     },
     "@neural-ui/core/modal": {
       "types": "./types/neural-ui-core-modal.d.ts",
-      "sha256": "883b30a07b3309e14dd45cfaa588fa14b78981961e65d01ef0b574067f437a1c",
+      "sha256": "6aa41a0dc96ec725ad656fafc365658d07bb8859a946418a4cbe4be1bd302038",
       "symbols": [
         {
           "name": "NeuDialogComponent",
@@ -7885,7 +8002,7 @@
     },
     "@neural-ui/core/number-input": {
       "types": "./types/neural-ui-core-number-input.d.ts",
-      "sha256": "0769de0bbb8fd77f3c22624083c063762de698fdc681782308cd9fd55a6bd311",
+      "sha256": "77b63ec99f210bb48aa44bc4f0ff143cf13e27f69bfdc8ff2bcc16a22a7e8278",
       "symbols": [
         {
           "name": "NeuNumberInputComponent",
@@ -9303,6 +9420,54 @@
         }
       ]
     },
+    "@neural-ui/core/qr-code": {
+      "types": "./types/neural-ui-core-qr-code.d.ts",
+      "sha256": "07add96bc0da3ce54226830bd39ebc412655fdbaf60147370f8a923777a3b63e",
+      "symbols": [
+        {
+          "name": "NeuQrCodeComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-qr-code",
+          "inputs": [
+            {
+              "name": "value",
+              "alias": "value",
+              "required": true,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "label",
+              "alias": "label",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "errorLabel",
+              "alias": "errorLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "size",
+              "alias": "size",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<number>"
+            },
+            {
+              "name": "correction",
+              "alias": "correction",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<\"L\" | \"M\" | \"Q\" | \"H\">"
+            }
+          ],
+          "outputs": [],
+          "members": [
+            "toSvg(): string | null;"
+          ]
+        }
+      ]
+    },
     "@neural-ui/core/radio": {
       "types": "./types/neural-ui-core-radio.d.ts",
       "sha256": "e4b5a5d23cd00c9db9c3052d096ba4c33264655a42135682332583d8e5c2cd7c",
@@ -9819,7 +9984,7 @@
     },
     "@neural-ui/core/scheduler": {
       "types": "./types/neural-ui-core-scheduler.d.ts",
-      "sha256": "697571bca7a9018f79d4aaad9f416f05276b153a0261c348316a9d4272bf71df",
+      "sha256": "5081b11c899f3dcf34a4f38abadf72e6563adda91ed24f01f093bc1ff55c0aef",
       "symbols": [
         {
           "name": "NeuSchedulerComponent",
@@ -10818,6 +10983,83 @@
         }
       ]
     },
+    "@neural-ui/core/signature-pad": {
+      "types": "./types/neural-ui-core-signature-pad.d.ts",
+      "sha256": "5c28158fe517a92733f8674cd6af8eac84058dd0c4adf2ab8a46b9b3406c1fd3",
+      "symbols": [
+        {
+          "name": "NeuSignature",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NeuSignature = readonly (readonly NeuSignaturePoint[])[];"
+        },
+        {
+          "name": "NeuSignaturePadComponent",
+          "kind": "ClassDeclaration",
+          "angularKind": "component",
+          "selector": "neu-signature-pad",
+          "inputs": [
+            {
+              "name": "value",
+              "alias": "value",
+              "required": false,
+              "type": "import(\"@angular/core\").ModelSignal<NeuSignature>"
+            },
+            {
+              "name": "disabled",
+              "alias": "disabled",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "readonly",
+              "alias": "readonly",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<boolean>"
+            },
+            {
+              "name": "label",
+              "alias": "label",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "undoLabel",
+              "alias": "undoLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            },
+            {
+              "name": "clearLabel",
+              "alias": "clearLabel",
+              "required": false,
+              "type": "import(\"@angular/core\").InputSignal<string>"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "value",
+              "alias": "valueChange",
+              "type": "import(\"@angular/core\").ModelSignal<NeuSignature>"
+            },
+            {
+              "name": "touch",
+              "alias": "touch",
+              "type": "import(\"@angular/core\").OutputEmitterRef<void>"
+            }
+          ],
+          "members": [
+            "undo(): void;",
+            "clear(): void;",
+            "toPng(): string | null;"
+          ]
+        },
+        {
+          "name": "NeuSignaturePoint",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NeuSignaturePoint {\n    readonly x: number;\n    readonly y: number;\n}"
+        }
+      ]
+    },
     "@neural-ui/core/skeleton": {
       "types": "./types/neural-ui-core-skeleton.d.ts",
       "sha256": "280c53493bf6d3f5194decfd34adf753963c09143356ca3afdfc3d66e488f453",
@@ -11707,7 +11949,7 @@
     },
     "@neural-ui/core/table": {
       "types": "./types/neural-ui-core-table.d.ts",
-      "sha256": "099b8d605f533e60a032c038ef04889129124aa8f9f30d1d3f920561c1c71aee",
+      "sha256": "d58f2a1e7d11c295fb93e8f9156a75459a580a36d29eb5ffcd50b5d802cd73d8",
       "symbols": [
         {
           "name": "alignNeuTableRequestRange",
@@ -12113,6 +12355,11 @@
               "type": "OutputEmitterRef<NeuTableEditCommit<T, K, F>>"
             },
             {
+              "name": "pasteResult",
+              "alias": "pasteResult",
+              "type": "OutputEmitterRef<NeuTablePasteResult<T, K, F>>"
+            },
+            {
               "name": "editCancel",
               "alias": "editCancel",
               "type": "OutputEmitterRef<NeuTableEditCancel<T, K>>"
@@ -12173,7 +12420,7 @@
         {
           "name": "NeuTableEditColumn",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NeuTableEditColumn<T, F extends string> {\n    readonly field: F;\n    readonly read?: NeuTableValueAccessor<T>;\n    readonly write?: (row: T, value: unknown) => T;\n}"
+          "declaration": "export interface NeuTableEditColumn<T, F extends string> {\n    readonly parsePaste?: (text: string, row: T) => unknown;\n    readonly field: F;\n    readonly read?: NeuTableValueAccessor<T>;\n    readonly write?: (row: T, value: unknown) => T;\n}"
         },
         {
           "name": "NeuTableEditCommit",
@@ -12193,7 +12440,7 @@
         {
           "name": "NeuTableEditingOptions",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type NeuTableEditingOptions<T, K extends NeuTableKey, F extends string> = {\n    readonly mode: 'none';\n} | {\n    readonly mode: 'cell' | 'row';\n    readonly activation: 'click' | 'double-click' | 'enter' | 'f2';\n    readonly validate?: NeuTableEditValidation<T, K, F>;\n    readonly commitOnBlur: boolean;\n};"
+          "declaration": "export type NeuTableEditingOptions<T, K extends NeuTableKey, F extends string> = {\n    readonly mode: 'none';\n} | {\n    readonly mode: 'cell' | 'row';\n    readonly paste?: boolean;\n    readonly activation: 'click' | 'double-click' | 'enter' | 'f2';\n    readonly validate?: NeuTableEditValidation<T, K, F>;\n    readonly commitOnBlur: boolean;\n};"
         },
         {
           "name": "NeuTableEditorContext",
@@ -12537,6 +12784,11 @@
           "inputs": [],
           "outputs": [],
           "members": []
+        },
+        {
+          "name": "NeuTablePasteResult",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type NeuTablePasteResult<T, K extends NeuTableKey, F extends string> = {\n    readonly ok: true;\n    readonly commits: readonly NeuTableEditCommit<T, K, F>[];\n} | {\n    readonly ok: false;\n    readonly reason: 'range' | 'readonly' | 'format' | 'validation' | 'stale';\n    readonly key?: K;\n    readonly columnId?: string;\n    readonly errors?: readonly NeuTableEditError[];\n};"
         },
         {
           "name": "NeuTableQuery",
@@ -14061,7 +14313,7 @@
     },
     "@neural-ui/core/tour": {
       "types": "./types/neural-ui-core-tour.d.ts",
-      "sha256": "74a6ace6f175158589a14f12d3d783406bec22a92f4ccb5625223f17c3dcdba3",
+      "sha256": "99da481547a586cee0e2e2d0a538bfc1b6125585b8105ba0aa50cf072080fee2",
       "symbols": [
         {
           "name": "NeuTourComponent",
@@ -17282,6 +17534,6 @@
   "assets": {
     "styles.scss": "9b9dc43287b9d53269441e4d0a90d7d732c3cfc2db7981c53281b265c6a5230d",
     "styles/_tokens.scss": "8d7fa5944a3e72cc6542b88efd54cb452e713fc94f9849e5bea103fa87e5b142",
-    "token-manifest.json": "0585e33f0de928777093612a66aea874494d87c3071f21b19ee816535c51cd75"
+    "token-manifest.json": "49674e8354e1504ebff85a46d14d78e8f6277ce3917ca51e2ea26e1eff463f59"
   }
 }

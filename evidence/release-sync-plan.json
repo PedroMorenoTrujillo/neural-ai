@@ -1,17 +1,26 @@
 {
   "scopes": [
-    "native"
+    "web"
   ],
   "frameworkVersionsChanged": false,
   "updates": {
-    "native": {
-      "package": "@neural-ui/native",
-      "from": "0.1.0-beta.20",
-      "to": "0.1.0-beta.21",
-      "publication": "https://github.com/PedroMorenoTrujillo/neural-native/actions/runs/48958676562",
+    "web": {
+      "package": "@neural-ui/core",
+      "from": "2.3.5",
+      "to": "2.4.0",
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/48962662299",
       "api": {
-        "added": [],
-        "breaking": []
+        "added": [
+          "New entrypoint @neural-ui/core/data-importer",
+          "New entrypoint @neural-ui/core/file-manager",
+          "New entrypoint @neural-ui/core/qr-code",
+          "New entrypoint @neural-ui/core/signature-pad",
+          "New export @neural-ui/core/table#NeuTablePasteResult"
+        ],
+        "breaking": [
+          "Changed declaration @neural-ui/core/table#NeuTableEditColumn",
+          "Changed declaration @neural-ui/core/table#NeuTableEditingOptions"
+        ]
       }
     }
   }

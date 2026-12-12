@@ -1,4 +1,4 @@
-# Public API — @neural-ui/core@2.3.5
+# Public API — @neural-ui/core@2.4.0
 
 Generated from the installed npm declarations, filtered by the reviewed upstream support policy. Read only the relevant entrypoint. Angular metadata and private implementation methods are excluded.
 
@@ -31,6 +31,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/confirm-popup](confirm-popup.md) | 3 |
 | [@neural-ui/core/context-menu](context-menu.md) | 4 |
 | [@neural-ui/core/dashboard-grid](dashboard-grid.md) | 2 |
+| [@neural-ui/core/data-importer](data-importer.md) | 3 |
 | [@neural-ui/core/data-view](data-view.md) | 8 |
 | [@neural-ui/core/date-input](date-input.md) | 24 |
 | [@neural-ui/core/detail-list](detail-list.md) | 2 |
@@ -38,6 +39,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/dock](dock.md) | 5 |
 | [@neural-ui/core/drag-drop](drag-drop.md) | 16 |
 | [@neural-ui/core/empty-state](empty-state.md) | 3 |
+| [@neural-ui/core/file-manager](file-manager.md) | 3 |
 | [@neural-ui/core/filter-bar](filter-bar.md) | 2 |
 | [@neural-ui/core/filter-builder](filter-builder.md) | 4 |
 | [@neural-ui/core/focus-trap](focus-trap.md) | 1 |
@@ -71,6 +73,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/pick-list](pick-list.md) | 16 |
 | [@neural-ui/core/popover](popover.md) | 3 |
 | [@neural-ui/core/progress-bar](progress-bar.md) | 2 |
+| [@neural-ui/core/qr-code](qr-code.md) | 1 |
 | [@neural-ui/core/radio](radio.md) | 3 |
 | [@neural-ui/core/rating](rating.md) | 1 |
 | [@neural-ui/core/rich-text-editor](rich-text-editor.md) | 5 |
@@ -79,6 +82,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/scroll-top](scroll-top.md) | 4 |
 | [@neural-ui/core/select](select.md) | 36 |
 | [@neural-ui/core/sidebar](sidebar.md) | 1 |
+| [@neural-ui/core/signature-pad](signature-pad.md) | 3 |
 | [@neural-ui/core/skeleton](skeleton.md) | 1 |
 | [@neural-ui/core/slider](slider.md) | 10 |
 | [@neural-ui/core/speed-dial](speed-dial.md) | 13 |
@@ -88,7 +92,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/stats-card](stats-card.md) | 2 |
 | [@neural-ui/core/stepper](stepper.md) | 2 |
 | [@neural-ui/core/switch](switch.md) | 1 |
-| [@neural-ui/core/table](table.md) | 168 |
+| [@neural-ui/core/table](table.md) | 169 |
 | [@neural-ui/core/tabs](tabs.md) | 6 |
 | [@neural-ui/core/tag](tag.md) | 4 |
 | [@neural-ui/core/terminal](terminal.md) | 4 |

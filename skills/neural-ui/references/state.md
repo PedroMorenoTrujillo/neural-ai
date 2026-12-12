@@ -21,6 +21,18 @@ Save query and layout with `captureNeuTableView(query, layout)`. Restore saved d
 
 Remote mode is application-owned orchestration. Inspect NeuTableDataRequest and NeuTableMetadata: requestId, queryRevision and appliedRequestId describe which data belongs to which request. Preserve this provenance, ignore stale responses and update metadata consistently with applied data. Do not label the client-only example as a tested remote implementation. This repository adds no backend or network data source.
 
+### Pasting a range
+
+Both `paste` and `parsePaste` are optional. Existing editing configurations can stay unchanged. Enable `editingOptions.paste` in an editable table and provide a parser on each non-text column's `edit.parsePaste`. Focus the starting cell before pasting tab-separated values. Validate the entire proposal and check `pasteResult.ok` before applying any commits. Use each commit's stable key to build one immutable update. Keep the previous rows in the application if undo is required. Report validation errors without applying a partial batch.
+
+## Files and documents
+
+Use [File Manager](api/file-manager.md) with application-owned entries and a controlled folder ID. Handle `request` in the host, check permissions on the server and update entries after persistence succeeds. A navigation change does not upload or delete a file.
+
+Configure [Data Importer](api/data-importer.md) with distinct column keys and validate required fields. Only persist rows from `imported` after confirmation. A rejected replacement invalidates the previous selection. Keep the last completed import separate from the current preview.
+
+Bind [Signature Pad](api/signature-pad.md) to a writable stroke model. Use `clear()` to remove the signature. Call `toPng()` from a user action in the browser. Use [QR Code](api/qr-code.md) with a text value, a meaningful label and an accessible alternative for the destination. Check the result of `toSvg()` before offering a download.
+
 ## Navigation
 
 The compiled [navigation.ts](../examples/navigation.ts) uses controlled Tabs: activeId comes from one signal and activeIdChange proposes a tab ID or null. Keep tabId values aligned with tab IDs. An initialActiveId seed belongs to an uncontrolled setup; do not switch ownership mid-lifecycle. Check each other navigation component's own state contract; Tabs is not automatically a router. Angular Router owns application URLs and routes.
