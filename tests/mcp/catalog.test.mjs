@@ -12,12 +12,19 @@ test('Web document workflows resolve through their supported entrypoints', () =>
     ['NeuFileManagerComponent', 'file-manager'],
     ['NeuSignaturePadComponent', 'signature-pad'],
     ['NeuQrCodeComponent', 'qr-code'],
+    ['NeuPdfViewerComponent', 'pdf-viewer'],
+    ['NeuBarcodeScannerComponent', 'barcode-scanner'],
+    ['NeuJsonEditorComponent', 'json-editor'],
+    ['NeuWatermarkComponent', 'watermark'],
+    ['NeuSavedViewsComponent', 'saved-views'],
   ]) {
     const item = components(catalog, name).find(entry => entry.name === name);
     assert.equal(item?.entrypoint, '@neural-ui/core/' + slug);
     assert.equal(item.selector, 'neu-' + slug);
   }
   assert.match(JSON.stringify(catalog.api.entrypoints['@neural-ui/core/table']), /pasteResult/);
+  assert.match(JSON.stringify(catalog.api.entrypoints['@neural-ui/core/uploader']), /uploadChunk/);
+  assert.match(JSON.stringify(catalog.api.entrypoints['@neural-ui/core/data-importer']), /editable/);
 });
 test('packaged catalogue equals the canonical API and every reference/example', () => {
   assert.deepEqual(catalog.api, JSON.parse(readFileSync(root + 'evidence/api.json', 'utf8')));

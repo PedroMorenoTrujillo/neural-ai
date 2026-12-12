@@ -1,8 +1,26 @@
 # @neural-ui/core/uploader
 
-Verified against @neural-ui/core@2.4.0. Generated; do not edit.
+Verified against @neural-ui/core@2.5.0. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
+
+## NeuChunkTransport
+
+```typescript
+export type NeuChunkTransport = (chunk: NeuUploadChunk) => Promise<void>;
+```
+
+## NeuUploadChunk
+
+```typescript
+export interface NeuUploadChunk {
+    readonly file: File;
+    readonly offset: number;
+    readonly data: Blob;
+    readonly last: boolean;
+    readonly signal: AbortSignal;
+}
+```
 
 ## NeuUploaderComponent
 
@@ -60,6 +78,10 @@ Selector: `neu-uploader`
 }> \| null>` |
 | retryLabel | no | `import("@angular/core").InputSignal<string>` |
 | retryAriaLabel | no | `import("@angular/core").InputSignal<string>` |
+| uploadChunk | no | `import("@angular/core").InputSignal<NeuChunkTransport \| undefined>` |
+| chunkSize | no | `import("@angular/core").InputSignal<number>` |
+| pauseLabel | no | `import("@angular/core").InputSignal<string>` |
+| resumeLabel | no | `import("@angular/core").InputSignal<string>` |
 | inputId | no | `import("@angular/core").InputSignal<string>` |
 
 | Output | Type |
@@ -67,6 +89,7 @@ Selector: `neu-uploader`
 | valueChange | `import("@angular/core").ModelSignal<readonly File[]>` |
 | filesSelected | `import("@angular/core").OutputEmitterRef<readonly File[]>` |
 | fileRemoved | `import("@angular/core").OutputEmitterRef<File>` |
+| uploaded | `import("@angular/core").OutputEmitterRef<File>` |
 | fileRetry | `import("@angular/core").OutputEmitterRef<NeuUploaderFileItem>` |
 | filesRejected | `import("@angular/core").OutputEmitterRef<NeuUploaderError[]>` |
 | cleared | `import("@angular/core").OutputEmitterRef<void>` |
@@ -106,7 +129,7 @@ export interface NeuUploaderFileItem {
 ## NeuUploaderFileStatus
 
 ```typescript
-export type NeuUploaderFileStatus = 'idle' | 'uploading' | 'success' | 'error';
+export type NeuUploaderFileStatus = 'idle' | 'paused' | 'uploading' | 'success' | 'error';
 ```
 
 ## NeuUploaderSize

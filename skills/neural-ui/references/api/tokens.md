@@ -1,6 +1,6 @@
 # Public design tokens
 
-Generated from @neural-ui/core@2.4.0/token-manifest.json.
+Generated from @neural-ui/core@2.5.0/token-manifest.json.
 
 | Token | Category | Default |
 | --- | --- | --- |
@@ -265,6 +265,8 @@ Generated from @neural-ui/core@2.4.0/token-manifest.json.
 | `--neu-warning` | semantic | `#f59e0b` |
 | `--neu-warning-bg` | semantic | `#fef3c7` |
 | `--neu-warning-text` | semantic | `#92400e` |
+| `--neu-watermark-color` | semantic | `currentColor` |
+| `--neu-watermark-size` | semantic | `1rem` |
 | `--neu-z-base` | foundation | `1` |
 | `--neu-z-dropdown` | foundation | `50` |
 | `--neu-z-modal` | foundation | `200` |
