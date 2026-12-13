@@ -2,22 +2,22 @@
   "schemaVersion": 1,
   "package": {
     "name": "@neural-ui/core",
-    "version": "2.5.0",
-    "tarball": "https://registry.npmjs.org/@neural-ui/core/-/core-2.5.0.tgz",
-    "integrity": "sha512-TXspRr0pBpFAIPy436+E6FdUvEJb12Xt35NvbtruiZcMmKsCRURyW5kwhWgnv0nZU95bcj1Yp3zRHNvb/mVvAw==",
-    "shasum": "ed23fdf5778cec10751f6cf51b4c0f2f2918df25"
+    "version": "2.5.1",
+    "tarball": "https://registry.npmjs.org/@neural-ui/core/-/core-2.5.1.tgz",
+    "integrity": "sha512-clhp9+mOPpmOo/yyr+6V9DLadTI2+DbJ2OmqVv03qRnaWkaSEeF+lVhuZuWeXyTf9Urbwco/bHVpjfsJgDUzaw==",
+    "shasum": "b0f477d970fc4710b6425557a3176f2893100103"
   },
   "source": {
     "repository": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace",
-    "commit": "f8ff29df23a9726d074839ef9b3fb6cf41d52593",
-    "version": "2.5.0"
+    "commit": "94665830676466ac1a14e2482303ba27663a06e1",
+    "version": "2.5.1"
   },
-  "verifiedOn": "2026-12-12",
+  "verifiedOn": "2026-12-13",
   "documentation": "https://ui.neuralui.org/v2/",
   "agentSpecifications": [
     "https://developers.openai.com/codex/skills/",
     "https://code.claude.com/docs/en/skills",
     "https://agentskills.io/specification"
   ],
-  "publicationRun": "49018775357"
+  "publicationRun": "49169986185"
 }
