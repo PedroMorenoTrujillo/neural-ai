@@ -17,3 +17,7 @@ Core 2.0.4 adds Dialog's public `closeLabel` input for a localized accessible cl
 Test zoom, reduced motion, forced colors, light/dark contrast, validation announcements and screen-reader behavior where required. The bundled Chromium checks cover specific naming, keyboard and focus scenarios plus a narrow layout; they are not a WCAG conformance certificate or an assistive-technology audit.
 
 Sources: [official accessibility guidance](https://ui.neuralui.org/v2/en/foundations/accessibility), [design tokens](https://ui.neuralui.org/v2/en/foundations/design-tokens).
+
+## Virtual trees
+
+For [Tree](api/tree.md), match `virtualization.itemSize` to the rendered row height and set `viewportHeight` in pixels. Keep rows at a fixed height. Core 2.5.1 handles the scroll spacers internally. Verify that scrolling reaches the last node and that Tab enters the rendered window after scrolling. Use Home and End to check both boundaries. Set `virtualization` to `null` to restore the nested layout.

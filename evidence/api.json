@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/core",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "entrypoints": {
     "@neural-ui/core": {
       "types": "./types/neural-ui-core.d.ts",
@@ -14589,7 +14589,7 @@
     },
     "@neural-ui/core/tree": {
       "types": "./types/neural-ui-core-tree.d.ts",
-      "sha256": "1318ef2f6631ea4a29a3637497c1f50b9916b34ef0e86abdb1493897e844bc4d",
+      "sha256": "881cac348220b4c0cb0dc14755e55fe2d4bf3bc8296414887dd5ca33bdf4f4fa",
       "symbols": [
         {
           "name": "buildTreeModel",

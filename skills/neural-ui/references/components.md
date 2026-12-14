@@ -6,7 +6,7 @@ Read the [API index](api/index.md), then only the relevant entrypoint. The index
 | --- | --- |
 | Actions | [button](api/button.md), [split-button](api/split-button.md) |
 | Input and validation | [input](api/input.md), [select](api/select.md), [date and date-time ranges](api/date-input.md), [form fields and error summaries](api/form-field.md) |
-| Data | [table](api/table.md), [tree-table](api/tree-table.md), [data-view](api/data-view.md), [detail list](api/detail-list.md) |
+| Data | [table](api/table.md), [tree](api/tree.md), [tree-table](api/tree-table.md), [data-view](api/data-view.md), [detail list](api/detail-list.md) |
 | Navigation | [tabs](api/tabs.md), [nav](api/nav.md), [breadcrumb](api/breadcrumb.md), [menu](api/menu.md) |
 | Overlays and feedback | [modal](api/modal.md), [popover](api/popover.md), [toast actions](api/toast.md), [copy text](api/code-block.md) |
 | Layout | [card](api/card.md), [panel](api/panel.md), [splitter](api/splitter.md), [dashboard-grid](api/dashboard-grid.md) |

@@ -6,23 +6,12 @@
   "updates": {
     "web": {
       "package": "@neural-ui/core",
-      "from": "2.4.0",
-      "to": "2.5.0",
-      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/49018775357",
+      "from": "2.5.0",
+      "to": "2.5.1",
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/49169986185",
       "api": {
-        "added": [
-          "New entrypoint @neural-ui/core/barcode-scanner",
-          "New entrypoint @neural-ui/core/json-editor",
-          "New entrypoint @neural-ui/core/pdf-viewer",
-          "New entrypoint @neural-ui/core/saved-views",
-          "New export @neural-ui/core/uploader#NeuChunkTransport",
-          "New export @neural-ui/core/uploader#NeuUploadChunk",
-          "New entrypoint @neural-ui/core/watermark"
-        ],
-        "breaking": [
-          "Changed declaration @neural-ui/core/foundation#NeuTokenName",
-          "Changed declaration @neural-ui/core/uploader#NeuUploaderFileStatus"
-        ]
+        "added": [],
+        "breaking": []
       }
     }
   }
