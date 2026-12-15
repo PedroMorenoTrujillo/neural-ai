@@ -1,8 +1,8 @@
 # MCP local de Neural Web y Native
 
-## Versión actual 0.6.11
+## Versión actual 0.6.12
 
-Usa `npx --yes neural-ui-mcp@0.6.11`. Los catálogos corresponden a Neural UI Core 2.5.1, Neural Native 0.1.0-beta.23, Charts Native 0.1.0-beta.24, Charts Web 1.5.1, Charts Angular 1.2.0 y Charts React y Vue 1.1.0. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
+Usa `npx --yes neural-ui-mcp@0.6.12`. Los catálogos corresponden a Neural UI Core 2.5.1, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.1, Charts Angular 1.2.0 y Charts React y Vue 1.1.0. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
 
 ## Historial de versiones
 

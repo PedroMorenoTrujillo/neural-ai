@@ -23,20 +23,28 @@ assert.equal(host.dependencies['@neural-ui/native'], NATIVE_VERSION, 'Refresh th
 for (const [name, version] of Object.entries(host.dependencies).filter(([name]) => name.startsWith('@ng-native/'))) assert.equal(version, framework, name);
 const tarball = process.argv.find(argument => argument.startsWith('--tarball='))?.slice('--tarball='.length);
 
+const nativeTarball = process.argv.find(argument => argument.startsWith('--native-tarball='))?.slice('--native-tarball='.length);
 const temporary = mkdtempSync(join(tmpdir(), 'neural-charts-native-api-'));
 try {
   copyFileSync(join(fixture, 'package.json'), join(temporary, 'package.json'));
   copyFileSync(join(fixture, 'package-lock.json'), join(temporary, 'package-lock.json'));
-  if (tarball) {
-    const candidate = {...host, dependencies: {...host.dependencies, [name]: 'file:' + resolve(tarball)}};
+  if (tarball || nativeTarball) {
+    const candidate = {...host, dependencies: {...host.dependencies}};
     const lock = JSON.parse(readFileSync(join(temporary, 'package-lock.json'), 'utf8'));
     lock.packages[''].dependencies = candidate.dependencies;
-    delete lock.packages['node_modules/' + name];
+    for (const [dependency, archive] of [[name, tarball], ['@neural-ui/native', nativeTarball]]) {
+      if (!archive) continue;
+      candidate.dependencies[dependency] = 'file:' + resolve(archive);
+      delete lock.packages['node_modules/' + dependency];
+    }
     writeFileSync(join(temporary, 'package.json'), JSON.stringify(candidate, null, 2) + '\n');
     writeFileSync(join(temporary, 'package-lock.json'), JSON.stringify(lock, null, 2) + '\n');
   }
-  execFileSync('npm', [tarball ? 'install' : 'ci', '--prefer-online', '--ignore-scripts', '--strict-peer-deps', '--no-audit', '--no-fund', '--registry=' + registry],
+  execFileSync('npm', [(tarball || nativeTarball) ? 'install' : 'ci', '--prefer-online', '--ignore-scripts', '--strict-peer-deps', '--no-audit', '--no-fund', '--registry=' + registry],
     { cwd: temporary, stdio: 'pipe', timeout: 120_000 });
+  const installedNative = JSON.parse(readFileSync(join(temporary, 'node_modules/@neural-ui/native/package.json'), 'utf8'));
+  assert.equal(installedNative.name, '@neural-ui/native');
+  assert.equal(installedNative.version, NATIVE_VERSION);
   const pkgDir = join(temporary, 'node_modules', name);
   const manifest = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8'));
   assert.equal(manifest.name, name);
