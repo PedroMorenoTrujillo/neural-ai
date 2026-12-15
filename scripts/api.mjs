@@ -10,8 +10,6 @@ const hash = text => crypto.createHash('sha256').update(text).digest('hex');
 const read = file => fs.readFileSync(file, 'utf8');
 const json = file => JSON.parse(read(file));
 const policy = json(path.join(root, 'evidence/upstream-policy.json'));
-const printer = ts.createPrinter({ removeComments: true });
-const print = node => printer.printNode(ts.EmitHint.Unspecified, node, node.getSourceFile()).trim();
 const internal = node => ts.getJSDocTags(node).some(tag => tag.tagName.text === 'internal');
 const hidden = node => internal(node) || node.modifiers?.some(m => [ts.SyntaxKind.PrivateKeyword, ts.SyntaxKind.ProtectedKeyword].includes(m.kind));
 
@@ -28,6 +26,8 @@ function bindings(node) {
 export function inventory(dir = packageRoot, options = {}) {
   const support = options.policy ?? policy;
   const pkg = json(path.join(dir, 'package.json'));
+  // Other catalogues have independent baselines and release cycles.
+  const webCore = pkg.name === '@neural-ui/core';
   const entries = Object.entries(pkg.exports).filter(([key, value]) => value.types && !support.internalEntrypoints.includes(key));
   const program = ts.createProgram(entries.map(([,value]) => path.join(dir, value.types)), { skipLibCheck: true, target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.NodeNext, moduleResolution: ts.ModuleResolutionKind.NodeNext });
   const checker = program.getTypeChecker();
@@ -37,10 +37,27 @@ export function inventory(dir = packageRoot, options = {}) {
     const moduleSymbol = checker.getSymbolAtLocation(source);
     if (!moduleSymbol) throw Error(`Cannot inspect ${key}`);
     const symbols = [];
-    for (let symbol of checker.getExportsOfModule(moduleSymbol).sort((a,b) => a.name.localeCompare(b.name))) {
-      const name = symbol.name;
-      if (name.startsWith('ɵ') || support.internalDeclarations.includes(`${key}#${name}`)) continue;
-      if (symbol.flags & ts.SymbolFlags.Alias) symbol = checker.getAliasedSymbol(symbol);
+    const resolveAlias = symbol => symbol.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(symbol) : symbol;
+    const exports = new Map(checker.getExportsOfModule(moduleSymbol)
+      .filter(({ name }) => !name.startsWith('ɵ') && !support.internalDeclarations.includes(`${key}#${name}`))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(symbol => [symbol.name, resolveAlias(symbol)]));
+    // Only undo a bundler alias when this entrypoint exports the same symbol.
+    // Preserve literal strings, ordinary identifiers and unrelated local types.
+    const printer = ts.createPrinter({ removeComments: true }, {
+      substituteNode(_hint, node) {
+        if (!webCore || !ts.isIdentifier(node) || !/\$\d+$/.test(node.text)) return node;
+        const local = checker.getSymbolAtLocation(node);
+        const specifier = local?.declarations?.find(ts.isImportSpecifier);
+        const original = specifier?.propertyName?.text;
+        if (!original || node.text.replace(/\$\d+$/, '') !== original) return node;
+        const target = exports.get(original);
+        return target && target === resolveAlias(local) && target.declarations?.some(d => !hidden(d))
+          ? ts.factory.createIdentifier(original) : node;
+      },
+    });
+    const print = node => printer.printNode(ts.EmitHint.Unspecified, node, node.getSourceFile()).trim();
+    for (const [name, symbol] of exports) {
       const declarations = (symbol.declarations ?? []).filter(d => !hidden(d));
       if (!declarations.length) continue;
       const declaration = declarations[0];
@@ -82,6 +99,8 @@ export function inventory(dir = packageRoot, options = {}) {
         }
         const allowed = new Set([...(support.publicMembers[name] ?? []), ...(support.publicImperativeMembers[name] ?? [])]);
         contract.members = declaration.members.filter(m => !hidden(m) && allowed.has(m.name?.getText())).map(print);
+      } else if (webCore && ts.isFunctionDeclaration(declaration)) {
+        contract.declaration = declarations.filter(ts.isFunctionDeclaration).map(print).join('\n');
       } else if (ts.isInterfaceDeclaration(declaration)) {
         const cleaned = ts.factory.updateInterfaceDeclaration(declaration, declaration.modifiers, declaration.name, declaration.typeParameters, declaration.heritageClauses, declaration.members.filter(m => !hidden(m)));
         contract.declaration = print(cleaned);

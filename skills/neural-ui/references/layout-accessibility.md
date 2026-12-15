@@ -20,4 +20,4 @@ Sources: [official accessibility guidance](https://ui.neuralui.org/v2/en/foundat
 
 ## Virtual trees
 
-For [Tree](api/tree.md), match `virtualization.itemSize` to the rendered row height and set `viewportHeight` in pixels. Keep rows at a fixed height. Core 2.5.1 handles the scroll spacers internally. Verify that scrolling reaches the last node and that Tab enters the rendered window after scrolling. Use Home and End to check both boundaries. Set `virtualization` to `null` to restore the nested layout.
+For [Tree](api/tree.md), match `virtualization.itemSize` to the rendered row height and set `viewportHeight` in pixels. Keep rows at a fixed height. Core 2.5.2 handles the scroll spacers internally. Verify that scrolling reaches the last node and that Tab enters the rendered window after scrolling. Use Home and End to check both boundaries. Set `virtualization` to `null` to restore the nested layout.

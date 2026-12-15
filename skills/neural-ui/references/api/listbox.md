@@ -1,6 +1,6 @@
 # @neural-ui/core/listbox
 
-Verified against @neural-ui/core@2.5.1. Generated; do not edit.
+Verified against @neural-ui/core@2.5.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -25,7 +25,7 @@ Selector: `neu-listbox`
 | id | no | `import("@angular/core").InputSignal<string \| null>` |
 | options | no | `import("@angular/core").InputSignal<readonly T[]>` |
 | groups | no | `import("@angular/core").InputSignal<readonly G[]>` |
-| groupConfig | no | `import("@angular/core").InputSignal<NeuOptionGroupConfig$1<T, G> \| null>` |
+| groupConfig | no | `import("@angular/core").InputSignal<NeuOptionGroupConfig<T, G> \| null>` |
 | label | no | `import("@angular/core").InputSignal<string>` |
 | ariaLabel | no | `import("@angular/core").InputSignal<string>` |
 | ariaLabelledBy | no | `import("@angular/core").InputSignal<string \| null>` |
@@ -38,7 +38,7 @@ Selector: `neu-listbox`
 | searchable | no | `import("@angular/core").InputSignal<boolean>` |
 | searchPlaceholder | no | `import("@angular/core").InputSignal<string>` |
 | filterValue | no | `import("@angular/core").InputSignal<string \| null>` |
-| filterConfig | no | `import("@angular/core").InputSignal<Readonly<NeuOptionFilterConfig$1<T>>>` |
+| filterConfig | no | `import("@angular/core").InputSignal<Readonly<NeuOptionFilterConfig<T>>>` |
 | disabled | no | `import("@angular/core").InputSignal<boolean>` |
 | readonly | no | `import("@angular/core").InputSignal<boolean>` |
 | required | no | `import("@angular/core").InputSignal<boolean>` |
@@ -73,9 +73,9 @@ Selector: `neu-listbox`
 | totalItems | no | `import("@angular/core").InputSignal<number \| null>` |
 | dataFirst | no | `import("@angular/core").InputSignal<number>` |
 | dragdrop | no | `import("@angular/core").InputSignal<boolean>` |
-| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor$1<T> \| null>` |
+| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor<T> \| null>` |
 | optionValue | no | `import("@angular/core").InputSignal<(option: T) => V>` |
-| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor$1<T> \| null>` |
+| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor<T> \| null>` |
 | compareWith | no | `import("@angular/core").InputSignal<(left: V, right: V) => boolean>` |
 | value | no | `import("@angular/core").ModelSignal<NeuSelectionValue<V, M>>` |
 
@@ -137,7 +137,7 @@ Selector: `ng-template[neuListboxFilter]`
 
 | Input | Required | Type |
 | --- | --- | --- |
-| neuListboxFilter | no | `import("@angular/core").InputSignal<"" \| Readonly<NeuOptionFilterConfig$1<T>>>` |
+| neuListboxFilter | no | `import("@angular/core").InputSignal<"" \| Readonly<NeuOptionFilterConfig<T>>>` |
 
 | Output | Type |
 | --- | --- |
@@ -149,7 +149,7 @@ export interface NeuListboxFilterEvent<T> {
     readonly originalEvent: Event | null;
     readonly filter: string;
     readonly visibleOptions: readonly T[];
-    readonly config: Readonly<NeuOptionFilterConfig$1<T>>;
+    readonly config: Readonly<NeuOptionFilterConfig<T>>;
 }
 ```
 
@@ -211,7 +211,7 @@ Selector: `ng-template[neuListboxIndicator]`
 ## NeuListboxItemContext
 
 ```typescript
-export type NeuListboxItemContext<T> = NeuOptionTemplateContext$1<T>;
+export type NeuListboxItemContext<T> = NeuOptionTemplateContext<T>;
 ```
 
 ## NeuListboxItemDirective

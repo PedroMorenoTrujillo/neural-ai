@@ -1,6 +1,6 @@
 # @neural-ui/core/menu
 
-Verified against @neural-ui/core@2.5.1. Generated; do not edit.
+Verified against @neural-ui/core@2.5.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -10,12 +10,12 @@ Selector: `neu-menubar`
 
 | Input | Required | Type |
 | --- | --- | --- |
-| items | no | `import("@angular/core").InputSignal<NeuMenuItem$1[]>` |
+| items | no | `import("@angular/core").InputSignal<NeuMenuItem[]>` |
 | ariaLabel | no | `import("@angular/core").InputSignal<string>` |
 
 | Output | Type |
 | --- | --- |
-| itemClick | `import("@angular/core").OutputEmitterRef<NeuMenuItem$1>` |
+| itemClick | `import("@angular/core").OutputEmitterRef<NeuMenuItem>` |
 
 ## NeuMenuButtonComponent
 
@@ -23,13 +23,13 @@ Selector: `neu-menu-button`
 
 | Input | Required | Type |
 | --- | --- | --- |
-| items | no | `import("@angular/core").InputSignal<NeuMenuItem$1[]>` |
+| items | no | `import("@angular/core").InputSignal<NeuMenuItem[]>` |
 | label | no | `import("@angular/core").InputSignal<string>` |
 | disabled | no | `import("@angular/core").InputSignal<boolean>` |
 
 | Output | Type |
 | --- | --- |
-| itemClick | `import("@angular/core").OutputEmitterRef<NeuMenuItem$1>` |
+| itemClick | `import("@angular/core").OutputEmitterRef<NeuMenuItem>` |
 | openChange | `import("@angular/core").OutputEmitterRef<boolean>` |
 
 ## NeuMenuComponent
@@ -39,21 +39,21 @@ Selector: `neu-menu`
 | Input | Required | Type |
 | --- | --- | --- |
 | itemTemplate | no | `import("@angular/core").InputSignal<TemplateRef<{
-    $implicit: NeuMenuItem$1;
+    $implicit: NeuMenuItem;
 }> \| null>` |
-| items | no | `import("@angular/core").InputSignal<NeuMenuItem$1[]>` |
+| items | no | `import("@angular/core").InputSignal<NeuMenuItem[]>` |
 | ariaLabel | no | `import("@angular/core").InputSignal<string>` |
 | expandedKeys | no | `import("@angular/core").InputSignal<readonly string[] \| undefined>` |
 
 | Output | Type |
 | --- | --- |
 | expandedKeysChange | `import("@angular/core").OutputEmitterRef<string[]>` |
-| itemClick | `import("@angular/core").OutputEmitterRef<NeuMenuItem$1>` |
+| itemClick | `import("@angular/core").OutputEmitterRef<NeuMenuItem>` |
 
 Supported imperative members:
 
 ```typescript
-activate(item: NeuMenuItem$1, originalEvent?: Event): void;
+activate(item: NeuMenuItem, originalEvent?: Event): void;
 ```
 
 ## NeuMenuItem

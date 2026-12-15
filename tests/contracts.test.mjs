@@ -9,6 +9,42 @@ import { validateSource, validateSkill, validateAuthored, localLinks, walk } fro
 
 const api = inventory();
 const validSkill = fs.readFileSync(path.join(root,'skills/neural-ui/SKILL.md'),'utf8');
+test('the portable Web reference retains all date overloads and public type names', () => {
+  const reference = slug => fs.readFileSync(path.join(root, 'skills/neural-ui/references/api', slug + '.md'), 'utf8');
+  const dates = reference('date-input');
+  assert.equal(dates.match(/function emptyDateValue/g)?.length, 8);
+  assert.match(dates, /'multiple'\): readonly CivilDate\[\]/);
+  assert.match(reference('modal'), /open<T = unknown, R = unknown>/);
+  for (const slug of ['autocomplete', 'cascade-select', 'listbox', 'menu', 'pick-list', 'select', 'toggle-button-group', 'tree-select']) {
+    assert.doesNotMatch(reference(slug), /\bNeu\w+\$\d+/);
+  }
+});
+
+test('only imported aliases of public symbols are normalized, leaving strings and unrelated aliases intact', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'public-types-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({
+      name: '@neural-ui/core', version: '1.0.0', exports: { '.': { types: './index.d.ts' } },
+    }));
+    fs.writeFileSync(path.join(dir, 'shared.d.ts'), 'export interface Item {}\nexport interface Hidden {}');
+    fs.writeFileSync(path.join(dir, 'index.d.ts'), [
+      "import { Item as Item$1, Hidden as Hidden$2 } from './shared';",
+      "export { Item } from './shared';",
+      "export type Entry = Item$1 | Hidden$2 | 'Item$1';",
+      "export declare function read(mode: 'first'): Item$1;",
+      "/** @internal */ export declare function read(mode: 'internal'): Hidden$2;",
+      "export declare function read(mode: 'last'): Item$1;",
+    ].join('\n'));
+    const symbols = inventory(dir, { tokens: [], assets: {} }).entrypoints['@neural-ui/core'].symbols;
+    const signature = name => symbols.find(symbol => symbol.name === name).declaration;
+    assert.match(signature('Entry'), /Item \| Hidden\$2 \| 'Item\$1'/);
+    assert.equal(signature('read').split('\n').length, 2);
+    assert.doesNotMatch(signature('read'), /internal|Item\$/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('portable frontmatter validates and rejects nonportable or malformed metadata', () => {
   assert.deepEqual(validateSkill(validSkill),[]);
   assert.ok(validateSkill(validSkill.replace('name: neural-ui','name: Invalid_Name')).length);

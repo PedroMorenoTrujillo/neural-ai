@@ -1,6 +1,6 @@
 # @neural-ui/core/date-input
 
-Verified against @neural-ui/core@2.5.1. Generated; do not edit.
+Verified against @neural-ui/core@2.5.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -48,6 +48,13 @@ export interface CivilYear {
 
 ```typescript
 export declare function emptyDateValue(mode: 'date'): CivilDate | null;
+export declare function emptyDateValue(mode: 'time'): LocalTime | null;
+export declare function emptyDateValue(mode: 'datetime'): LocalDateTime | null;
+export declare function emptyDateValue(mode: 'multiple'): readonly CivilDate[];
+export declare function emptyDateValue(mode: 'range'): CivilDateRange;
+export declare function emptyDateValue(mode: 'month'): CivilMonth | null;
+export declare function emptyDateValue(mode: 'year'): CivilYear | null;
+export declare function emptyDateValue<M extends NeuDateMode>(mode: M): NeuDateValue<M>;
 ```
 
 ## isCivilDate

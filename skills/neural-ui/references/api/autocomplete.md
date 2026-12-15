@@ -1,6 +1,6 @@
 # @neural-ui/core/autocomplete
 
-Verified against @neural-ui/core@2.5.1. Generated; do not edit.
+Verified against @neural-ui/core@2.5.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -52,10 +52,10 @@ Selector: `neu-autocomplete`
 | suggestions | no | `import("@angular/core").InputSignal<readonly T[] \| null>` |
 | groups | no | `import("@angular/core").InputSignal<readonly G[]>` |
 | groupSuggestions | no | `import("@angular/core").InputSignal<readonly G[] \| null>` |
-| groupConfig | no | `import("@angular/core").InputSignal<NeuOptionGroupConfig$1<T, G> \| null>` |
-| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor$1<T> \| null>` |
-| optionValue | no | `import("@angular/core").InputSignal<NeuOptionValueAccessor$1<T, V> \| null>` |
-| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor$1<T> \| null>` |
+| groupConfig | no | `import("@angular/core").InputSignal<NeuOptionGroupConfig<T, G> \| null>` |
+| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor<T> \| null>` |
+| optionValue | no | `import("@angular/core").InputSignal<NeuOptionValueAccessor<T, V> \| null>` |
+| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor<T> \| null>` |
 | compareWith | no | `import("@angular/core").InputSignal<(left: V, right: V) => boolean>` |
 | minQueryLength | no | `import("@angular/core").InputSignal<number>` |
 | delay | no | `import("@angular/core").InputSignal<number>` |

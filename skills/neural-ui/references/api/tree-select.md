@@ -1,6 +1,6 @@
 # @neural-ui/core/tree-select
 
-Verified against @neural-ui/core@2.5.1. Generated; do not edit.
+Verified against @neural-ui/core@2.5.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -54,10 +54,10 @@ Selector: `neu-tree-select`
 | Input | Required | Type |
 | --- | --- | --- |
 | nodes | no | `import("@angular/core").InputSignal<readonly T[]>` |
-| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor$1<T> \| null>` |
-| optionValue | no | `import("@angular/core").InputSignal<NeuOptionValueAccessor$1<T, V> \| null>` |
-| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor$1<T> \| null>` |
-| optionChildren | no | `import("@angular/core").InputSignal<NeuOptionAccessor$1<T, readonly T[]> \| null>` |
+| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor<T> \| null>` |
+| optionValue | no | `import("@angular/core").InputSignal<NeuOptionValueAccessor<T, V> \| null>` |
+| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor<T> \| null>` |
+| optionChildren | no | `import("@angular/core").InputSignal<NeuOptionAccessor<T, readonly T[]> \| null>` |
 | label | no | `import("@angular/core").InputSignal<string>` |
 | placeholder | no | `import("@angular/core").InputSignal<string>` |
 | emptyLabel | no | `import("@angular/core").InputSignal<string>` |

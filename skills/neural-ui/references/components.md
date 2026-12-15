@@ -19,6 +19,12 @@ Naming traps verified in the package:
 
 - NeuButtonComponent selects a native button with the neu-button attribute. Its domain output is neuClick.
 - The /modal entrypoint exports NeuDialogComponent with selector neu-dialog. Never infer the exported name or selector from the entrypoint filename.
+- For a declarative dialog, bind the boolean `open` input. To create a component dynamically, inject [NeuDialogService](api/modal.md) and call `open<T, R>(component, config)`. The returned CDK `DialogRef<R>` exposes `closed`.
+- Use the [date helpers](api/date-input.md) for DateInput and DateTimeRangeInput. Choose the `emptyDateValue` overload by mode. A range has two null endpoints, multiple selection starts with an empty array, and single values start at null. Validate external strings with `isCivilDate`, `isLocalTime` or `isLocalDateTime` before using them.
+- [PhoneInput](api/phone-input.md) exports `createNeuPhoneInputValue`. A blank input returns null. An incomplete number retains its raw value with a null E.164 field.
+- Use [captureNeuTableView and restoreNeuTableView](api/table.md) to save and validate table state against the current columns. Check the restored result for null.
+- Consult [shared option types](api/option-api.md) for identity, value accessors, lazy requests and template contexts. Use the public names exported by the relevant entrypoint.
+- For utility directives, use the public binding aliases in [drag and drop](api/drag-drop.md), [focus trap](api/focus-trap.md), [scroll animation](api/animate-on-scroll.md), [key filter](api/key-filter.md) and [ripple](api/ripple.md). Keep a keyboard exit available when trapping focus.
 - The Angular FormField directive belongs to @angular/forms/signals. Neural's NeuFormFieldComponent is a layout shell and label/hint/error association API.
 - Select mode determines whether value is scalar/null or an immutable array. Give mode an explicit literal when Angular must infer a narrow event type.
 - A table's selectionChange event carries next plus source and key deltas. Its queryChange event carries the query itself. Read each payload independently.

@@ -1,6 +1,6 @@
 # @neural-ui/core/pick-list
 
-Verified against @neural-ui/core@2.5.1. Generated; do not edit.
+Verified against @neural-ui/core@2.5.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -56,9 +56,9 @@ Selector: `neu-order-list`
 | Input | Required | Type |
 | --- | --- | --- |
 | items | no | `import("@angular/core").InputSignal<readonly T[]>` |
-| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor$1<T> \| null>` |
-| optionValue | no | `import("@angular/core").InputSignal<NeuOptionValueAccessor$1<T, V> \| null>` |
-| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor$1<T> \| null>` |
+| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor<T> \| null>` |
+| optionValue | no | `import("@angular/core").InputSignal<NeuOptionValueAccessor<T, V> \| null>` |
+| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor<T> \| null>` |
 | selectionKeys | no | `import("@angular/core").InputSignal<readonly V[] \| undefined>` |
 | filter | no | `import("@angular/core").InputSignal<boolean>` |
 | filterValue | no | `import("@angular/core").InputSignal<string \| null>` |
@@ -105,9 +105,9 @@ Selector: `neu-pick-list`
 | --- | --- | --- |
 | source | no | `import("@angular/core").InputSignal<readonly T[]>` |
 | target | no | `import("@angular/core").InputSignal<readonly T[]>` |
-| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor$1<T> \| null>` |
-| optionValue | no | `import("@angular/core").InputSignal<NeuOptionValueAccessor$1<T, V> \| null>` |
-| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor$1<T> \| null>` |
+| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor<T> \| null>` |
+| optionValue | no | `import("@angular/core").InputSignal<NeuOptionValueAccessor<T, V> \| null>` |
+| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor<T> \| null>` |
 | sourceHeader | no | `import("@angular/core").InputSignal<string>` |
 | targetHeader | no | `import("@angular/core").InputSignal<string>` |
 | filter | no | `import("@angular/core").InputSignal<boolean>` |

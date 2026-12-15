@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/core",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "entrypoints": {
     "@neural-ui/core": {
       "types": "./types/neural-ui-core.d.ts",
@@ -348,25 +348,25 @@
               "name": "groupConfig",
               "alias": "groupConfig",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionGroupConfig$1<T, G> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionGroupConfig<T, G> | null>"
             },
             {
               "name": "optionLabel",
               "alias": "optionLabel",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor<T> | null>"
             },
             {
               "name": "optionValue",
               "alias": "optionValue",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionValueAccessor$1<T, V> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionValueAccessor<T, V> | null>"
             },
             {
               "name": "optionDisabled",
               "alias": "optionDisabled",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor<T> | null>"
             },
             {
               "name": "compareWith",
@@ -1916,7 +1916,7 @@
               "name": "optionLabel",
               "alias": "optionLabel",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor<T> | null>"
             },
             {
               "name": "optionValue",
@@ -1934,13 +1934,13 @@
               "name": "optionDisabled",
               "alias": "optionDisabled",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor<T> | null>"
             },
             {
               "name": "optionChildren",
               "alias": "optionChildren",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionAccessor$1<T, readonly T[]> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionAccessor<T, readonly T[]> | null>"
             },
             {
               "name": "label",
@@ -3369,7 +3369,7 @@
         {
           "name": "emptyDateValue",
           "kind": "FunctionDeclaration",
-          "declaration": "export declare function emptyDateValue(mode: 'date'): CivilDate | null;"
+          "declaration": "export declare function emptyDateValue(mode: 'date'): CivilDate | null;\nexport declare function emptyDateValue(mode: 'time'): LocalTime | null;\nexport declare function emptyDateValue(mode: 'datetime'): LocalDateTime | null;\nexport declare function emptyDateValue(mode: 'multiple'): readonly CivilDate[];\nexport declare function emptyDateValue(mode: 'range'): CivilDateRange;\nexport declare function emptyDateValue(mode: 'month'): CivilMonth | null;\nexport declare function emptyDateValue(mode: 'year'): CivilYear | null;\nexport declare function emptyDateValue<M extends NeuDateMode>(mode: M): NeuDateValue<M>;"
         },
         {
           "name": "isCivilDate",
@@ -6747,7 +6747,7 @@
               "name": "groupConfig",
               "alias": "groupConfig",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionGroupConfig$1<T, G> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionGroupConfig<T, G> | null>"
             },
             {
               "name": "label",
@@ -6825,7 +6825,7 @@
               "name": "filterConfig",
               "alias": "filterConfig",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<Readonly<NeuOptionFilterConfig$1<T>>>"
+              "type": "import(\"@angular/core\").InputSignal<Readonly<NeuOptionFilterConfig<T>>>"
             },
             {
               "name": "disabled",
@@ -7035,7 +7035,7 @@
               "name": "optionLabel",
               "alias": "optionLabel",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor<T> | null>"
             },
             {
               "name": "optionValue",
@@ -7047,7 +7047,7 @@
               "name": "optionDisabled",
               "alias": "optionDisabled",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor<T> | null>"
             },
             {
               "name": "compareWith",
@@ -7148,7 +7148,7 @@
               "name": "neuListboxFilter",
               "alias": "neuListboxFilter",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<\"\" | Readonly<NeuOptionFilterConfig$1<T>>>"
+              "type": "import(\"@angular/core\").InputSignal<\"\" | Readonly<NeuOptionFilterConfig<T>>>"
             }
           ],
           "outputs": [],
@@ -7157,7 +7157,7 @@
         {
           "name": "NeuListboxFilterEvent",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface NeuListboxFilterEvent<T> {\n    readonly originalEvent: Event | null;\n    readonly filter: string;\n    readonly visibleOptions: readonly T[];\n    readonly config: Readonly<NeuOptionFilterConfig$1<T>>;\n}"
+          "declaration": "export interface NeuListboxFilterEvent<T> {\n    readonly originalEvent: Event | null;\n    readonly filter: string;\n    readonly visibleOptions: readonly T[];\n    readonly config: Readonly<NeuOptionFilterConfig<T>>;\n}"
         },
         {
           "name": "NeuListboxFooterDirective",
@@ -7217,7 +7217,7 @@
         {
           "name": "NeuListboxItemContext",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type NeuListboxItemContext<T> = NeuOptionTemplateContext$1<T>;"
+          "declaration": "export type NeuListboxItemContext<T> = NeuOptionTemplateContext<T>;"
         },
         {
           "name": "NeuListboxItemDirective",
@@ -7604,7 +7604,7 @@
               "name": "items",
               "alias": "items",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuMenuItem$1[]>"
+              "type": "import(\"@angular/core\").InputSignal<NeuMenuItem[]>"
             },
             {
               "name": "ariaLabel",
@@ -7617,7 +7617,7 @@
             {
               "name": "itemClick",
               "alias": "itemClick",
-              "type": "import(\"@angular/core\").OutputEmitterRef<NeuMenuItem$1>"
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuMenuItem>"
             }
           ],
           "members": []
@@ -7632,7 +7632,7 @@
               "name": "items",
               "alias": "items",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuMenuItem$1[]>"
+              "type": "import(\"@angular/core\").InputSignal<NeuMenuItem[]>"
             },
             {
               "name": "label",
@@ -7651,7 +7651,7 @@
             {
               "name": "itemClick",
               "alias": "itemClick",
-              "type": "import(\"@angular/core\").OutputEmitterRef<NeuMenuItem$1>"
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuMenuItem>"
             },
             {
               "name": "openChange",
@@ -7671,13 +7671,13 @@
               "name": "itemTemplate",
               "alias": "itemTemplate",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<TemplateRef<{\n    $implicit: NeuMenuItem$1;\n}> | null>"
+              "type": "import(\"@angular/core\").InputSignal<TemplateRef<{\n    $implicit: NeuMenuItem;\n}> | null>"
             },
             {
               "name": "items",
               "alias": "items",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuMenuItem$1[]>"
+              "type": "import(\"@angular/core\").InputSignal<NeuMenuItem[]>"
             },
             {
               "name": "ariaLabel",
@@ -7701,11 +7701,11 @@
             {
               "name": "itemClick",
               "alias": "itemClick",
-              "type": "import(\"@angular/core\").OutputEmitterRef<NeuMenuItem$1>"
+              "type": "import(\"@angular/core\").OutputEmitterRef<NeuMenuItem>"
             }
           ],
           "members": [
-            "activate(item: NeuMenuItem$1, originalEvent?: Event): void;"
+            "activate(item: NeuMenuItem, originalEvent?: Event): void;"
           ]
         },
         {
@@ -9118,19 +9118,19 @@
               "name": "optionLabel",
               "alias": "optionLabel",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor<T> | null>"
             },
             {
               "name": "optionValue",
               "alias": "optionValue",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionValueAccessor$1<T, V> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionValueAccessor<T, V> | null>"
             },
             {
               "name": "optionDisabled",
               "alias": "optionDisabled",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor<T> | null>"
             },
             {
               "name": "selectionKeys",
@@ -9254,19 +9254,19 @@
               "name": "optionLabel",
               "alias": "optionLabel",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor<T> | null>"
             },
             {
               "name": "optionValue",
               "alias": "optionValue",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionValueAccessor$1<T, V> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionValueAccessor<T, V> | null>"
             },
             {
               "name": "optionDisabled",
               "alias": "optionDisabled",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor<T> | null>"
             },
             {
               "name": "sourceHeader",
@@ -10451,7 +10451,7 @@
               "name": "optionLabel",
               "alias": "optionLabel",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor<T> | null>"
             },
             {
               "name": "optionValue",
@@ -10463,7 +10463,7 @@
               "name": "optionDisabled",
               "alias": "optionDisabled",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor<T> | null>"
             },
             {
               "name": "compareWith",
@@ -14250,7 +14250,7 @@
               "name": "optionLabel",
               "alias": "optionLabel",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor$1<NeuToggleOptionModel<T, V>> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor<NeuToggleOptionModel<T, V>> | null>"
             },
             {
               "name": "optionValue",
@@ -14268,7 +14268,7 @@
               "name": "optionDisabled",
               "alias": "optionDisabled",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor$1<NeuToggleOptionModel<T, V>> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor<NeuToggleOptionModel<T, V>> | null>"
             },
             {
               "name": "mode",
@@ -14933,25 +14933,25 @@
               "name": "optionLabel",
               "alias": "optionLabel",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionLabelAccessor<T> | null>"
             },
             {
               "name": "optionValue",
               "alias": "optionValue",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionValueAccessor$1<T, V> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionValueAccessor<T, V> | null>"
             },
             {
               "name": "optionDisabled",
               "alias": "optionDisabled",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor$1<T> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionDisabledAccessor<T> | null>"
             },
             {
               "name": "optionChildren",
               "alias": "optionChildren",
               "required": false,
-              "type": "import(\"@angular/core\").InputSignal<NeuOptionAccessor$1<T, readonly T[]> | null>"
+              "type": "import(\"@angular/core\").InputSignal<NeuOptionAccessor<T, readonly T[]> | null>"
             },
             {
               "name": "label",

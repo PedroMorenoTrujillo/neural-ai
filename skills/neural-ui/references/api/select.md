@@ -1,6 +1,6 @@
 # @neural-ui/core/select
 
-Verified against @neural-ui/core@2.5.1. Generated; do not edit.
+Verified against @neural-ui/core@2.5.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -65,9 +65,9 @@ Selector: `neu-select`
 | options | no | `import("@angular/core").InputSignal<readonly T[]>` |
 | groups | no | `import("@angular/core").InputSignal<readonly G[]>` |
 | groupConfig | no | `import("@angular/core").InputSignal<NeuOptionGroupConfig<T, G> \| null>` |
-| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor$1<T> \| null>` |
+| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor<T> \| null>` |
 | optionValue | no | `import("@angular/core").InputSignal<(option: T) => V>` |
-| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor$1<T> \| null>` |
+| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor<T> \| null>` |
 | compareWith | no | `import("@angular/core").InputSignal<(left: V, right: V) => boolean>` |
 | label | no | `import("@angular/core").InputSignal<string>` |
 | placeholder | no | `import("@angular/core").InputSignal<string>` |
