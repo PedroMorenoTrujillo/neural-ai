@@ -24,7 +24,7 @@ test('only imported aliases of public symbols are normalized, leaving strings an
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'public-types-'));
   try {
     fs.writeFileSync(path.join(dir, 'package.json'), JSON.stringify({
-      name: 'fixture', version: '1.0.0', exports: { '.': { types: './index.d.ts' } },
+      name: '@neural-ui/core', version: '1.0.0', exports: { '.': { types: './index.d.ts' } },
     }));
     fs.writeFileSync(path.join(dir, 'shared.d.ts'), 'export interface Item {}\nexport interface Hidden {}');
     fs.writeFileSync(path.join(dir, 'index.d.ts'), [
@@ -35,7 +35,7 @@ test('only imported aliases of public symbols are normalized, leaving strings an
       "/** @internal */ export declare function read(mode: 'internal'): Hidden$2;",
       "export declare function read(mode: 'last'): Item$1;",
     ].join('\n'));
-    const symbols = inventory(dir, { tokens: [], assets: {} }).entrypoints.fixture.symbols;
+    const symbols = inventory(dir, { tokens: [], assets: {} }).entrypoints['@neural-ui/core'].symbols;
     const signature = name => symbols.find(symbol => symbol.name === name).declaration;
     assert.match(signature('Entry'), /Item \| Hidden\$2 \| 'Item\$1'/);
     assert.equal(signature('read').split('\n').length, 2);

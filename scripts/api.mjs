@@ -26,6 +26,8 @@ function bindings(node) {
 export function inventory(dir = packageRoot, options = {}) {
   const support = options.policy ?? policy;
   const pkg = json(path.join(dir, 'package.json'));
+  // Other catalogues have independent baselines and release cycles.
+  const webCore = pkg.name === '@neural-ui/core';
   const entries = Object.entries(pkg.exports).filter(([key, value]) => value.types && !support.internalEntrypoints.includes(key));
   const program = ts.createProgram(entries.map(([,value]) => path.join(dir, value.types)), { skipLibCheck: true, target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.NodeNext, moduleResolution: ts.ModuleResolutionKind.NodeNext });
   const checker = program.getTypeChecker();
@@ -44,7 +46,7 @@ export function inventory(dir = packageRoot, options = {}) {
     // Preserve literal strings, ordinary identifiers and unrelated local types.
     const printer = ts.createPrinter({ removeComments: true }, {
       substituteNode(_hint, node) {
-        if (!ts.isIdentifier(node) || !/\$\d+$/.test(node.text)) return node;
+        if (!webCore || !ts.isIdentifier(node) || !/\$\d+$/.test(node.text)) return node;
         const local = checker.getSymbolAtLocation(node);
         const specifier = local?.declarations?.find(ts.isImportSpecifier);
         const original = specifier?.propertyName?.text;
@@ -97,7 +99,7 @@ export function inventory(dir = packageRoot, options = {}) {
         }
         const allowed = new Set([...(support.publicMembers[name] ?? []), ...(support.publicImperativeMembers[name] ?? [])]);
         contract.members = declaration.members.filter(m => !hidden(m) && allowed.has(m.name?.getText())).map(print);
-      } else if (ts.isFunctionDeclaration(declaration)) {
+      } else if (webCore && ts.isFunctionDeclaration(declaration)) {
         contract.declaration = declarations.filter(ts.isFunctionDeclaration).map(print).join('\n');
       } else if (ts.isInterfaceDeclaration(declaration)) {
         const cleaned = ts.factory.updateInterfaceDeclaration(declaration, declaration.modifiers, declaration.name, declaration.typeParameters, declaration.heritageClauses, declaration.members.filter(m => !hidden(m)));
