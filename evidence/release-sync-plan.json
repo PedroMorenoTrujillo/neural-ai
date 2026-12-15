@@ -1,18 +1,29 @@
 {
   "scopes": [
-    "web"
+    "native",
+    "charts-native"
   ],
-  "frameworkVersionsChanged": false,
+  "frameworkVersionsChanged": true,
   "updates": {
-    "web": {
-      "package": "@neural-ui/core",
-      "from": "2.5.0",
-      "to": "2.5.1",
-      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/49169986185",
+    "native": {
+      "package": "@neural-ui/native",
+      "from": "0.1.0-beta.23",
+      "to": "0.1.0-beta.24",
       "api": {
         "added": [],
         "breaking": []
-      }
+      },
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-native/actions/runs/49490622323"
+    },
+    "charts-native": {
+      "package": "@neural-charts/native",
+      "from": "0.1.0-beta.24",
+      "to": "0.1.0-beta.26",
+      "api": {
+        "added": [],
+        "breaking": []
+      },
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-charts-native-library/actions/runs/49492256724"
     }
   }
 }

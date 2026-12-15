@@ -1,8 +1,8 @@
 # Locked Charts Native consumer
 
 This fixture preserves the dependency graph used by the tested standalone app:
-Angular 22.3.0, Angular Native 0.33.0, Expo 58.0.21, React Native 0.88.1,
-React 19.3.0, Charts Native beta.17, Neural Native beta.16 and Core 0.1.5.
+Angular 22.3.0, Angular Native 0.34.0, Expo 58.1.2, React Native 0.88.2,
+React 19.3.1, Charts Native beta.26, Neural Native beta.24 and Core 0.3.2.
 
 The API verifier copies it into a disposable directory and runs strict `npm ci`
 before compiling every skill example. It does not resolve a new Expo host or

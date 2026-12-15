@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "package": {
     "name": "@neural-ui/native",
-    "version": "0.1.0-beta.23",
-    "tarball": "https://registry.npmjs.org/@neural-ui/native/-/native-0.1.0-beta.23.tgz",
-    "integrity": "sha512-NuvSoLfEeUEil99bauK/htg5jzhvcXDDbrnITpiB0ME7PcNJEw4PjwlCEy/drhU1qcqubnWlTNI4Gq/+MhvKYg==",
-    "shasum": "a9e4db79c2b2a4a331c9a148ca7f576f4d97bfe0"
+    "version": "0.1.0-beta.24",
+    "tarball": "https://registry.npmjs.org/@neural-ui/native/-/native-0.1.0-beta.24.tgz",
+    "integrity": "sha512-i8me2XB3Y3wwmQBnuLGEphR4a4DChV5f7HGU8d6bjdWVLECVXVp5ZzPMaD1CkMhUMxUzWst3y8oubhBlTz5p2Q==",
+    "shasum": "53338e7b59efc68624243a38ee6fadfb8c2f5bef"
   },
   "source": {
     "repository": "https://github.com/PedroMorenoTrujillo/neural-native",
-    "commit": "7b953675e0b70dca5ce29a8ae166c58a4856b1db"
+    "commit": "ede48688feb2dd3631bb98a9e1bc4302f62c84f8"
   },
   "framework": {
     "angular": "22.2.2",
-    "angularNative": "0.33.0"
+    "angularNative": "0.34.0"
   },
   "documentation": "https://native.neuralui.org/en/installation",
-  "verifiedOn": "2026-12-12",
-  "publicationRun": "49018018583"
+  "verifiedOn": "2026-12-15",
+  "publicationRun": "49490622323"
 }
