@@ -1,6 +1,6 @@
 # @neural-ui/core/toggle-button-group
 
-Verified against @neural-ui/core@2.5.1. Generated; do not edit.
+Verified against @neural-ui/core@2.5.2. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -44,10 +44,10 @@ Selector: `neu-toggle-button-group`
 | Input | Required | Type |
 | --- | --- | --- |
 | options | no | `import("@angular/core").InputSignal<readonly NeuToggleOptionModel<T, V>[]>` |
-| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor$1<NeuToggleOptionModel<T, V>> \| null>` |
+| optionLabel | no | `import("@angular/core").InputSignal<NeuOptionLabelAccessor<NeuToggleOptionModel<T, V>> \| null>` |
 | optionValue | no | `import("@angular/core").InputSignal<(option: NeuToggleOptionModel<T, V>) => NeuToggleValue<T, V>>` |
 | compareWith | no | `import("@angular/core").InputSignal<(left: NeuToggleValue<T, V>, right: NeuToggleValue<T, V>) => boolean>` |
-| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor$1<NeuToggleOptionModel<T, V>> \| null>` |
+| optionDisabled | no | `import("@angular/core").InputSignal<NeuOptionDisabledAccessor<NeuToggleOptionModel<T, V>> \| null>` |
 | mode | no | `import("@angular/core").InputSignal<M>` |
 | deselectable | no | `import("@angular/core").InputSignal<boolean>` |
 | size | no | `import("@angular/core").InputSignal<NeuButtonSize>` |

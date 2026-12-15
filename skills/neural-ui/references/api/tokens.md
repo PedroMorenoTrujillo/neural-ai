@@ -1,6 +1,6 @@
 # Public design tokens
 
-Generated from @neural-ui/core@2.5.1/token-manifest.json.
+Generated from @neural-ui/core@2.5.2/token-manifest.json.
 
 | Token | Category | Default |
 | --- | --- | --- |

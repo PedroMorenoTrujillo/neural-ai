@@ -17,6 +17,23 @@ test('official MCP SDK client interoperates over real stdio: all tools and resou
     assert.equal(list.items.length, 1);
     const api = await call(client, 'get_api', { entrypoint: '@neural-ui/core/button', symbol: 'NeuButtonComponent' });
     assert.equal(api.contract.selector, 'button[neu-button]');
+    const lookup = (entry, symbol) => call(client, 'get_api', {
+      library: 'web', version: WEB_VERSION, entrypoint: '@neural-ui/core/' + entry, symbol,
+    }).then(result => result.contract);
+    const empty = await lookup('date-input', 'emptyDateValue');
+    assert.equal(empty.declaration.match(/function emptyDateValue/g)?.length, 8);
+    assert.match(empty.declaration, /'range'\): CivilDateRange/);
+    assert.match(empty.declaration, /<M extends NeuDateMode>\(mode: M\): NeuDateValue<M>/);
+    const dialogService = await lookup('modal', 'NeuDialogService');
+    assert.ok(dialogService.members.some(member => member.startsWith('open<') && member.includes('DialogRef<R>')));
+    const listbox = await lookup('listbox', 'NeuListboxComponent');
+    assert.match(listbox.inputs.find(input => input.alias === 'groupConfig').type, /NeuOptionGroupConfig</);
+    const menu = await lookup('menu', 'NeuMenuComponent');
+    assert.doesNotMatch(JSON.stringify([menu, listbox]), /\w+\$\d+/);
+    assert.match((await lookup('option-api', 'NeuOptionLazyRequest')).declaration, /requestId/);
+    const drag = await lookup('drag-drop', 'NeuDraggableDirective');
+    assert.ok(drag.inputs.some(input => input.alias === 'neuDragKeyboard'));
+    assert.ok(drag.outputs.some(output => output.alias === 'dragMove'));
     assert.ok(api.contract.outputs.some(item => item.alias === 'neuClick'));
     const dialog = await call(client, 'get_api', { library: 'web', version: WEB_VERSION, entrypoint: '@neural-ui/core/modal', symbol: 'NeuDialogComponent' });
     assert.ok(dialog.contract.inputs.some(item => item.alias === 'closeLabel'));
