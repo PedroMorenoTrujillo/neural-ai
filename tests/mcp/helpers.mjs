@@ -1,4 +1,4 @@
-import { WEB_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from '../../scripts/release-state.mjs';
+import { WEB_VERSION, REACT_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from '../../scripts/release-state.mjs';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -28,7 +28,7 @@ export async function connect(path = cli, options = {}) {
 export async function call(client, name, args) {
   const response = await client.callTool({ name, arguments: args });
   assert.equal(response.isError, undefined, JSON.stringify(response.content));
-  const versions = { web: WEB_VERSION, native: NATIVE_VERSION, 'charts-native': CHARTS_VERSION };
+  const versions = { web: WEB_VERSION, react: REACT_VERSION, native: NATIVE_VERSION, 'charts-native': CHARTS_VERSION };
   assert.equal(response.structuredContent.version, args?.version ?? versions[args?.library ?? 'web']);
   assert.deepEqual(JSON.parse(response.content[0].text), response.structuredContent);
   return response.structuredContent.data;
@@ -140,4 +140,26 @@ export async function assertBatchConsumer(client, version) {
   assert.equal(report.compilationChecked, false);
   assert.deepEqual(report.summary, { total: 2, valid: 1, invalid: 1, notAnalyzed: 0 });
   assert.match(report.files[1].errors.join(), /Unknown public export/);
+}
+
+export async function assertReact(client) {
+  const request = (tool, args) => call(client, tool, { library: 'react', version: REACT_VERSION, ...args });
+  const result = await request('list_components', { query: 'Button' });
+  assert.ok(result.items.some(x => x.name === 'Button' && x.entrypoint === '@neural-ui/react/button'));
+  const api = await request('get_api', { entrypoint: '@neural-ui/react', symbol: 'Dialog' });
+  assert.ok(api.contract.variants[0].props.some(p => p.required && p.name === 'onOpenChange'));
+  const search = await request('search_documentation', { query: 'Dialog' });
+  assert.ok(search.results.some(x => x.uri.startsWith('neural-ui-react://')));
+  const files = [];
+  for (const id of ['forms','overlays','table','theme']) {
+    const example = await request('get_example', { id });
+    assert.ok(example.text.includes('@neural-ui/react'));
+    files.push({ filename: id + '.tsx', source: example.text });
+  }
+  const batch = await request('validate_usage_batch', { files });
+  assert.equal(batch.valid, true, JSON.stringify(batch.files));
+  const invalid = await request('validate_usage', { source: "import { Input as Field } from '@neural-ui/react/input'; const x = <Field typo />;" });
+  assert.equal(invalid.valid, false);
+  assert.ok(invalid.errors.some(e => e.includes('typo')));
+  assert.ok(invalid.errors.some(e => e.includes('label')));
 }

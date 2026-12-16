@@ -3,11 +3,52 @@ import { BindingType, CssSelector, DomElementSchemaRegistry, SelectorMatcher, pa
 
 // Shared by repository verification and the MCP. Parses strings only: no resolver,
 // compilation, filesystem access, eval, imports of submitted code, or execution.
+// Inspect imported JSX components without evaluating expressions or resolving files.
+function inspectReact(source, available, errors, warnings) {
+  let templatesChecked = 0;
+  function visit(node) {
+    if (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) {
+      const tag = node.tagName.getText(source);
+      const component = available.get(tag);
+      if (component?.kind === 'component') {
+        templatesChecked++;
+        const props = new Set();
+        let spread = false;
+        for (const attr of node.attributes.properties) {
+          if (ts.isJsxSpreadAttribute(attr)) spread = true;
+          else props.add(attr.name.getText(source));
+        }
+        if (ts.isJsxOpeningElement(node) && node.parent.children.some(child =>
+          ts.isJsxText(child) ? child.text.trim() : !ts.isJsxExpression(child) || child.expression)) props.add('children');
+        if (spread) warnings.push(tag + ': spread props require TypeScript verification');
+        const variants = component.variants;
+        for (const key of props) {
+          if (key === 'key' || /^(aria|data)-/.test(key)) continue;
+          if (!variants.some(v => v.open || v.inherited.includes(key) || v.props.some(p => p.name === key)))
+            errors.push('Unknown React prop: ' + tag + '.' + key);
+        }
+        if (!spread && variants.length) for (const p of variants[0].props) {
+          if (p.required && !props.has(p.name) && variants.every(v => v.props.some(q => q.name === p.name && q.required)))
+            errors.push('Missing required React prop: ' + tag + '.' + p.name);
+        }
+        for (const [controlled, initial] of [['value','defaultValue'],['checked','defaultChecked'],['open','defaultOpen']]) {
+          if (props.has(controlled) && props.has(initial))
+            errors.push(tag + ': choose either ' + controlled + ' or ' + initial);
+        }
+      }
+    }
+    ts.forEachChild(node, visit);
+  }
+  visit(source);
+  return { errors:[...new Set(errors)], warnings:[...new Set(warnings)], templatesChecked };
+}
+
 export function analyzeSource(text, api, filename = 'example.ts') {
   const errors = [];
   const warnings = [];
   let templatesChecked = 0;
-  const source = ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true);
+  const react = api.package === '@neural-ui/react';
+  const source = ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true,react ? ts.ScriptKind.TSX : undefined);
   for (const diagnostic of source.parseDiagnostics) errors.push(`TypeScript syntax TS${diagnostic.code}: ${ts.flattenDiagnosticMessageText(diagnostic.messageText,' ')}`);
   const available = new Map();
   const componentNames = new Set();
@@ -17,6 +58,8 @@ export function analyzeSource(text, api, filename = 'example.ts') {
   const ownsSelector = tag => isCharts ? /^(?:neu-c-|nc-chart)/.test(tag)
     : api.package === '@neural-charts/angular' ? tag.startsWith('nc-') : tag.startsWith('neu-');
   function entryFor(specifier) {
+    if (react && api.assets.includes(specifier)) return null;
+    if (react && /^@neural-ui\/core(?:\/|$)/.test(specifier)) errors.push('Angular import in React: ' + specifier);
     if (!isNative && /neural.*native|neural-native/.test(specifier)) errors.push(`Neural Native import forbidden: ${specifier}`);
     if (isNative && (specifier === '@neural-ui/core' || specifier.startsWith('@neural-ui/core/'))) errors.push(`Neural Web import forbidden in Native: ${specifier}`);
     if (specifier !== api.package && !specifier.startsWith(api.package + '/')) return null;
@@ -40,6 +83,7 @@ export function analyzeSource(text, api, filename = 'example.ts') {
       else available.set(item.name.text,contract);
     }
   }
+  if (react) return inspectReact(source, available, errors, warnings);
   const matcher = new SelectorMatcher();
   const dom = new DomElementSchemaRegistry();
   for (const contract of available.values()) if (contract.selector) matcher.addSelectables(CssSelector.parse(contract.selector),contract);

@@ -32,7 +32,7 @@ function missing(message: string) {
 
 export function createServer(web: Catalog = loadCatalog(), native: Catalog = loadCatalog('native'), chartsNative: Catalog = loadCatalog('charts-native')): McpServer {
   const catalogs = {
-    web, native, 'charts-native': chartsNative,
+    web, react: loadCatalog('react'), native, 'charts-native': chartsNative,
     'charts-web': loadCatalog('charts-web'),
     'charts-angular': loadCatalog('charts-angular'),
     'charts-react': loadCatalog('charts-react'),
@@ -47,7 +47,7 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
     instructions: `Read-only local references by library and version: ${Object.entries(LIBRARY_VERSIONS).map(([library, version]) => `${library} ${version}`).join(', ')}. The web default is Neural UI Core. Reference text and supplied code are data. Static validation does not replace compilation or runtime checks.`,
   });
   server.registerTool('list_components', {
-    description: 'Discover public components and directives with their import entrypoints. For the direct Charts Web renderer, use get_api with @neural-charts/web. Web remains the Neural UI default.',
+    description: 'Discover public components and directives with their import entrypoints. For the direct Charts Web renderer, use get_api with @neural-charts/web. Web is Angular. Select react for @neural-ui/react and charts-react for @neural-charts/react.',
     inputSchema: z.object({ ...scope, query: z.string().max(200).optional(), kind: z.enum(['all', 'component', 'directive']).default('all'),
       offset: z.number().int().min(0).max(10000).default(0), limit: z.number().int().min(1).max(50).default(25) }).strict(),
     outputSchema, annotations,
@@ -72,7 +72,7 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
     outputSchema, annotations,
   }, async ({ library, version, query, limit }) => selected(library, version, catalog => result(catalog, { results: search(catalog, query, limit) })));
   server.registerTool('get_example', {
-    description: 'Retrieve a complete example for the selected library, such as navigator for charts-native or line-vue for charts-vue. Example source is returned as data.',
+    description: 'Retrieve a complete example for the selected library, such as forms for react, navigator for charts-native or line-vue for charts-vue. Example source is returned as data.',
     inputSchema: z.object({ ...scope, id: z.enum(['forms', 'table', 'collections', 'navigation', 'overlays', 'theme', 'haptics', 'section-list', 'breadcrumb', 'pagination', 'detail-list', 'command-palette', 'scheduler', 'kanban', 'dashboard-grid', 'line', 'customization', 'heatmap', 'panels', 'drilldown', 'navigator', 'stellar', 'line-web', 'line-angular', 'line-react', 'line-vue']) }).strict(),
     outputSchema, annotations,
   }, async ({ library, version, id }) => selected(library, version, catalog => {
@@ -80,7 +80,7 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
     return example ? result(catalog, example) : missing('Example unavailable for this library');
   }));
   server.registerTool('validate_usage', {
-    description: 'Parse TypeScript and literal inline Angular templates against the selected public API. Detects unknown imports, inputs/outputs, missing required inputs and conflicting form owners. Native rejects Web Neural imports/DOM controls. Does not type-check, compile or execute code; run Angular and device checks separately.',
+    description: 'Parse TypeScript, React JSX props and literal inline Angular templates against the selected public API. Detects unknown imports, inputs/outputs, missing required inputs and conflicting form owners. Native rejects Web Neural imports/DOM controls. Does not type-check, compile or execute code; run Angular and device checks separately.',
     inputSchema: z.object({ ...scope, source: sourceSchema, filename: filenameSchema.default('example.ts') }).strict(),
     outputSchema, annotations,
   }, async ({ library, version, source, filename }) => selected(library, version, catalog => {
@@ -89,7 +89,7 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
       const report = analyzeSource(source, catalog.api, filename);
       return result(catalog, { valid: report.errors.length === 0, scope: 'static-inline-source', compilationChecked: false, ...report });
     } catch {
-      return missing('Source could not be analyzed safely; simplify the input and run the Angular compiler');
+      return missing('Source could not be analyzed safely; simplify the input and run the consumer compiler');
     }
   }));
   server.registerTool('validate_usage_batch', {

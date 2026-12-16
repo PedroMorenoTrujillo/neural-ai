@@ -6,49 +6,13 @@
   "updates": {
     "web": {
       "package": "@neural-ui/core",
-      "from": "2.5.1",
-      "to": "2.5.2",
-      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/49557015521",
+      "from": "2.5.2",
+      "to": "2.5.4",
+      "publication": "https://github.com/PedroMorenoTrujillo/neural-ui-workspace/actions/runs/49833530073",
       "api": {
         "added": [],
         "breaking": [
-          "Changed inputs @neural-ui/core/autocomplete#NeuAutocompleteComponent.groupConfig",
-          "Changed inputs @neural-ui/core/autocomplete#NeuAutocompleteComponent.optionLabel",
-          "Changed inputs @neural-ui/core/autocomplete#NeuAutocompleteComponent.optionValue",
-          "Changed inputs @neural-ui/core/autocomplete#NeuAutocompleteComponent.optionDisabled",
-          "Changed inputs @neural-ui/core/cascade-select#NeuCascadeSelectComponent.optionLabel",
-          "Changed inputs @neural-ui/core/cascade-select#NeuCascadeSelectComponent.optionDisabled",
-          "Changed inputs @neural-ui/core/cascade-select#NeuCascadeSelectComponent.optionChildren",
-          "Changed declaration @neural-ui/core/date-input#emptyDateValue",
-          "Changed inputs @neural-ui/core/listbox#NeuListboxComponent.groupConfig",
-          "Changed inputs @neural-ui/core/listbox#NeuListboxComponent.filterConfig",
-          "Changed inputs @neural-ui/core/listbox#NeuListboxComponent.optionLabel",
-          "Changed inputs @neural-ui/core/listbox#NeuListboxComponent.optionDisabled",
-          "Changed inputs @neural-ui/core/listbox#NeuListboxFilterDirective.neuListboxFilter",
-          "Changed declaration @neural-ui/core/listbox#NeuListboxFilterEvent",
-          "Changed declaration @neural-ui/core/listbox#NeuListboxItemContext",
-          "Changed inputs @neural-ui/core/menu#NeuMenubarComponent.items",
-          "Changed outputs @neural-ui/core/menu#NeuMenubarComponent.itemClick",
-          "Changed inputs @neural-ui/core/menu#NeuMenuButtonComponent.items",
-          "Changed outputs @neural-ui/core/menu#NeuMenuButtonComponent.itemClick",
-          "Changed inputs @neural-ui/core/menu#NeuMenuComponent.itemTemplate",
-          "Changed inputs @neural-ui/core/menu#NeuMenuComponent.items",
-          "Changed outputs @neural-ui/core/menu#NeuMenuComponent.itemClick",
-          "Changed members @neural-ui/core/menu#NeuMenuComponent.undefined",
-          "Changed inputs @neural-ui/core/pick-list#NeuOrderListComponent.optionLabel",
-          "Changed inputs @neural-ui/core/pick-list#NeuOrderListComponent.optionValue",
-          "Changed inputs @neural-ui/core/pick-list#NeuOrderListComponent.optionDisabled",
-          "Changed inputs @neural-ui/core/pick-list#NeuPickListComponent.optionLabel",
-          "Changed inputs @neural-ui/core/pick-list#NeuPickListComponent.optionValue",
-          "Changed inputs @neural-ui/core/pick-list#NeuPickListComponent.optionDisabled",
-          "Changed inputs @neural-ui/core/select#NeuSelectComponent.optionLabel",
-          "Changed inputs @neural-ui/core/select#NeuSelectComponent.optionDisabled",
-          "Changed inputs @neural-ui/core/toggle-button-group#NeuToggleButtonGroupComponent.optionLabel",
-          "Changed inputs @neural-ui/core/toggle-button-group#NeuToggleButtonGroupComponent.optionDisabled",
-          "Changed inputs @neural-ui/core/tree-select#NeuTreeSelectComponent.optionLabel",
-          "Changed inputs @neural-ui/core/tree-select#NeuTreeSelectComponent.optionValue",
-          "Changed inputs @neural-ui/core/tree-select#NeuTreeSelectComponent.optionDisabled",
-          "Changed inputs @neural-ui/core/tree-select#NeuTreeSelectComponent.optionChildren"
+          "Changed declaration @neural-ui/core/tree#proposeTreeSelection"
         ]
       }
     }
