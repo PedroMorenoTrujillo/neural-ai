@@ -46,6 +46,8 @@ jobs:
         if: steps.previous.outputs.match != 'pass'
       - run: npm run verify:native
         if: steps.previous.outputs.match != 'pass'
+      - run: npm run verify:react
+        if: steps.previous.outputs.match != 'pass'
       - run: npm run verify:charts-web
         if: steps.previous.outputs.match != 'pass'
       - run: npm run verify:mcp
@@ -71,6 +73,7 @@ jobs:
       - run: npm run check:links
       - run: npm run check:sources
       - run: node scripts/package.mjs
+      - run: npm run package:react
       - run: npm run package:native
       - run: npm run package:charts-native
       - run: npm run package:charts-web
@@ -85,6 +88,7 @@ jobs:
           path: |
             dist/neural-ui-*.tar.gz
             dist/SHA256SUMS
+            dist/react-skill/
             dist/native-skill/
             dist/charts-native-skill/
             dist/charts-web-skill/

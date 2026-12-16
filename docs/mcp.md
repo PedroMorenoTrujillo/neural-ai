@@ -1,8 +1,8 @@
 # MCP local de Neural Web y Native
 
-## Versión actual 0.6.13
+## Versión actual 0.7.0
 
-Usa `npx --yes neural-ui-mcp@0.6.13`. Los catálogos corresponden a Neural UI Core 2.5.2, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.1, Charts Angular 1.2.0 y Charts React y Vue 1.1.0. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
+Usa `npx --yes neural-ui-mcp@0.7.0`. Los catálogos corresponden a Neural UI Core 2.5.4, Neural UI React 1.0.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.1, Charts Angular 1.2.0 y Charts React y Vue 1.1.0. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
 
 En Web, `get_api` devuelve todas las sobrecargas de `emptyDateValue` en la misma declaración. Consulta `@neural-ui/core/date-input` con ese símbolo para elegir el valor inicial de cada modo. Las firmas de selección y menús usan los nombres públicos de los tipos.
 

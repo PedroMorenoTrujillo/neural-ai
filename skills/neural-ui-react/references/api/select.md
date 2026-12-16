@@ -1,0 +1,132 @@
+# Select · React 1.0.0
+
+`import { Select } from "@neural-ui/react/select";`
+
+## Select · variant 1
+
+- `open` — `boolean | undefined`
+- `defaultOpen` — `boolean | undefined`
+- `onOpenChange` — `((open: boolean) => void) | undefined`
+- `filterValue` — `string | undefined`
+- `defaultFilterValue` — `string | undefined`
+- `onFilterChange` — `((filter: string) => void) | undefined`
+- `resetFilterOnHide` — `boolean | undefined`
+- `autoFocusFilter` — `boolean | undefined`
+- `autoOptionFocus` — `boolean | undefined`
+- `focusOnHover` — `boolean | undefined`
+- `selectOnFocus` — `boolean | undefined`
+- `checkmark` — `boolean | undefined`
+- `showChips` — `boolean | undefined`
+- `autoComplete` — `string | undefined`
+- `autoFocus` — `boolean | undefined`
+- `tabIndex` — `number | undefined`
+- `aria-label` — `string | undefined`
+- `aria-describedby` — `string | undefined`
+- `aria-labelledby` — `string | undefined`
+- `aria-invalid` — `boolean | undefined`
+- `filterLabel` — `string | undefined`
+- `clearAllLabel` — `string | undefined`
+- `noResultsLabel` — `string | undefined`
+- `scrollHeight` — `string | undefined`
+- `virtualScrollItemSize` — `number | undefined`
+- `virtualScrollVisibleItems` — `number | undefined`
+- `virtualScrollBuffer` — `number | undefined`
+- `dataFirst` — `number | undefined`
+- `totalItems` — `number | undefined`
+- `onLoadMore` — `(() => void) | undefined`
+- `label` (required) — `string`
+- `options` (required) — `readonly Option[]`
+- `staticLabel` — `boolean | undefined`
+- `placeholder` — `string | undefined`
+- `name` — `string | undefined`
+- `id` — `string | undefined`
+- `disabled` — `boolean | undefined`
+- `required` — `boolean | undefined`
+- `readOnly` — `boolean | undefined`
+- `hint` — `string | undefined`
+- `error` — `string | undefined`
+- `className` — `string | undefined`
+- `size` — `"sm" | "md" | "lg" | undefined`
+- `variant` — `"outline" | "solid" | undefined`
+- `fluid` — `boolean | undefined`
+- `slots` — `{ option?: (option: Option, selected: boolean) => React.ReactNode; group?: (name: string) => React.ReactNode; filter?: React.ReactNode; empty?: React.ReactNode; noResults?: React.ReactNode; loader?: React.ReactNode; clearIcon?: React.ReactNode; dropdownIcon?: React.ReactNode; loadingIcon?: React.ReactNode; selected?: (option: Option) => React.ReactNode; filterIcon?: React.ReactNode; } | undefined`
+- `header` — `import("react").ReactNode`
+- `footer` — `import("react").ReactNode`
+- `clearable` — `boolean | undefined`
+- `clearLabel` — `string | undefined`
+- `searchable` — `boolean | undefined`
+- `searchPlaceholder` — `string | undefined`
+- `emptyLabel` — `string | undefined`
+- `loading` — `boolean | undefined`
+- `loadingLabel` — `string | undefined`
+- `virtualScroll` — `boolean | undefined`
+- `value` — `string | undefined`
+- `defaultValue` — `string | undefined`
+- `onValueChange` — `((value: string) => void) | undefined`
+- `multiple` — `false | undefined`
+
+## Select · variant 2
+
+- `open` — `boolean | undefined`
+- `defaultOpen` — `boolean | undefined`
+- `onOpenChange` — `((open: boolean) => void) | undefined`
+- `filterValue` — `string | undefined`
+- `defaultFilterValue` — `string | undefined`
+- `onFilterChange` — `((filter: string) => void) | undefined`
+- `resetFilterOnHide` — `boolean | undefined`
+- `autoFocusFilter` — `boolean | undefined`
+- `autoOptionFocus` — `boolean | undefined`
+- `focusOnHover` — `boolean | undefined`
+- `selectOnFocus` — `boolean | undefined`
+- `checkmark` — `boolean | undefined`
+- `showChips` — `boolean | undefined`
+- `autoComplete` — `string | undefined`
+- `autoFocus` — `boolean | undefined`
+- `tabIndex` — `number | undefined`
+- `aria-label` — `string | undefined`
+- `aria-describedby` — `string | undefined`
+- `aria-labelledby` — `string | undefined`
+- `aria-invalid` — `boolean | undefined`
+- `filterLabel` — `string | undefined`
+- `clearAllLabel` — `string | undefined`
+- `noResultsLabel` — `string | undefined`
+- `scrollHeight` — `string | undefined`
+- `virtualScrollItemSize` — `number | undefined`
+- `virtualScrollVisibleItems` — `number | undefined`
+- `virtualScrollBuffer` — `number | undefined`
+- `dataFirst` — `number | undefined`
+- `totalItems` — `number | undefined`
+- `onLoadMore` — `(() => void) | undefined`
+- `label` (required) — `string`
+- `options` (required) — `readonly Option[]`
+- `staticLabel` — `boolean | undefined`
+- `placeholder` — `string | undefined`
+- `name` — `string | undefined`
+- `id` — `string | undefined`
+- `disabled` — `boolean | undefined`
+- `required` — `boolean | undefined`
+- `readOnly` — `boolean | undefined`
+- `hint` — `string | undefined`
+- `error` — `string | undefined`
+- `className` — `string | undefined`
+- `size` — `"sm" | "md" | "lg" | undefined`
+- `variant` — `"outline" | "solid" | undefined`
+- `fluid` — `boolean | undefined`
+- `slots` — `{ option?: (option: Option, selected: boolean) => React.ReactNode; group?: (name: string) => React.ReactNode; filter?: React.ReactNode; empty?: React.ReactNode; noResults?: React.ReactNode; loader?: React.ReactNode; clearIcon?: React.ReactNode; dropdownIcon?: React.ReactNode; loadingIcon?: React.ReactNode; selected?: (option: Option) => React.ReactNode; filterIcon?: React.ReactNode; } | undefined`
+- `header` — `import("react").ReactNode`
+- `footer` — `import("react").ReactNode`
+- `clearable` — `boolean | undefined`
+- `clearLabel` — `string | undefined`
+- `searchable` — `boolean | undefined`
+- `searchPlaceholder` — `string | undefined`
+- `emptyLabel` — `string | undefined`
+- `loading` — `boolean | undefined`
+- `loadingLabel` — `string | undefined`
+- `virtualScroll` — `boolean | undefined`
+- `value` — `readonly string[] | undefined`
+- `defaultValue` — `readonly string[] | undefined`
+- `onValueChange` — `((value: readonly string[]) => void) | undefined`
+- `multiple` (required) — `true`
+- `toggleAll` — `boolean | undefined`
+- `toggleAllLabel` — `string | undefined`
+- `removeLabel` — `((option: Option) => string) | undefined`

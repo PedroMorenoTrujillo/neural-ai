@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/core",
-  "version": "2.5.2",
+  "version": "2.5.4",
   "entrypoints": {
     "@neural-ui/core": {
       "types": "./types/neural-ui-core.d.ts",
@@ -14057,7 +14057,7 @@
     },
     "@neural-ui/core/timeline-grid": {
       "types": "./types/neural-ui-core-timeline-grid.d.ts",
-      "sha256": "1a81067d1b5be61bc58bbee8800459da6cb3b753ad20c941caba81db3f39bb67",
+      "sha256": "59f4137fbcfda78100a0f148849ccf48ab12d69d5dbad270750b717a92cdcc66",
       "symbols": [
         {
           "name": "NeuTimelineGridColumn",
@@ -14589,7 +14589,7 @@
     },
     "@neural-ui/core/tree": {
       "types": "./types/neural-ui-core-tree.d.ts",
-      "sha256": "881cac348220b4c0cb0dc14755e55fe2d4bf3bc8296414887dd5ca33bdf4f4fa",
+      "sha256": "d37f83fd7524d5640c8d696a90671c18863448cc755cdc6fe12c5d2a53d0b08b",
       "symbols": [
         {
           "name": "buildTreeModel",
@@ -14829,7 +14829,7 @@
         {
           "name": "proposeTreeSelection",
           "kind": "FunctionDeclaration",
-          "declaration": "declare function proposeTreeSelection<T, K extends NeuTreeKey>(model: TreeModel<T, K>, selection: NeuTreeSelection<K>, key: K, source: NeuTreeInteractionSource): NeuTreeSelectionChange<K> | null;"
+          "declaration": "declare function proposeTreeSelection<T, K extends NeuTreeKey>(model: TreeModel<T, K>, selection: NeuTreeSelection<K>, key: K, source: NeuTreeInteractionSource, appliedStates?: ReadonlyMap<unknown, TreeCheckboxState>): NeuTreeSelectionChange<K> | null;"
         },
         {
           "name": "TreeCheckboxState",

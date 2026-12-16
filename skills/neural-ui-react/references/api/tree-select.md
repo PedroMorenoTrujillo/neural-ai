@@ -1,0 +1,73 @@
+# TreeSelect · React 1.0.0
+
+`import { TreeSelect } from "@neural-ui/react/tree-select";`
+
+## TreeSelect
+
+- `footer` — `import("react").ReactNode`
+- `header` — `import("react").ReactNode`
+- `label` (required) — `string`
+- `value` — `string | undefined`
+- `defaultValue` — `string | undefined`
+- `size` — `"sm" | "md" | "lg" | undefined`
+- `autoComplete` — `string | undefined`
+- `disabled` — `boolean | undefined`
+- `name` — `string | undefined`
+- `placeholder` — `string | undefined`
+- `readOnly` — `boolean | undefined`
+- `required` — `boolean | undefined`
+- `autoFocus` — `boolean | undefined`
+- `className` — `string | undefined`
+- `id` — `string | undefined`
+- `tabIndex` — `number | undefined`
+- `aria-describedby` — `string | undefined`
+- `aria-invalid` — `boolean | undefined`
+- `aria-label` — `string | undefined`
+- `aria-labelledby` — `string | undefined`
+- `open` — `boolean | undefined`
+- `onOpenChange` — `((open: boolean) => void) | undefined`
+- `onValueChange` — `((value: string) => void) | undefined`
+- `emptyLabel` — `string | undefined`
+- `variant` — `"outline" | "solid" | undefined`
+- `staticLabel` — `boolean | undefined`
+- `hint` — `string | undefined`
+- `error` — `string | undefined`
+- `defaultOpen` — `boolean | undefined`
+- `filterValue` — `string | undefined`
+- `defaultFilterValue` — `string | undefined`
+- `onFilterChange` — `((filter: string) => void) | undefined`
+- `resetFilterOnHide` — `boolean | undefined`
+- `autoFocusFilter` — `boolean | undefined`
+- `autoOptionFocus` — `boolean | undefined`
+- `focusOnHover` — `boolean | undefined`
+- `selectOnFocus` — `boolean | undefined`
+- `checkmark` — `boolean | undefined`
+- `showChips` — `boolean | undefined`
+- `filterLabel` — `string | undefined`
+- `clearAllLabel` — `string | undefined`
+- `noResultsLabel` — `string | undefined`
+- `scrollHeight` — `string | undefined`
+- `virtualScrollItemSize` — `number | undefined`
+- `virtualScrollVisibleItems` — `number | undefined`
+- `virtualScrollBuffer` — `number | undefined`
+- `dataFirst` — `number | undefined`
+- `totalItems` — `number | undefined`
+- `onLoadMore` — `(() => void) | undefined`
+- `fluid` — `boolean | undefined`
+- `clearable` — `boolean | undefined`
+- `clearLabel` — `string | undefined`
+- `searchable` — `boolean | undefined`
+- `searchPlaceholder` — `string | undefined`
+- `loading` — `boolean | undefined`
+- `loadingLabel` — `string | undefined`
+- `virtualScroll` — `boolean | undefined`
+- `nodes` (required) — `readonly Branch[]`
+- `slots` — `{ option?: (node: Branch) => React.ReactNode; selected?: (node: Branch) => React.ReactNode; empty?: React.ReactNode; } | undefined`
+- `multiple` — `boolean | undefined`
+- `propagateSelection` — `boolean | undefined`
+- `selectedKeys` — `readonly string[] | undefined`
+- `defaultSelectedKeys` — `readonly string[] | undefined`
+- `onSelectedKeysChange` — `((values: readonly string[]) => void) | undefined`
+- `expandedKeys` — `readonly string[] | undefined`
+- `defaultExpandedKeys` — `readonly string[] | undefined`
+- `onExpandedKeysChange` — `((keys: readonly string[]) => void) | undefined`

@@ -1,6 +1,6 @@
 {
   "name": "neural-ai",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "private": true,
   "description": "Official Neural UI v2 agent skill and reproducible public API verification",
   "license": "MIT",
@@ -41,7 +41,9 @@
     "release:prepare": "npm run verify && npm run check:links && npm run check:sources && node scripts/package.mjs",
     "verify": "npm run api:check && npm run validate && npm test && npm run build:examples && npm run test:integration",
     "sync:upstream": "node scripts/sync-upstream.mjs",
-    "verify:release-policy": "node --test tests/upstream-release-policy.test.mjs tests/release-authorization.test.mjs"
+    "verify:release-policy": "node --test tests/upstream-release-policy.test.mjs tests/release-authorization.test.mjs",
+    "package:react": "node scripts/package.mjs --react",
+    "verify:react": "node scripts/react-api.mjs --check && tsc -p tests/react && node tests/react/browser.mjs"
   },
   "devDependencies": {
     "@angular-devkit/schematics": "22.2.2",
@@ -58,8 +60,9 @@
     "@angular/router": "22.2.2",
     "@angular/ssr": "22.2.2",
     "@modelcontextprotocol/client": "2.3.1",
-    "@neural-ui/core": "2.5.2",
+    "@neural-ui/core": "2.5.4",
     "@neural-ui/native": "0.1.0-beta.24",
+    "@neural-ui/react": "1.0.0",
     "@ng-native/components": "0.34.0",
     "@ng-native/device": "0.34.0",
     "@ng-native/fabric": "0.34.0",
@@ -70,7 +73,11 @@
     "@schematics/angular": "22.2.2",
     "@types/express": "5.0.5",
     "@types/node": "22.19.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "express": "5.1.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "typescript": "6.0.3",
     "yaml": "2.8.1"
   }

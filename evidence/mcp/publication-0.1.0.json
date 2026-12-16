@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-10-27T13:25:09.386Z",
+  "verifiedAt": "2026-12-16T16:28:37.892Z",
   "package": "neural-ui-mcp",
   "version": "0.1.0",
   "url": "https://www.npmjs.com/package/neural-ui-mcp",
@@ -14,6 +14,7 @@
   "officialSdkClient": "2.3.1",
   "protocol": "2026-07-28",
   "allFiveTools": true,
+  "batchUsage": false,
   "resources": true,
   "stderrEmpty": true,
   "publishedToNpm": true,

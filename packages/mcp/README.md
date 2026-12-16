@@ -2,7 +2,7 @@
 
 [Español](#instalar-desde-npm) · [English](#english)
 
-Servidor MCP local, de solo lectura, para Neural UI, Neural Native y Neural Charts. La versión **0.6.13** incluye Neural Native 0.1.0-beta.24 y el catálogo de Charts Native 0.1.0-beta.26, con la familia Stellar. El catálogo Web de Neural UI usa Core 2.5.2. Los catálogos Native y Charts Native usan Angular Native 0.34.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
+Servidor MCP local, de solo lectura, para Neural UI Angular y React, Neural Native y Neural Charts. La versión **0.7.0** incluye Neural Native 0.1.0-beta.24 y el catálogo de Charts Native 0.1.0-beta.26, con la familia Stellar. El catálogo Web de Neural UI usa Core 2.5.4. Los catálogos Native y Charts Native usan Angular Native 0.34.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
 
 El servidor funciona sin backend ni conexión de red durante la ejecución. La descarga de dependencias sí usa npm. El cliente de IA que elijas mantiene sus propias condiciones de uso.
 
@@ -11,10 +11,10 @@ El servidor funciona sin backend ni conexión de red durante la ejecución. La d
 Puedes iniciar el servidor desde npm con este comando.
 
 ```sh
-npx --yes neural-ui-mcp@0.6.13
+npx --yes neural-ui-mcp@0.7.0
 ```
 
-El proceso espera mensajes MCP en stdin. Para instalarlo como dependencia de tu proyecto usa `npm install --save-dev --save-exact neural-ui-mcp@0.6.13`. La instalación, el binario y el arranque con npx se comprueban con un cliente MCP real. [Publicaciones y artefactos verificados](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
+El proceso espera mensajes MCP en stdin. Para instalarlo como dependencia de tu proyecto usa `npm install --save-dev --save-exact neural-ui-mcp@0.7.0`. La instalación, el binario y el arranque con npx se comprueban con un cliente MCP real. [Publicaciones y artefactos verificados](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
 
 ## Instalar el tarball verificado
 
@@ -24,7 +24,7 @@ Desde una copia del repositorio [Neural AI](https://github.com/PedroMorenoTrujil
 npm ci
 npm ci --prefix packages/mcp
 npm run verify:mcp
-npm install --prefix /ruta/absoluta/neural-mcp-local ./dist/mcp/neural-ui-mcp-0.6.13.tgz
+npm install --prefix /ruta/absoluta/neural-mcp-local ./dist/mcp/neural-ui-mcp-0.7.0.tgz
 ```
 
 El último comando instala el paquete local preparado por las pruebas. Comprueba su SHA-256 con `dist/mcp/SHA256SUMS`. También puedes ejecutar directamente `node /ruta/absoluta/neural-ai/packages/mcp/dist/cli.js` después de compilarlo. El proceso espera a un cliente en stdin.
@@ -36,8 +36,8 @@ Usa un Node compatible disponible para el cliente.
 Para usar directamente la versión publicada:
 
 ```sh
-codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.6.13
-claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.6.13
+codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.7.0
+claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.7.0
 ```
 
 Para una instalación local del tarball:
@@ -85,7 +85,8 @@ En cada llamada, `version` es opcional y debe coincidir con el catálogo selecci
 
 | `library` | Paquete | Versión |
 | --- | --- | --- |
-| `web` | `@neural-ui/core` | 2.5.2 |
+| `web` | `@neural-ui/core` | 2.5.4 |
+| `react` | `@neural-ui/react` | 1.0.0 |
 | `native` | `@neural-ui/native` | 0.1.0-beta.24 |
 | `charts-native` | `@neural-charts/native` | 0.1.0-beta.26 |
 | `charts-web` | `@neural-charts/web` | 1.5.1 |
@@ -112,7 +113,7 @@ Native usa el espacio separado `neural-native://docs/references/forms` y `neural
 Usa `validate_usage_batch` para comprobar entre 1 y 16 fuentes de una misma biblioteca y versión. Envía el código como texto; este servidor no abre archivos. `filename` es un nombre base terminado en `.ts` o `.tsx`, no una ruta. Límite: 64 KiB UTF-8 por fuente y 256 KiB por lote.
 
 ```json
-{"library":"web","version":"2.5.2","files":[{"filename":"save.ts","source":"import { NeuButtonComponent } from '@neural-ui/core/button';"},{"filename":"other.ts","source":"import { NeuGone } from '@neural-ui/core/button';"}]}
+{"library":"web","version":"2.5.4","files":[{"filename":"save.ts","source":"import { NeuButtonComponent } from '@neural-ui/core/button';"},{"filename":"other.ts","source":"import { NeuGone } from '@neural-ui/core/button';"}]}
 ```
 
 El resultado incluye los totales y el estado de cada archivo (`valid`, `invalid` o `not-analyzed`). Se devuelven hasta cinco errores y cinco avisos por archivo, acotados a 240 caracteres cada uno, junto al recuento completo. Usa `validate_usage` para ver el detalle de un archivo. Como en la validación individual, esto no comprueba la compilación ni sustituye las pruebas.
@@ -131,6 +132,7 @@ La skill está en `skills/neural-charts-native` dentro del [repositorio de Neura
 
 - `charts-web` documenta el renderer directo. Consulta `createChart` con `get_api` en `@neural-charts/web` o abre el ejemplo `line-web`.
 - `charts-angular` documenta componentes como `NeuralChart` y sus bindings. El ejemplo `line-angular` muestra una actualización controlada por estado.
+- `react` cubre componentes de interfaz de `@neural-ui/react`. Prueba `get_example` con `forms`, `table`, `overlays` o `theme`. La validación estática de TSX complementa la compilación con TypeScript.
 - `charts-react` documenta `Chart`, `ChartProps` y `ChartHandle`. `line-react` usa la leyenda controlada y `validate_usage` admite un nombre de archivo `.tsx`. Las props y sus tipos se comprueban con el compilador de la aplicación.
 - `charts-vue` documenta `Chart`, `ChartProps` y `ChartHandle`. `line-vue` usa una leyenda controlada en TypeScript. Comprueba los archivos `.vue` con el compilador de la aplicación.
 
@@ -147,18 +149,24 @@ Los tres ejemplos también se distribuyen con la skill Neural Charts Web en [Git
 
 ## English
 
+For UI components use `library: "react"` with `version: "1.0.0"`. Use `charts-react` for charts. For example, call `get_api` with the following arguments.
+
+```json
+{"library":"react","version":"1.0.0","entrypoint":"@neural-ui/react","symbol":"Dialog"}
+```
+
 Neural UI MCP is a local, read-only stdio server for the published Neural UI, Neural Native and Neural Charts APIs. Use Node.js **22.22.3 or later**. Install from npm or let your MCP client launch the pinned package:
 
 ```sh
-npx --yes neural-ui-mcp@0.6.13
-codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.6.13
-claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.6.13
+npx --yes neural-ui-mcp@0.7.0
+codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.7.0
+claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.7.0
 ```
 
 Select the `library` and version listed in the [compatibility table](#herramientas). Use `list_components` for discovery, `get_api` for typed API details and `search_documentation` to find reference sections. Use `get_example` for verified examples, `validate_usage` for individual snippets and `validate_usage_batch` for multiple files.
 
 ```json
-{"library":"web","version":"2.5.2","entrypoint":"@neural-ui/core/button","symbol":"NeuButtonComponent"}
+{"library":"web","version":"2.5.4","entrypoint":"@neural-ui/core/button","symbol":"NeuButtonComponent"}
 ```
 
 The server answers from the packaged catalogues. It runs locally and reads files you pass as request data; an MCP host manages its own model access and data handling. See [the configuration guide](https://developers.openai.com/codex/mcp/), the [catalogue versions](#herramientas), the [batch example](#validar-varios-archivos-en-una-llamada) and the [release archives](https://github.com/PedroMorenoTrujillo/neural-ai/releases).

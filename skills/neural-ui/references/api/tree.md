@@ -1,6 +1,6 @@
 # @neural-ui/core/tree
 
-Verified against @neural-ui/core@2.5.2. Generated; do not edit.
+Verified against @neural-ui/core@2.5.4. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -242,7 +242,7 @@ declare function proposeTreeMove<T, K extends NeuTreeKey>(model: TreeModel<T, K>
 ## proposeTreeSelection
 
 ```typescript
-declare function proposeTreeSelection<T, K extends NeuTreeKey>(model: TreeModel<T, K>, selection: NeuTreeSelection<K>, key: K, source: NeuTreeInteractionSource): NeuTreeSelectionChange<K> | null;
+declare function proposeTreeSelection<T, K extends NeuTreeKey>(model: TreeModel<T, K>, selection: NeuTreeSelection<K>, key: K, source: NeuTreeInteractionSource, appliedStates?: ReadonlyMap<unknown, TreeCheckboxState>): NeuTreeSelectionChange<K> | null;
 ```
 
 ## TreeCheckboxState

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser } from '../tests/mcp/helpers.mjs';
+import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact } from '../tests/mcp/helpers.mjs';
 import { expectedPublishedHash } from './mcp-publication-artifact.mjs';
 import { NATIVE_VERSION } from './release-state.mjs';
 
@@ -64,6 +64,7 @@ try {
     await assertBatchConsumer(connection.client, webVersion);
     await assertChartsNative(connection.client);
     await assertChartsBrowser(connection.client);
+    await assertReact(connection.client);
   }
   assert.equal(connection.stderr(), '');
   await connection.client.close();
@@ -78,6 +79,7 @@ try {
     await assertBatchConsumer(connection.client, webVersion);
     await assertChartsNative(connection.client);
     await assertChartsBrowser(connection.client);
+    await assertReact(connection.client);
   }
   assert.equal(connection.stderr(), '');
   await connection.client.close();
