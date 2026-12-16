@@ -34,11 +34,18 @@ jobs:
         run: |
           node scripts/release-mcp.mjs identity
           git merge-base --is-ancestor HEAD origin/main
+      - name: Look up the verified main commit
+        id: previous
+        if: startsWith(github.ref, 'refs/tags/mcp-v')
+        run: node .github/ci-proof.mjs mcp
       - run: npm ci --no-audit --no-fund
       - run: npm ci --prefix packages/mcp --no-audit --no-fund
       - run: npx playwright install --with-deps chromium
+        if: steps.previous.outputs.match != 'pass'
       - run: npm run verify
+        if: steps.previous.outputs.match != 'pass'
       - run: npm run verify:native
+        if: steps.previous.outputs.match != 'pass'
       - run: npm run verify:mcp
       - name: Pack the verified MCP artifact
         run: node scripts/release-mcp.mjs prepare
