@@ -23,6 +23,7 @@ export interface Catalog {
 export type Library = keyof typeof LIBRARY_VERSIONS;
 const catalogSources = {
   web: { file: '', package: '@neural-ui/core', scheme: 'neural-ui' },
+  vue: { file: 'vue-', package: '@neural-ui/vue', scheme: 'neural-ui-vue' },
   react: { file: 'react-', package: '@neural-ui/react', scheme: 'neural-ui-react' },
   native: { file: 'native-', package: '@neural-ui/native', scheme: 'neural-native' },
   'charts-native': { file: 'charts-native-', package: '@neural-charts/native', scheme: 'neural-charts-native' },
@@ -55,6 +56,9 @@ export function components(catalog: Catalog, query = '', kind = 'all') {
   const needle = query.toLowerCase();
   const entries = Object.entries(catalog.api.entrypoints).filter(([entrypoint]) => catalog.api.package !== '@neural-ui/native' || entrypoint !== catalog.api.package);
   return entries.flatMap(([entrypoint, entry]) => entry.symbols.flatMap(symbol => {
+    if (catalog.api.package === '@neural-ui/vue' && (symbol.kind === 'component' || symbol.kind === 'directive') && (kind === 'all' || kind === symbol.kind)) {
+      return [{entrypoint, name:symbol.name, kind:symbol.kind as 'component' | 'directive', selector:undefined}];
+    }
     if (catalog.api.package === '@neural-ui/react' && entrypoint !== catalog.api.package && symbol.kind === 'component' && kind !== 'directive') {
       return [{ entrypoint, name: symbol.name, kind: 'component' as const, selector: undefined }];
     }

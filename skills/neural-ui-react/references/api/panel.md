@@ -1,4 +1,4 @@
-# Panel · React 1.0.0
+# Panel · React 1.0.3
 
 `import { Panel } from "@neural-ui/react/panel";`
 

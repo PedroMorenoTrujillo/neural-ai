@@ -1,4 +1,4 @@
-# VirtualList · React 1.0.0
+# VirtualList · React 1.0.3
 
 `import { VirtualList } from "@neural-ui/react/virtual-list";`
 

@@ -1,4 +1,4 @@
-# Button · React 1.0.0
+# Button · React 1.0.3
 
 `import { Button } from "@neural-ui/react/button";`
 

@@ -1,4 +1,4 @@
-# Fieldset · React 1.0.0
+# Fieldset · React 1.0.3
 
 `import { Fieldset } from "@neural-ui/react/fieldset";`
 

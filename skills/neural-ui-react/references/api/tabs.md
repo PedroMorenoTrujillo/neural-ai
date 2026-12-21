@@ -1,4 +1,4 @@
-# Tabs · React 1.0.0
+# Tabs · React 1.0.3
 
 `import { Tabs } from "@neural-ui/react/tabs";`
 

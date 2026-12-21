@@ -1,4 +1,4 @@
-# Alert · React 1.0.0
+# Alert · React 1.0.3
 
 `import { Alert } from "@neural-ui/react/alert";`
 

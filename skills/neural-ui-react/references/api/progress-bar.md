@@ -1,4 +1,4 @@
-# ProgressBar · React 1.0.0
+# ProgressBar · React 1.0.3
 
 `import { ProgressBar } from "@neural-ui/react/progress-bar";`
 

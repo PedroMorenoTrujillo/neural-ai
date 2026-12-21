@@ -1,4 +1,4 @@
-# Tag · React 1.0.0
+# Tag · React 1.0.3
 
 `import { Tag } from "@neural-ui/react/tag";`
 

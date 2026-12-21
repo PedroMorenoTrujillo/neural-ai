@@ -1,4 +1,4 @@
-# InputGroup · React 1.0.0
+# InputGroup · React 1.0.3
 
 `import { InputGroup } from "@neural-ui/react/input-group";`
 

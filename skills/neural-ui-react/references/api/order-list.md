@@ -1,4 +1,4 @@
-# OrderList · React 1.0.0
+# OrderList · React 1.0.3
 
 `import { OrderList } from "@neural-ui/react/order-list";`
 

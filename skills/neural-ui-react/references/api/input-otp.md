@@ -1,4 +1,4 @@
-# InputOtp · React 1.0.0
+# InputOtp · React 1.0.3
 
 `import { InputOtp } from "@neural-ui/react/input-otp";`
 

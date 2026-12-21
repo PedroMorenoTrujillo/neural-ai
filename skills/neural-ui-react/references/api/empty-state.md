@@ -1,4 +1,4 @@
-# EmptyState · React 1.0.0
+# EmptyState · React 1.0.3
 
 `import { EmptyState } from "@neural-ui/react/empty-state";`
 

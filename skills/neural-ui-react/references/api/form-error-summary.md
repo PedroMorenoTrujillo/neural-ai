@@ -1,4 +1,4 @@
-# FormErrorSummary · React 1.0.0
+# FormErrorSummary · React 1.0.3
 
 `import { FormErrorSummary } from "@neural-ui/react/form-error-summary";`
 

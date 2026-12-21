@@ -1,4 +1,4 @@
-# TabPanel · React 1.0.0
+# TabPanel · React 1.0.3
 
 `import { TabPanel } from "@neural-ui/react/tab-panel";`
 

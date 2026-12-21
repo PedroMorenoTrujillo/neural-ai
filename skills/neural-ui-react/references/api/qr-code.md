@@ -1,4 +1,4 @@
-# QrCode · React 1.0.0
+# QrCode · React 1.0.3
 
 `import { QrCode } from "@neural-ui/react/qr-code";`
 

@@ -1,4 +1,4 @@
-# Carousel · React 1.0.0
+# Carousel · React 1.0.3
 
 `import { Carousel } from "@neural-ui/react/carousel";`
 

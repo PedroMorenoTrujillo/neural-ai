@@ -1,4 +1,4 @@
-# ConfirmPopup · React 1.0.0
+# ConfirmPopup · React 1.0.3
 
 `import { ConfirmPopup } from "@neural-ui/react/confirm-popup";`
 

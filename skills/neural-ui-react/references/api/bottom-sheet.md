@@ -1,4 +1,4 @@
-# BottomSheet · React 1.0.0
+# BottomSheet · React 1.0.3
 
 `import { BottomSheet } from "@neural-ui/react/bottom-sheet";`
 

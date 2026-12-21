@@ -1,4 +1,4 @@
-# MeterGroup · React 1.0.0
+# MeterGroup · React 1.0.3
 
 `import { MeterGroup } from "@neural-ui/react/meter-group";`
 

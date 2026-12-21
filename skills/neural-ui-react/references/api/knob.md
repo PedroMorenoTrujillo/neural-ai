@@ -1,4 +1,4 @@
-# Knob · React 1.0.0
+# Knob · React 1.0.3
 
 `import { Knob } from "@neural-ui/react/knob";`
 

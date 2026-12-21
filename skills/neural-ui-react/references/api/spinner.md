@@ -1,4 +1,4 @@
-# Spinner · React 1.0.0
+# Spinner · React 1.0.3
 
 `import { Spinner } from "@neural-ui/react/spinner";`
 

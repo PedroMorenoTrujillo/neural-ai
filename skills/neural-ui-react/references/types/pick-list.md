@@ -8,6 +8,7 @@ export type PickListProps = State<readonly string[]> & {
     options: readonly string[];
     renderItem?: (item: string) => React.ReactNode;
     labels: [string, string];
+    /** Items that cannot be selected. They still participate in ordering, drag transfers and move-all. */
     locked?: readonly string[];
     filter?: boolean;
     filterLabels?: [string?, string?];

@@ -1,4 +1,4 @@
-# ToastContainer · React 1.0.0
+# ToastContainer · React 1.0.3
 
 `import { ToastContainer } from "@neural-ui/react/toast-container";`
 

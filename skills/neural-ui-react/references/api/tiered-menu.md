@@ -1,4 +1,4 @@
-# TieredMenu · React 1.0.0
+# TieredMenu · React 1.0.3
 
 `import { TieredMenu } from "@neural-ui/react/tiered-menu";`
 

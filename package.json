@@ -1,8 +1,8 @@
 {
   "name": "neural-ai",
-  "version": "0.1.15",
+  "version": "0.1.16",
   "private": true,
-  "description": "Official Neural UI v2 agent skill and reproducible public API verification",
+  "description": "Agent skills and MCP for Neural UI Angular, React and Vue, Neural Native and Neural Charts Web and Native",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -35,7 +35,7 @@
     "test:mcp:registry:current": "node scripts/verify-mcp-registry.mjs --current",
     "check:mcp:name": "node scripts/check-mcp-name.mjs",
     "check:mcp:security": "node scripts/audit-mcp.mjs",
-    "verify:mcp": "npm run api:charts-native:check && npm run build:mcp && npm run test:mcp && npm run check:mcp:security && npm run test:mcp:package",
+    "verify:mcp": "node scripts/generate-mcp-versions.mjs --check && npm run api:charts-native:check && npm run build:mcp && npm run test:mcp && npm run check:mcp:security && npm run test:mcp:package",
     "check:links": "node scripts/links.mjs",
     "check:sources": "node scripts/provenance.mjs",
     "release:prepare": "npm run verify && npm run check:links && npm run check:sources && node scripts/package.mjs",
@@ -43,7 +43,9 @@
     "sync:upstream": "node scripts/sync-upstream.mjs",
     "verify:release-policy": "node --test tests/upstream-release-policy.test.mjs tests/release-authorization.test.mjs",
     "package:react": "node scripts/package.mjs --react",
-    "verify:react": "node scripts/react-api.mjs --check && tsc -p tests/react && node tests/react/browser.mjs"
+    "verify:react": "node scripts/react-api.mjs --check && tsc -p tests/react && node tests/react/browser.mjs",
+    "package:vue": "node scripts/package.mjs --vue",
+    "verify:vue": "node scripts/vue-api.mjs --check && vue-tsc -p tests/vue --noEmit && node tests/vue/browser.mjs"
   },
   "devDependencies": {
     "@angular-devkit/schematics": "22.2.2",
@@ -60,9 +62,10 @@
     "@angular/router": "22.2.2",
     "@angular/ssr": "22.2.2",
     "@modelcontextprotocol/client": "2.3.1",
-    "@neural-ui/core": "2.5.4",
+    "@neural-ui/core": "2.5.9",
     "@neural-ui/native": "0.1.0-beta.24",
-    "@neural-ui/react": "1.0.0",
+    "@neural-ui/react": "1.0.3",
+    "@neural-ui/vue": "1.0.0",
     "@ng-native/components": "0.34.0",
     "@ng-native/device": "0.34.0",
     "@ng-native/fabric": "0.34.0",
@@ -75,10 +78,15 @@
     "@types/node": "22.19.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-vue": "6.1.2",
+    "@vue/compiler-dom": "3.5.48",
     "express": "5.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "6.0.3",
+    "vite": "8.3.0",
+    "vue": "3.5.48",
+    "vue-tsc": "3.4.3",
     "yaml": "2.8.1"
   }
 }

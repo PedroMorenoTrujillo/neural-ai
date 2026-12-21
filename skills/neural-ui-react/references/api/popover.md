@@ -1,4 +1,4 @@
-# Popover · React 1.0.0
+# Popover · React 1.0.3
 
 `import { Popover } from "@neural-ui/react/popover";`
 

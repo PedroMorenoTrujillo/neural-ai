@@ -1,4 +1,4 @@
-# Terminal · React 1.0.0
+# Terminal · React 1.0.3
 
 `import { Terminal } from "@neural-ui/react/terminal";`
 
