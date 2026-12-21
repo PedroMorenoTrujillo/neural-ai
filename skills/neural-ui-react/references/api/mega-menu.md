@@ -1,4 +1,4 @@
-# MegaMenu · React 1.0.0
+# MegaMenu · React 1.0.3
 
 `import { MegaMenu } from "@neural-ui/react/mega-menu";`
 

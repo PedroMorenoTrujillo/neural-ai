@@ -1,4 +1,4 @@
-# NumberInput · React 1.0.0
+# NumberInput · React 1.0.3
 
 `import { NumberInput } from "@neural-ui/react/number-input";`
 

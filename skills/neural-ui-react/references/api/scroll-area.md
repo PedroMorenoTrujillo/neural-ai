@@ -1,4 +1,4 @@
-# ScrollArea · React 1.0.0
+# ScrollArea · React 1.0.3
 
 `import { ScrollArea } from "@neural-ui/react/scroll-area";`
 

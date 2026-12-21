@@ -1,4 +1,4 @@
-# SignaturePad · React 1.0.0
+# SignaturePad · React 1.0.3
 
 `import { SignaturePad } from "@neural-ui/react/signature-pad";`
 

@@ -1,4 +1,4 @@
-# DateInput · React 1.0.0
+# DateInput · React 1.0.3
 
 `import { DateInput } from "@neural-ui/react/date-input";`
 

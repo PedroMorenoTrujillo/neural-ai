@@ -1,4 +1,4 @@
-# Kanban · React 1.0.0
+# Kanban · React 1.0.3
 
 `import { Kanban } from "@neural-ui/react/kanban";`
 

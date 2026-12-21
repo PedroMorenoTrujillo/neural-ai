@@ -1,4 +1,4 @@
-# Radio · React 1.0.0
+# Radio · React 1.0.3
 
 `import { Radio } from "@neural-ui/react/radio";`
 

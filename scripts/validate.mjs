@@ -54,7 +54,7 @@ export function localLinks(file, text) {
 export function validateAuthored(text, version, knownTokens) {
   const errors = [];
   for (const match of text.matchAll(/@neural-ui\/core@(?:[~^])?(\d+\.\d+\.\d+)/g)) if(match[1]!==version) errors.push(`Stale package version ${match[1]}`);
-  if (/https?:\/\/ui\.neuralui\.org\/(?!v2\/)/.test(text)) errors.push('Unversioned or v1 documentation URL');
+  if (/https?:\/\/ui\.neuralui\.org\/(?!v2\/|angular\/v2\/)/.test(text)) errors.push('Unversioned or v1 documentation URL');
   for (const match of text.matchAll(/--neu-[a-z0-9-]+/g)) if(!knownTokens.has(match[0])) errors.push(`Unknown public token ${match[0]}`);
   return errors;
 }
@@ -65,6 +65,10 @@ export function validateRepository() {
   const skillDir = path.join(root,'skills/neural-ui');
   const skill = fs.readFileSync(path.join(skillDir,'SKILL.md'),'utf8');
   errors.push(...validateSkill(skill));
+  for (const name of ['neural-ui-react', 'neural-ui-vue']) {
+    const source = fs.readFileSync(path.join(root, 'skills', name, 'SKILL.md'), 'utf8');
+    errors.push(...validateSkill(source, name).map(error => name + ': ' + error));
+  }
   const version = JSON.parse(fs.readFileSync(path.join(root,'package.json'))).devDependencies['@neural-ui/core'];
   const sources = JSON.parse(fs.readFileSync(path.join(root,'evidence/sources.json')));
   const lock = JSON.parse(fs.readFileSync(path.join(root,'package-lock.json')));
@@ -83,7 +87,7 @@ export function validateRepository() {
     const webExample = file.startsWith(path.join(skillDir,'examples') + path.sep)
       || file.startsWith(path.join(root,'tests/integration/src') + path.sep);
     if (file.endsWith('.ts') && webExample) errors.push(...validateSource(text,api,file).map(e=>`${path.relative(root,file)}: ${e}`));
-    if (file.startsWith(skillDir) && !file.includes('/api/')) {
+    if (file.startsWith(skillDir + path.sep) && !file.includes('/api/')) {
       errors.push(...validateAuthored(text,version,knownTokens).map(error=>`${file}: ${error}`));
     }
   }

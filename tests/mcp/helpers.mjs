@@ -1,4 +1,4 @@
-import { WEB_VERSION, REACT_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from '../../scripts/release-state.mjs';
+import { WEB_VERSION, REACT_VERSION, VUE_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from '../../scripts/release-state.mjs';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -28,7 +28,7 @@ export async function connect(path = cli, options = {}) {
 export async function call(client, name, args) {
   const response = await client.callTool({ name, arguments: args });
   assert.equal(response.isError, undefined, JSON.stringify(response.content));
-  const versions = { web: WEB_VERSION, react: REACT_VERSION, native: NATIVE_VERSION, 'charts-native': CHARTS_VERSION };
+  const versions = { web: WEB_VERSION, react: REACT_VERSION, vue: VUE_VERSION, native: NATIVE_VERSION, 'charts-native': CHARTS_VERSION };
   assert.equal(response.structuredContent.version, args?.version ?? versions[args?.library ?? 'web']);
   assert.deepEqual(JSON.parse(response.content[0].text), response.structuredContent);
   return response.structuredContent.data;
@@ -162,4 +162,39 @@ export async function assertReact(client) {
   assert.equal(invalid.valid, false);
   assert.ok(invalid.errors.some(e => e.includes('typo')));
   assert.ok(invalid.errors.some(e => e.includes('label')));
+}
+
+export async function assertVue(client) {
+  const request = (tool,args) => call(client,tool,{library:'vue',version:VUE_VERSION,...args});
+  const result = await request('list_components',{query:'NeuButton'});
+  assert.ok(result.items.some(x=>x.entrypoint==='@neural-ui/vue' && x.name==='NeuButton' && x.kind==='component'));
+  const directives = await request('list_components',{kind:'directive',query:'Tooltip'});
+  assert.deepEqual(directives.items.map(x=>x.name),['vNeuTooltip']);
+  const {contract} = await request('get_api',{entrypoint:'@neural-ui/vue',symbol:'NeuInput'});
+  assert.ok(contract.props.some(p=>p.name==='value'));
+  assert.ok(contract.events.some(e=>e.name==='update:value'));
+  assert.ok(contract.slots.some(slot => slot.name === 'start'));
+  const tone = await request('get_api', {entrypoint: '@neural-ui/vue', symbol: 'NeuButtonTone'});
+  assert.equal(tone.contract.kind, 'type');
+  assert.match(tone.contract.signature, /'brand'/);
+  const table = await request('get_api', {entrypoint: '@neural-ui/vue', symbol: 'NeuTable'});
+  assert.ok(table.contract.props.some(prop => prop.name === 'rowKey' && prop.required));
+  const found = await request('search_documentation',{query:'NeuInput'});
+  assert.ok(found.results.length && found.results.every(x=>x.uri.startsWith('neural-ui-vue://')));
+  const docs = await client.readResource({uri:'neural-ui-vue://docs/references/api/input'});
+  assert.ok(docs.contents[0].text.includes('NeuInput'));
+  const files = [];
+  for(const id of ['forms','overlays']) {
+    const example = await request('get_example',{id});
+    assert.ok(example.source.endsWith('.vue'));
+    const res = await client.readResource({uri:'neural-ui-vue://examples/examples/'+id});
+    assert.equal(example.text,res.contents[0].text);
+    files.push({filename:id+'.vue',source:example.text});
+  }
+  const validation = await request('validate_usage_batch',{files});
+  assert.equal(validation.valid,true,JSON.stringify(validation.files));
+  assert.equal(validation.files[0].templatesChecked,3);
+  const bad = await request('validate_usage',{filename:'bad.vue',source:files[0].source.replace('v-model:value','v-model:typo')});
+  assert.equal(bad.valid,false);
+  assert.ok(bad.errors.some(e=>e.includes('typo')));
 }

@@ -1,4 +1,4 @@
-# MenuButton · React 1.0.0
+# MenuButton · React 1.0.3
 
 `import { MenuButton } from "@neural-ui/react/menu-button";`
 

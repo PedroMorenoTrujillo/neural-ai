@@ -1,4 +1,4 @@
-# ToggleButtonGroup · React 1.0.0
+# ToggleButtonGroup · React 1.0.3
 
 `import { ToggleButtonGroup } from "@neural-ui/react/toggle-button-group";`
 

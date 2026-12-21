@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact } from '../tests/mcp/helpers.mjs';
-import { CHARTS_BROWSER_VERSIONS, NATIVE_VERSION } from './release-state.mjs';
+import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact, assertVue } from '../tests/mcp/helpers.mjs';
+import { CHARTS_BROWSER_VERSIONS, NATIVE_VERSION, VUE_VERSION, REACT_VERSION, WEB_VERSION } from './release-state.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const target = join(root, 'dist/mcp');
@@ -19,7 +19,7 @@ for (const file of packed.files) {
   assert.ok(/^(dist\/|data\/|README\.md$|LICENSE$|package\.json$)/.test(file.path), `Unexpected packed file: ${file.path}`);
   assert.ok(!/node_modules|\.env|package-lock/.test(file.path));
 }
-for (const path of ['dist/cli.js', 'dist/server.js', 'dist/server.d.ts', 'dist/usage-validator.mjs', 'data/catalog.json', 'data/sha256', 'data/react-catalog.json', 'data/react-sha256', 'data/native-catalog.json', 'data/native-sha256', 'data/charts-native-catalog.json', 'data/charts-native-sha256', ...Object.keys(CHARTS_BROWSER_VERSIONS).flatMap(name => [`data/${name}-catalog.json`, `data/${name}-sha256`]), 'README.md', 'LICENSE']) {
+for (const path of ['dist/cli.js', 'dist/server.js', 'dist/server.d.ts', 'dist/usage-validator.mjs', 'data/catalog.json', 'data/sha256', 'data/react-catalog.json', 'data/react-sha256', 'data/vue-catalog.json', 'data/vue-sha256', 'data/native-catalog.json', 'data/native-sha256', 'data/charts-native-catalog.json', 'data/charts-native-sha256', ...Object.keys(CHARTS_BROWSER_VERSIONS).flatMap(name => [`data/${name}-catalog.json`, `data/${name}-sha256`]), 'README.md', 'LICENSE']) {
   assert.ok(packed.files.some(file => file.path === path), `Missing ${path}`);
 }
 const archive = join(target, packed.filename);
@@ -31,6 +31,15 @@ try {
   writeFileSync(join(consumer, 'package.json'), JSON.stringify({ private: true }));
   execFileSync('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund', archive], { cwd: consumer, stdio: 'pipe', timeout: 120000 });
   const installed = join(consumer, 'node_modules/neural-ui-mcp');
+  const manifest = JSON.parse(readFileSync(join(root, 'server.json'), 'utf8'));
+  const published = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'));
+  assert.equal(published.mcpName, manifest.name);
+  assert.equal(published.version, manifest.version);
+  assert.deepEqual(manifest.packages, [{
+    registryType: 'npm', identifier: published.name, version: published.version, transport: { type: 'stdio' },
+  }]);
+  assert.equal(new URL(manifest.websiteUrl).protocol, 'https:');
+  assert.equal(new URL(manifest.repository.url).protocol, 'https:');
   assert.equal(statSync(join(consumer, 'node_modules/.bin/neural-ui-mcp')).isFile(), true);
   assert.ok((statSync(join(installed, 'dist/cli.js')).mode & 0o111) !== 0);
   // Crash on any runtime network attempt; not just the happy path being offline.
@@ -52,6 +61,7 @@ try {
   await assertChartsNative(client);
   await assertChartsBrowser(client);
   await assertReact(client);
+  await assertVue(client);
   assert.equal(connection.stderr(), '');
   await client.close();
   connection = undefined;
@@ -69,6 +79,7 @@ try {
     filename: packed.filename, sha256, packedFiles: packed.files.length, unpackedBytes: packed.unpackedSize,
     cleanInstall: true, installedBinExecuted: true, officialSdkClient: '2.3.1', protocol: '2026-07-28', allFiveTools: true, batchUsage: true, resources: true,
     runtimeNetworkBlocked: true, stdoutProtocolOnly: true, corruptDataFailsClosed: true,
+    webCatalogue: WEB_VERSION, reactCatalogue: REACT_VERSION, vueCatalogue: VUE_VERSION, allSixTools: true,
     nativeCatalogue: NATIVE_VERSION, nativeAllFiveTools: true,
     publishedToNpm: false, hostAgentSessionsTested: [] };
   writeFileSync(join(root, 'evidence/mcp/package-verification.json'), JSON.stringify(report, null, 2) + '\n');

@@ -1,4 +1,4 @@
-# Input · React 1.0.0
+# Input · React 1.0.3
 
 `import { Input } from "@neural-ui/react/input";`
 

@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact } from '../tests/mcp/helpers.mjs';
+import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact, assertVue } from '../tests/mcp/helpers.mjs';
 import { expectedPublishedHash } from './mcp-publication-artifact.mjs';
 import { NATIVE_VERSION } from './release-state.mjs';
 
@@ -65,6 +65,7 @@ try {
     await assertChartsNative(connection.client);
     await assertChartsBrowser(connection.client);
     await assertReact(connection.client);
+    await assertVue(connection.client);
   }
   assert.equal(connection.stderr(), '');
   await connection.client.close();
@@ -80,6 +81,7 @@ try {
     await assertChartsNative(connection.client);
     await assertChartsBrowser(connection.client);
     await assertReact(connection.client);
+    await assertVue(connection.client);
   }
   assert.equal(connection.stderr(), '');
   await connection.client.close();
@@ -88,7 +90,7 @@ try {
     url: 'https://www.npmjs.com/package/' + name, registry, tarball: metadata.dist.tarball,
     sha256, integrity: metadata.dist.integrity, exactVerifiedTarball: true,
     installedFromRegistry: true, npmBin: true, npx: true, officialSdkClient: '2.3.1',
-    protocol: '2026-07-28', allFiveTools: true, batchUsage: current, resources: true, stderrEmpty: true,
+    protocol: '2026-07-28', allFiveTools: true, allSixTools: current, vueUI: current, batchUsage: current, resources: true, stderrEmpty: true,
     publishedToNpm: true, nativeAllFiveTools: current, hostAgentSessionsTested: [] };
   mkdirSync(join(root, 'evidence/mcp'), { recursive: true });
   writeFileSync(join(root, current ? 'evidence/mcp/publication.json' : 'evidence/mcp/publication-0.1.0.json'), JSON.stringify(report, null, 2) + '\n');

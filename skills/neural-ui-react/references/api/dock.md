@@ -1,4 +1,4 @@
-# Dock · React 1.0.0
+# Dock · React 1.0.3
 
 `import { Dock } from "@neural-ui/react/dock";`
 

@@ -1,8 +1,10 @@
 # MCP local de Neural Web y Native
 
-## Versión actual 0.7.0
+## Versión actual 0.8.0
 
-Usa `npx --yes neural-ui-mcp@0.7.0`. Los catálogos corresponden a Neural UI Core 2.5.4, Neural UI React 1.0.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.1, Charts Angular 1.2.0 y Charts React y Vue 1.1.0. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
+Usa `npx --yes neural-ui-mcp@0.8.0`. Los catálogos corresponden a Neural UI Core 2.5.9, Neural UI React 1.0.3, Neural UI Vue 1.0.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.1, Charts Angular 1.2.0 y Charts React y Vue 1.1.0. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
+
+En Vue, usa `library: "vue"` para los componentes de `@neural-ui/vue` y `library: "charts-vue"` para el adaptador de gráficas. Consulta `get_example` con `id: "forms"`, envía el contenido a `validate_usage` como `Form.vue` y compílalo con `vue-tsc`. El análisis estático comprueba las importaciones, las propiedades obligatorias y la correspondencia entre los modelos y los eventos declarados. Los enlaces dinámicos requieren una comprobación en la aplicación.
 
 En Web, `get_api` devuelve todas las sobrecargas de `emptyDateValue` en la misma declaración. Consulta `@neural-ui/core/date-input` con ese símbolo para elegir el valor inicial de cada modo. Las firmas de selección y menús usan los nombres públicos de los tipos.
 
@@ -38,7 +40,7 @@ Segunda fase de Neural AI: paquete **neural-ui-mcp 0.1.0**, MIT, [publicado grat
 packages/mcp/
   package.json, package-lock.json, tsconfig.json
   src/catalog.ts           # búsqueda y lectura de datos fijos
-  src/server.ts            # cinco herramientas y recursos de solo lectura
+  src/server.ts            # seis herramientas y recursos de solo lectura
   src/cli.ts               # stdio, cierre y diagnósticos en stderr
   README.md, LICENSE
 shared/usage-validator.mjs  # compartido con scripts/validate.mjs

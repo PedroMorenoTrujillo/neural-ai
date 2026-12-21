@@ -3,7 +3,7 @@ import { resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { WEB_VERSION, REACT_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from './release-state.mjs';
+import { WEB_VERSION, REACT_VERSION, VUE_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from './release-state.mjs';
 import { generateMcpVersions } from './generate-mcp-versions.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -20,7 +20,7 @@ function collect(dir, target, extension, skill = 'neural-ui') {
     if (stat.isSymbolicLink()) throw new Error('Symlinks are not allowed in catalogue sources');
     if (stat.isDirectory()) collect(path, target, extension, skill);
     else if (extension === '.ts' ? /\.tsx?$/.test(name) : name.endsWith(extension)) target.push({
-      id: relative(resolve(root, `skills/${skill}`), path).replaceAll('\\', '/').replace(/\.(md|tsx?)$/, ''),
+      id: relative(resolve(root, `skills/${skill}`), path).replaceAll('\\', '/').replace(/\.(md|tsx?|vue)$/, ''),
       source: relative(root, path).replaceAll('\\', '/'),
       text: readFileSync(path, 'utf8'),
     });
@@ -44,6 +44,15 @@ if (reactApi.package !== '@neural-ui/react' || reactApi.version !== REACT_VERSIO
 const reactCatalog = JSON.stringify({ schemaVersion: 1, api: reactApi, documents: reactDocuments, examples: reactExamples }) + '\n';
 writeFileSync(resolve(pkg, 'data/react-catalog.json'), reactCatalog);
 writeFileSync(resolve(pkg, 'data/react-sha256'), createHash('sha256').update(reactCatalog).digest('hex') + '\n');
+execFileSync(process.execPath, [resolve(root, 'scripts/vue-api.mjs'), '--check'], { stdio: 'inherit' });
+const vueDocuments = [], vueExamples = [];
+collect(resolve(root, 'skills/neural-ui-vue/references'), vueDocuments, '.md', 'neural-ui-vue');
+collect(resolve(root, 'skills/neural-ui-vue/examples'), vueExamples, '.vue', 'neural-ui-vue');
+const vueApi = JSON.parse(readFileSync(resolve(root, 'evidence/vue-api.json'), 'utf8'));
+if (vueApi.package !== '@neural-ui/vue' || vueApi.version !== VUE_VERSION) throw new Error('Unsupported Vue catalogue');
+const vueCatalog = JSON.stringify({ schemaVersion: 1, api: vueApi, documents: vueDocuments, examples: vueExamples }) + '\n';
+writeFileSync(resolve(pkg, 'data/vue-catalog.json'), vueCatalog);
+writeFileSync(resolve(pkg, 'data/vue-sha256'), createHash('sha256').update(vueCatalog).digest('hex') + '\n');
 const nativeDocuments = [], nativeExamples = [];
 collect(resolve(root, 'skills/neural-native/references'), nativeDocuments, '.md', 'neural-native');
 collect(resolve(root, 'skills/neural-native/examples'), nativeExamples, '.ts', 'neural-native');
@@ -80,4 +89,4 @@ rmSync(resolve(pkg, 'dist'), { recursive: true, force: true });
 execFileSync(process.execPath, [resolve(root, 'node_modules/typescript/bin/tsc'), '-p', resolve(pkg, 'tsconfig.json')], { stdio: 'inherit' });
 copyFileSync(resolve(root, 'shared/usage-validator.mjs'), resolve(pkg, 'dist/usage-validator.mjs'));
 chmodSync(resolve(pkg, 'dist/cli.js'), 0o755);
-console.log(`MCP built for Neural UI Web, Native and ${Object.keys(CHARTS_BROWSER_VERSIONS).length + 1} Charts catalogues (${chartsExamples.length + browserExamples.length} chart examples)`);
+console.log(`MCP built for Angular, React, Vue UI, Native and ${Object.keys(CHARTS_BROWSER_VERSIONS).length + 1} Charts catalogues (${chartsExamples.length + browserExamples.length} chart examples)`);

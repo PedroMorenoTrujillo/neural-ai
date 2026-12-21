@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/core",
-  "version": "2.5.4",
+  "version": "2.5.9",
   "entrypoints": {
     "@neural-ui/core": {
       "types": "./types/neural-ui-core.d.ts",
@@ -1898,7 +1898,7 @@
     },
     "@neural-ui/core/cascade-select": {
       "types": "./types/neural-ui-core-cascade-select.d.ts",
-      "sha256": "081eaa3224689415e62524b8ce8cff187be5628edc8fcda723be3e1108763570",
+      "sha256": "659c1874bf8c658ab44232112d3f7ffdea08e42855281d89679f9f0a3f8be209",
       "symbols": [
         {
           "name": "NeuCascadeSelectComponent",
@@ -2461,7 +2461,7 @@
     },
     "@neural-ui/core/color-picker": {
       "types": "./types/neural-ui-core-color-picker.d.ts",
-      "sha256": "73ed086c48be3d8fc7b61be558ec5b9cd9649019b7eb76817b38f08edd82cd21",
+      "sha256": "3344516be5aaaf3efbc4efcdb1f5c428eaba453cbe25dc2632696b790174e2f1",
       "symbols": [
         {
           "name": "NeuColorMode",
@@ -3339,7 +3339,7 @@
     },
     "@neural-ui/core/date-input": {
       "types": "./types/neural-ui-core-date-input.d.ts",
-      "sha256": "a2e613c374cf67d50c0f968f7e4c150693e5704151f79ab661f7bd1166539b8c",
+      "sha256": "dee9c4736859453745c4915a90d8bd3d7a9b6a8b5587228a6aa5ca7e3cc6f53b",
       "symbols": [
         {
           "name": "civilDate",
@@ -3987,7 +3987,7 @@
     },
     "@neural-ui/core/drag-drop": {
       "types": "./types/neural-ui-core-drag-drop.d.ts",
-      "sha256": "6cbf237da6ac26d7c0d525fca4b3775f41c2f3f3428b26d2b748bc1656776828",
+      "sha256": "bf6b131da92eb1e6dedf3f6ed72312d3bf752758fd73d3b2c0fca42708b113f3",
       "symbols": [
         {
           "name": "NeuDragDropGroupDirective",
@@ -5181,7 +5181,7 @@
     },
     "@neural-ui/core/inline-editor": {
       "types": "./types/neural-ui-core-inline-editor.d.ts",
-      "sha256": "1c0520ca908282530f1868d292f0680dd6c4b9367f82463e88560e5f0b14b2dc",
+      "sha256": "c8ced6168d877efef143b04c7987ac21447086da0cdd08c6971d3aa4e51afc1e",
       "symbols": [
         {
           "name": "NeuInlineEditorCommitEvent",
@@ -6399,7 +6399,7 @@
     },
     "@neural-ui/core/kanban": {
       "types": "./types/neural-ui-core-kanban.d.ts",
-      "sha256": "11f136de5a802615f66358f588410c3259e20d49935f84c00f13fcc471180af7",
+      "sha256": "8d351c3a6908a8d0c0da7f7df6156862d5451e146e379dcc31658ca9d09fcf4f",
       "symbols": [
         {
           "name": "diagnoseKanbanBoard",
@@ -9065,7 +9065,7 @@
     },
     "@neural-ui/core/pick-list": {
       "types": "./types/neural-ui-core-pick-list.d.ts",
-      "sha256": "8a8d619319cac710614737e8ef4faafd01e634586b353db8576b8467f58ade4a",
+      "sha256": "35a40a70ff40c51ce2f73afbcd430fb0b86fb7e1c88b1fcf06bd120c68ba6e70",
       "symbols": [
         {
           "name": "NeuListLocation",
@@ -15948,7 +15948,7 @@
     },
     "@neural-ui/core/uploader": {
       "types": "./types/neural-ui-core-uploader.d.ts",
-      "sha256": "7bb3af0c95a514bd2019ec9eb9c0a36a34728823559af97cde2c9b96d8376b7b",
+      "sha256": "2f52e76e0ca1e86fe53075bac3cc954bf4c55f8e333d105ed05deb1aac85d2ab",
       "symbols": [
         {
           "name": "NeuChunkTransport",

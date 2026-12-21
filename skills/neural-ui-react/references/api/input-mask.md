@@ -1,4 +1,4 @@
-# InputMask · React 1.0.0
+# InputMask · React 1.0.3
 
 `import { InputMask } from "@neural-ui/react/input-mask";`
 

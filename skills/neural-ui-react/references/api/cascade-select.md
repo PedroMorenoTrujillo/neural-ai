@@ -1,4 +1,4 @@
-# CascadeSelect · React 1.0.0
+# CascadeSelect · React 1.0.3
 
 `import { CascadeSelect } from "@neural-ui/react/cascade-select";`
 

@@ -60,7 +60,8 @@ test('invalid exports, deep imports and Neural Native imports are rejected', () 
 test('legacy install instructions, wrong documentation versions and invented tokens fail', () => {
   const tokens = new Set(api.tokens.map(token=>token.name));
   assert.deepEqual(validateAuthored(`npm install @neural-ui/core@${WEB_VERSION}; --neu-bg`,api.version,tokens),[]);
-  for(const text of ['npm install @neural-ui/core@^1.0.0','https://ui.neuralui.org/v1/en/components','--neu-imaginary-background']) assert.ok(validateAuthored(text,api.version,tokens).length);
+  for (const route of ['angular/v2/es','v2/en']) assert.deepEqual(validateAuthored('https://ui.neuralui.org/'+route,api.version,tokens),[]);
+  for(const text of ['npm install @neural-ui/core@^1.0.0','https://ui.neuralui.org/angular/v1/es','https://ui.neuralui.org/vue/v1/en','https://ui.neuralui.org/v1/en/components','--neu-imaginary-background']) assert.ok(validateAuthored(text,api.version,tokens).length);
   for(const entry of ['organization-chart','scheduler-gantt']) assert.ok(validateSource(`import { Imaginary } from '@neural-ui/core/${entry}';`,api).length);
 });
 test('supported public surface excludes physically exported internal entrypoints', () => {

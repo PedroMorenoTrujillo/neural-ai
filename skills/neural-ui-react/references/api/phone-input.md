@@ -1,4 +1,4 @@
-# PhoneInput · React 1.0.0
+# PhoneInput · React 1.0.3
 
 `import { PhoneInput } from "@neural-ui/react/phone-input";`
 

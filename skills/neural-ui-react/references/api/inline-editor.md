@@ -1,4 +1,4 @@
-# InlineEditor · React 1.0.0
+# InlineEditor · React 1.0.3
 
 `import { InlineEditor } from "@neural-ui/react/inline-editor";`
 

@@ -1,4 +1,5 @@
 import ts from 'typescript';
+import { parse as parseVue, NodeTypes } from '@vue/compiler-dom';
 import { BindingType, CssSelector, DomElementSchemaRegistry, SelectorMatcher, parseTemplate } from '@angular/compiler';
 
 // Shared by repository verification and the MCP. Parses strings only: no resolver,
@@ -43,12 +44,85 @@ function inspectReact(source, available, errors, warnings) {
   return { errors:[...new Set(errors)], warnings:[...new Set(warnings)], templatesChecked };
 }
 
+// Parse supplied SFC text only. Never resolve external blocks or evaluate expressions.
+function readVue(text, errors, warnings) {
+  const onError = e => errors.push('Vue syntax: ' + e.message);
+  if (!/^\s*<(?:script|template|style|!--)/m.test(text)) return { script: text };
+  const doc = parseVue(text, { parseMode:'sfc', onError });
+  const blocks = doc.children.filter(n => n.type === NodeTypes.ELEMENT);
+  const scripts = blocks.filter(n => n.tag === 'script');
+  const templates = blocks.filter(n => n.tag === 'template');
+  if (templates.length > 1) errors.push('Duplicate template block');
+  for (const block of [...scripts, ...templates]) {
+    if (block.props.some(a => a.name === 'src')) errors.push('External SFC blocks are not inspected');
+  }
+  if (scripts.some(s => !s.props.some(a => a.name === 'setup'))) warnings.push('Local registration outside script setup is not checked');
+  const script = scripts.map(s => s.children.map(n=>n.loc.source).join('')).join('\n');
+  return { script, template:templates[0] };
+}
+
+function inspectVue(template, available, errors, warnings) {
+  const camel = s => s.replace(/-([a-z])/g, (_,c)=>c.toUpperCase());
+  const upper = s => s.charAt(0).toUpperCase()+s.slice(1);
+  let templatesChecked=0;
+  const stack = [...(template?.children ?? [])];
+  while (stack.length) {
+    const node=stack.pop();
+    if (node.type !== NodeTypes.ELEMENT) continue;
+    stack.push(...node.children);
+    const tag=upper(camel(node.tag));
+    const contract=available.get(node.tag) ?? available.get(tag);
+    const seen=new Set();
+    let spread=false;
+    for(const a of node.props){
+      if(a.type===NodeTypes.DIRECTIVE && /^neu-/.test(a.name)){
+        const key='v'+upper(camel(a.name));
+        if(available.get(key)?.kind!=='directive') errors.push('Missing Vue directive import: '+key);
+      }
+    }
+    if (!contract) {
+      if (/^Neu[A-Z]/.test(tag)) errors.push('Missing Vue component import: '+node.tag);
+      continue;
+    }
+    if(contract.kind!=='component'){errors.push('Not a Vue component: '+node.tag);continue}
+    templatesChecked++;
+    for(const a of node.props){
+      let key=a.name;
+      const directive=a.type===NodeTypes.DIRECTIVE;
+      if(directive){
+        if(!['bind','model','on'].includes(a.name))continue;
+        if(!a.arg && a.name==='model')key='modelValue';
+        else if(a.arg?.isStatic)key=a.arg.content;
+        else {
+          if(a.name==='bind')spread=true;
+          warnings.push(tag+': dynamic bindings are not checked');
+          continue;
+        }
+      }
+      if(/^(?:aria-|data-)/.test(key)||['id','key','ref','class','style','title','tabindex','role'].includes(key)) continue;
+      key=camel(key);
+      if(directive && a.name==='on'){
+        if(!contract.events.some(e=>e.name===key))warnings.push(tag+': undeclared event or native listener '+key);
+        continue;
+      }
+      seen.add(key);
+      if(!contract.props.some(p=>p.name===key)) errors.push(tag+': unknown prop '+key);
+      if(directive && a.name==='model' && !contract.events.some(e=>e.name==='update:'+key)) errors.push(tag+': unsupported model '+key);
+    }
+    for(const p of contract.props)if(!spread&&p.required&&!seen.has(p.name))errors.push(tag+': missing required prop '+p.name);
+  }
+  return {errors:[...new Set(errors)],warnings:[...new Set(warnings)],templatesChecked};
+}
+
 export function analyzeSource(text, api, filename = 'example.ts') {
   const errors = [];
   const warnings = [];
   let templatesChecked = 0;
   const react = api.package === '@neural-ui/react';
-  const source = ts.createSourceFile(filename,text,ts.ScriptTarget.Latest,true,react ? ts.ScriptKind.TSX : undefined);
+  const vue = api.package === '@neural-ui/vue';
+  const sfc = vue ? readVue(text,errors,warnings) : undefined;
+  if (!vue && filename.endsWith('.vue')) errors.push('Select library vue for Vue SFC files');
+  const source = ts.createSourceFile(vue?'source.ts':filename,sfc?.script ?? text,ts.ScriptTarget.Latest,true,react ? ts.ScriptKind.TSX : undefined);
   for (const diagnostic of source.parseDiagnostics) errors.push(`TypeScript syntax TS${diagnostic.code}: ${ts.flattenDiagnosticMessageText(diagnostic.messageText,' ')}`);
   const available = new Map();
   const componentNames = new Set();
@@ -58,7 +132,9 @@ export function analyzeSource(text, api, filename = 'example.ts') {
   const ownsSelector = tag => isCharts ? /^(?:neu-c-|nc-chart)/.test(tag)
     : api.package === '@neural-charts/angular' ? tag.startsWith('nc-') : tag.startsWith('neu-');
   function entryFor(specifier) {
-    if (react && api.assets.includes(specifier)) return null;
+    if (vue && /^@neural-(ui|charts)\//.test(specifier) && ![api.package,...api.assets].includes(specifier)) errors.push('Unsupported Vue UI import: '+specifier);
+    if (!vue && /^@neural-ui\/vue(?:\/|$)/.test(specifier)) errors.push('Select library vue for: '+specifier);
+    if ((react || vue) && api.assets.includes(specifier)) return null;
     if (react && /^@neural-ui\/core(?:\/|$)/.test(specifier)) errors.push('Angular import in React: ' + specifier);
     if (!isNative && /neural.*native|neural-native/.test(specifier)) errors.push(`Neural Native import forbidden: ${specifier}`);
     if (isNative && (specifier === '@neural-ui/core' || specifier.startsWith('@neural-ui/core/'))) errors.push(`Neural Web import forbidden in Native: ${specifier}`);
@@ -80,9 +156,11 @@ export function analyzeSource(text, api, filename = 'example.ts') {
       const name = item.propertyName?.text ?? item.name.text;
       const contract = entry.symbols.find(s=>s.name===name);
       if (!contract) errors.push(`Unknown public export: ${specifier}#${name}`);
-      else available.set(item.name.text,contract);
+      else if(vue && !contract.runtime && !item.isType && !node.importClause.isTypeOnly) errors.push('Use import type for '+name);
+      else if (!vue || (!item.isType && !node.importClause.isTypeOnly)) available.set(item.name.text,contract);
     }
   }
+  if (vue) return inspectVue(sfc.template,available,errors,warnings);
   if (react) return inspectReact(source, available, errors, warnings);
   const matcher = new SelectorMatcher();
   const dom = new DomElementSchemaRegistry();

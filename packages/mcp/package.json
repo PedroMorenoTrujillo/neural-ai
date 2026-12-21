@@ -1,7 +1,7 @@
 {
   "name": "neural-ui-mcp",
-  "version": "0.7.0",
-  "description": "Official local MCP server for Neural UI Web, Neural Native and Neural Charts public APIs, documentation, examples and static usage validation",
+  "version": "0.8.0",
+  "description": "Local MCP server for Neural UI Angular, React and Vue, Neural Native, Neural Charts Web and Native. Public APIs, documentation, examples and static usage validation.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -34,7 +34,15 @@
     "neural-ui",
     "angular",
     "model-context-protocol",
-    "stdio"
+    "stdio",
+    "react",
+    "vue",
+    "vue3",
+    "neural-native",
+    "neural-charts",
+    "components",
+    "accessibility",
+    "static-analysis"
   ],
   "publishConfig": {
     "access": "public",
@@ -43,7 +51,9 @@
   "dependencies": {
     "@angular/compiler": "22.2.2",
     "@modelcontextprotocol/server": "2.3.1",
+    "@vue/compiler-dom": "3.5.48",
     "typescript": "6.0.3",
     "zod": "4.6.7"
-  }
+  },
+  "mcpName": "io.github.pedromorenotrujillo/neural-ui-mcp"
 }

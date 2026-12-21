@@ -1,4 +1,4 @@
-# Avatar · React 1.0.0
+# Avatar · React 1.0.3
 
 `import { Avatar } from "@neural-ui/react/avatar";`
 

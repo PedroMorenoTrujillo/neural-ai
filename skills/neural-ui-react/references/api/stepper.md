@@ -1,4 +1,4 @@
-# Stepper · React 1.0.0
+# Stepper · React 1.0.3
 
 `import { Stepper } from "@neural-ui/react/stepper";`
 

@@ -4,13 +4,13 @@ description: Build, review and debug React 19 interfaces using @neural-ui/react,
 license: MIT
 metadata:
   author: PedroMorenoTrujillo
-  version: "0.1.0"
-  library-version: "1.0.0"
+  version: "0.1.1"
+  library-version: "1.0.3"
 ---
 
 # Neural UI React
 
-Check the installed package and React peer versions first. These examples target `@neural-ui/react@1.0.0` with React and React DOM 19. If a consumer uses a different release, confirm its declarations before adapting the examples. Preserve the project's package manager and existing theme.
+Check the installed package and React peer versions first. These examples target `@neural-ui/react@1.0.3` with React and React DOM 19. If a consumer uses a different release, confirm its declarations before adapting the examples. Preserve the project's package manager and existing theme.
 
 1. Load `@neural-ui/react/styles.css` once in the application entry. Do not copy internal CSS or import from `dist`.
 2. Find the component in the [public entrypoints](references/components.md). Open just its linked reference. Follow the component subpath for the exact prop names, event signatures and required fields. Each variant is a separate valid shape.
@@ -27,4 +27,4 @@ Check the installed package and React peer versions first. These examples target
 
 For SSR, pass the same locale, time zone and initial instant to NeuralProvider on both sides. Use a client boundary where hooks or handlers require it. Keep serializable data across the boundary and create functions in the client component.
 
-When using neural-ui-mcp, pass `library: "react"` and `version: "1.0.0"`. Use `list_components` to discover imports, `get_api` for component and type contracts, and `get_example` with an example basename. `validate_usage` checks supported imports and JSX props statically. It cannot prove event types, focus, layout or hydration. See the [integration notes](references/integration.md).
+When using neural-ui-mcp, pass `library: "react"` and `version: "1.0.3"`. Use `list_components` to discover imports, `get_api` for component and type contracts, and `get_example` with an example basename. `validate_usage` checks supported imports and JSX props statically. It cannot prove event types, focus, layout or hydration. See the [integration notes](references/integration.md).

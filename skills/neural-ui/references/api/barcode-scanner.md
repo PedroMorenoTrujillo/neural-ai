@@ -1,6 +1,6 @@
 # @neural-ui/core/barcode-scanner
 
-Verified against @neural-ui/core@2.5.4. Generated; do not edit.
+Verified against @neural-ui/core@2.5.9. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 

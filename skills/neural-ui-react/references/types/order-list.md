@@ -9,6 +9,7 @@ export type OrderListProps = State<readonly string[]> & {
     label: string;
     up?: string;
     down?: string;
+    /** Items that cannot be selected. They still participate in ordering. */
     locked?: readonly string[];
     selection?: readonly string[];
     defaultSelection?: readonly string[];

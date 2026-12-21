@@ -1,4 +1,4 @@
-# DataView · React 1.0.0
+# DataView · React 1.0.3
 
 `import { DataView } from "@neural-ui/react/data-view";`
 

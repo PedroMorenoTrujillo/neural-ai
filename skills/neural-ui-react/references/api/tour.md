@@ -1,4 +1,4 @@
-# Tour · React 1.0.0
+# Tour · React 1.0.3
 
 `import { Tour } from "@neural-ui/react/tour";`
 
