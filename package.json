@@ -35,7 +35,7 @@
     "test:mcp:registry:current": "node scripts/verify-mcp-registry.mjs --current",
     "check:mcp:name": "node scripts/check-mcp-name.mjs",
     "check:mcp:security": "node scripts/audit-mcp.mjs",
-    "verify:mcp": "npm run api:charts-native:check && npm run build:mcp && npm run test:mcp && npm run check:mcp:security && npm run test:mcp:package",
+    "verify:mcp": "node scripts/generate-mcp-versions.mjs --check && npm run api:charts-native:check && npm run build:mcp && npm run test:mcp && npm run check:mcp:security && npm run test:mcp:package",
     "check:links": "node scripts/links.mjs",
     "check:sources": "node scripts/provenance.mjs",
     "release:prepare": "npm run verify && npm run check:links && npm run check:sources && node scripts/package.mjs",
