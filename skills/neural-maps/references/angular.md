@@ -4,7 +4,7 @@
 npm install @neural-maps/angular@1.0.0 @neural-maps/web@1.0.0
 ```
 
-[angular example / Ejemplo](../examples/map-angular.ts) · [npm](https://www.npmjs.com/package/@neural-maps/angular/v/1.0.0)
+[angular example / Ejemplo](../examples/map-angular.ts) · [npm · @neural-maps/angular 1.0.0](https://www.npmjs.com/package/@neural-maps/angular)
 
 ## English
 

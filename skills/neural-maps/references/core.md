@@ -4,7 +4,7 @@
 npm install @neural-maps/core@1.0.0
 ```
 
-[core example / Ejemplo](../examples/map-core.ts) · [npm](https://www.npmjs.com/package/@neural-maps/core/v/1.0.0)
+[core example / Ejemplo](../examples/map-core.ts) · [npm · @neural-maps/core 1.0.0](https://www.npmjs.com/package/@neural-maps/core)
 
 ## English
 

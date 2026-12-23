@@ -4,7 +4,7 @@
 npm install @neural-maps/web@1.0.0
 ```
 
-[web example / Ejemplo](../examples/map-web.ts) · [npm](https://www.npmjs.com/package/@neural-maps/web/v/1.0.0)
+[web example / Ejemplo](../examples/map-web.ts) · [npm · @neural-maps/web 1.0.0](https://www.npmjs.com/package/@neural-maps/web)
 
 ```html
 <div id="districts" style="width: 100%; max-width: 640px"></div>
