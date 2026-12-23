@@ -1,0 +1,1900 @@
+{
+  "schemaVersion": 1,
+  "package": "@neural-maps/core",
+  "version": "1.0.0",
+  "entrypoints": {
+    "@neural-maps/core": {
+      "types": "./dist/index.d.ts",
+      "sha256": "fffb39a4a65d61af4d06d8fdce3b763342a97a940dca7f28461bb8e60a6827d5",
+      "symbols": [
+        {
+          "name": "AreaColorCategory",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface AreaColorCategory {\n    readonly value: string;\n    readonly label?: string;\n    readonly color: string;\n}"
+        },
+        {
+          "name": "AreaHit",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface AreaHit {\n    readonly viewId?: string;\n    readonly layerId: string;\n    readonly feature: MapRegion;\n}"
+        },
+        {
+          "name": "AreaLayerCategories",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface AreaLayerCategories {\n    readonly colorKey: string;\n    readonly categories: readonly AreaColorCategory[];\n}"
+        },
+        {
+          "name": "AreaLayerFrame",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface AreaLayerFrame {\n    readonly name: string;\n    readonly id: string;\n    readonly kind: \"area\" | \"geoheatmap\";\n    readonly features: readonly MapRegion[];\n    readonly style: Required<AreaStyle>;\n    readonly colorDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly unmatchedDataIds: readonly string[];\n    readonly source: SourceMetadata;\n}"
+        },
+        {
+          "name": "AreaLayerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface AreaLayerOptions {\n    readonly name?: string;\n    readonly id: string;\n    readonly data?: readonly MapDatum[];\n    readonly colors?: Readonly<Record<string, string>>;\n    readonly colorScale?: ColorScale;\n    readonly style?: AreaStyle;\n    readonly affectsMapView?: boolean;\n}"
+        },
+        {
+          "name": "AreaStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface AreaStyle {\n    readonly stroke?: string;\n    readonly strokeWidth?: number;\n    readonly opacity?: number;\n    readonly dash?: readonly number[];\n}"
+        },
+        {
+          "name": "Bounds",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface Bounds {\n    readonly left: number;\n    readonly top: number;\n    readonly right: number;\n    readonly bottom: number;\n}"
+        },
+        {
+          "name": "bubbleRadius",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function bubbleRadius(scale: BubbleRadiusScale, value: number | null | undefined, viewport?: BubbleViewport): number;"
+        },
+        {
+          "name": "BubbleRadius",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type BubbleRadius = number | `${number}%`;"
+        },
+        {
+          "name": "BubbleRadiusScale",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type BubbleRadiusScale = Pick<PreparedPointLayer, 'minRadius' | 'maxRadius' | 'sizeDomain' | 'sizeBy' | 'negativePolicy'> & Partial<Pick<PreparedPointLayer, 'sizeThreshold' | 'sizeByAbsoluteValue'>>;"
+        },
+        {
+          "name": "BubbleScaleDescription",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface BubbleScaleDescription {\n    readonly layerId: string;\n    readonly name: string;\n    readonly domain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly sizeBy: \"area\" | \"radius\";\n    readonly minRadius: number;\n    readonly maxRadius: number;\n    readonly sizeThreshold: number;\n    readonly sizeByAbsoluteValue: boolean;\n    readonly valueDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly negativePolicy: \"reject\" | \"absolute\" | \"hide\";\n    readonly symbol: PointSymbol;\n    readonly rotation: number;\n    readonly color: string;\n    readonly negativeColor: string;\n    readonly opacity: number;\n    readonly stroke: string;\n    readonly strokeWidth: number;\n    readonly ticks: readonly BubbleScaleTick[];\n    readonly sourceCount: number;\n    readonly representedCount: number;\n    readonly missingCount: number;\n    readonly zeroCount: number;\n    readonly negativeCount: number;\n    readonly hiddenNegativeCount: number;\n    readonly styledPointCount: number;\n}"
+        },
+        {
+          "name": "BubbleScaleDescriptionOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface BubbleScaleDescriptionOptions {\n    readonly width?: number;\n    readonly height?: number;\n    readonly tickCount?: number;\n    readonly tickValues?: readonly number[];\n}"
+        },
+        {
+          "name": "BubbleScaleTick",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface BubbleScaleTick {\n    readonly value: number;\n    readonly magnitude: number;\n    readonly radius: number;\n    readonly color: string;\n    readonly negative: boolean;\n}"
+        },
+        {
+          "name": "BubbleViewport",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface BubbleViewport {\n    readonly width: number;\n    readonly height: number;\n}"
+        },
+        {
+          "name": "BuiltinPointSymbol",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type BuiltinPointSymbol = 'circle' | 'square' | 'diamond' | 'triangle' | 'triangle-down' | 'cross' | 'star';"
+        },
+        {
+          "name": "cameraForView",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function cameraForView(frame: MapFrame, center: Position, zoom?: number): MapResult<MapCamera>;"
+        },
+        {
+          "name": "CatalogBounds",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type CatalogBounds = readonly [\n    number,\n    number,\n    number,\n    number\n];"
+        },
+        {
+          "name": "CategoricalAreaLayerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface CategoricalAreaLayerOptions extends Omit<AreaLayerOptions, \"colorScale\"> {\n    readonly colorKey: string;\n    readonly categories: readonly AreaColorCategory[];\n    readonly missingColor?: string;\n}"
+        },
+        {
+          "name": "ClusterAlgorithm",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ClusterAlgorithm = 'grid' | 'kmeans' | 'optimizedKmeans' | 'auto' | 'custom';"
+        },
+        {
+          "name": "ClusterContext",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ClusterContext {\n    readonly scale: number;\n    readonly distance: number;\n    readonly iterations: number;\n}"
+        },
+        {
+          "name": "ClusterInputPoint",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ClusterInputPoint extends XY {\n    readonly id: string;\n    readonly coordinate: Position;\n}"
+        },
+        {
+          "name": "ClusterLabelOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ClusterLabelOptions extends ClusterLabelStyle {\n    readonly enabled?: boolean;\n}"
+        },
+        {
+          "name": "ClusterLabelStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ClusterLabelStyle {\n    readonly color?: string;\n    readonly fontSize?: number;\n    readonly offset?: Position;\n}"
+        },
+        {
+          "name": "ClusterMarkerStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ClusterMarkerStyle extends PointAppearance {\n    readonly color?: string;\n}"
+        },
+        {
+          "name": "ClusterOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ClusterOptions {\n    readonly marker?: ClusterMarkerStyle;\n    readonly noiseStyle?: ClusterMarkerStyle;\n    readonly label?: false | ClusterLabelOptions;\n    readonly allowOverlap?: boolean;\n    readonly overlap?: ClusterOverlapOptions;\n    readonly enabled: boolean;\n    readonly algorithm?: ClusterAlgorithm;\n    readonly cellSize?: number;\n    readonly minPoints?: number;\n    readonly distance?: number;\n    readonly iterations?: number;\n    readonly threshold?: number;\n    readonly zones?: readonly ClusterZone[];\n    readonly customAlgorithm?: CustomClusterAlgorithm;\n}"
+        },
+        {
+          "name": "ClusterOverlapOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ClusterOverlapOptions {\n    readonly gap?: number;\n    readonly maxDisplacement?: number;\n    readonly iterations?: number;\n    readonly maxWork?: number;\n}"
+        },
+        {
+          "name": "ClusterZone",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ClusterZone {\n    readonly marker?: ClusterMarkerStyle;\n    readonly label?: false | ClusterLabelOptions;\n    readonly from: number;\n    readonly to?: number;\n    readonly radius?: number;\n    readonly color?: string;\n}"
+        },
+        {
+          "name": "ColorClass",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ColorClass {\n    readonly from?: number;\n    readonly to?: number;\n    readonly color: string;\n    readonly name?: string;\n}"
+        },
+        {
+          "name": "ColorScale",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ColorScale {\n    readonly domain?: readonly [\n        number,\n        number\n    ];\n    readonly colors?: readonly [\n        string,\n        string\n    ];\n    readonly stops?: readonly ColorStop[];\n    readonly classes?: readonly ColorClass[];\n    readonly type?: \"linear\" | \"logarithmic\";\n    readonly reversed?: boolean;\n    readonly missingColor?: string;\n}"
+        },
+        {
+          "name": "ColorScaleClass",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ColorScaleClass {\n    readonly index: number;\n    readonly from: number | undefined;\n    readonly to: number | undefined;\n    readonly name: string | undefined;\n    readonly color: string;\n}"
+        },
+        {
+          "name": "ColorScaleDescription",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ColorScaleDescription {\n    readonly kind: \"gradient\" | \"classes\";\n    readonly type: \"linear\" | \"logarithmic\";\n    readonly domain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly reversed: boolean;\n    readonly stops: readonly ColorStop[];\n    readonly ticks: readonly ColorScaleTick[];\n    readonly classes: readonly ColorScaleClass[];\n    readonly missingColor: string;\n}"
+        },
+        {
+          "name": "ColorScaleDescriptionOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ColorScaleDescriptionOptions {\n    readonly tickCount?: number;\n    readonly tickValues?: readonly number[];\n}"
+        },
+        {
+          "name": "ColorScaleSample",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ColorScaleSample {\n    readonly value: number | null | undefined;\n    readonly availability: \"value\" | \"null\" | \"absent\";\n    readonly kind: \"gradient\" | \"classes\";\n    readonly color: string;\n    readonly offset: number | undefined;\n    readonly classIndex: number | undefined;\n}"
+        },
+        {
+          "name": "ColorScaleSampler",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ColorScaleSampler {\n    readonly classCount: number;\n    readonly classIndexAt: (value: number | null | undefined) => number | undefined;\n    readonly sample: (value: number | null | undefined) => MapResult<ColorScaleSample>;\n}"
+        },
+        {
+          "name": "ColorScaleTick",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ColorScaleTick {\n    readonly value: number;\n    readonly offset: number;\n    readonly color: string;\n}"
+        },
+        {
+          "name": "ColorStop",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ColorStop {\n    readonly offset: number;\n    readonly color: string;\n}"
+        },
+        {
+          "name": "configureMapCache",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function configureMapCache(data: PreparedMap, options?: MapCacheOptions): MapResult<MapCacheStats>;"
+        },
+        {
+          "name": "ContourFieldSampler",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ContourFieldSampler {\n    valueAt(coordinate: Position): number | undefined;\n}"
+        },
+        {
+          "name": "ContourGrid",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ContourGrid {\n    readonly x: readonly number[];\n    readonly y: readonly number[];\n    readonly values: readonly (number | null | undefined)[];\n}"
+        },
+        {
+          "name": "ContourLayerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ContourLayerOptions {\n    readonly id: string;\n    readonly name?: string;\n    readonly source: SourceMetadata;\n    readonly coordinateSpace?: CoordinateSpace;\n    readonly levels?: readonly number[];\n    readonly interval?: number;\n    readonly offset?: number;\n    readonly colorScale?: ColorScale;\n    readonly areaStyle?: AreaStyle;\n    readonly lineStyle?: Omit<RouteAppearance, \"body\" | \"startMarker\" | \"endMarker\"> & {\n        readonly color?: string;\n    };\n    readonly affectsMapView?: boolean;\n    readonly prepareField?: boolean;\n}"
+        },
+        {
+          "name": "ContourSamples",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ContourSamples {\n    readonly points: readonly Readonly<{\n        x: number;\n        y: number;\n        value?: number | null;\n    }>[];\n}"
+        },
+        {
+          "name": "CoordinateSpace",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type CoordinateSpace = 'geographic' | 'planar';"
+        },
+        {
+          "name": "createColorScaleSampler",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createColorScaleSampler(options?: ColorScale, values?: readonly number[]): MapResult<ColorScaleSampler>;"
+        },
+        {
+          "name": "createContourFieldColorSampler",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createContourFieldColorSampler(field: PreparedContourField, scale?: ColorScale): MapResult<HeatmapColorSampler>;"
+        },
+        {
+          "name": "createContourFieldSampler",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createContourFieldSampler(field: PreparedContourField): MapResult<ContourFieldSampler>;"
+        },
+        {
+          "name": "createDistanceBands",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createDistanceBands(center: Position, bands: readonly DistanceBand[]): MapResult<DistanceBandGeometry>;"
+        },
+        {
+          "name": "createHeatmapColorSampler",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createHeatmapColorSampler(grid: PreparedHeatmapGrid, scale?: ColorScale): MapResult<HeatmapColorSampler>;"
+        },
+        {
+          "name": "createHeatmapSampler",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createHeatmapSampler(grid: PreparedHeatmapGrid, options?: HeatmapSamplerOptions): MapResult<HeatmapSampler>;"
+        },
+        {
+          "name": "createMapCatalog",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createMapCatalog(entries?: readonly MapCatalogEntryInput[]): MapResult<MapCatalog>;"
+        },
+        {
+          "name": "createProjection",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function createProjection(input: ProjectionInput): Projection;"
+        },
+        {
+          "name": "CsvMapData",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface CsvMapData extends JoinedMapData {\n    readonly table: DataTable;\n}"
+        },
+        {
+          "name": "CsvOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface CsvOptions {\n    readonly skipEmptyLines?: boolean;\n    readonly delimiter?: string;\n    readonly header?: boolean;\n    readonly maxRows?: number;\n    readonly maxColumns?: number;\n    readonly maxChars?: number;\n}"
+        },
+        {
+          "name": "CustomClusterAlgorithm",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type CustomClusterAlgorithm = (points: readonly ClusterInputPoint[], context: ClusterContext) => readonly (readonly string[])[];"
+        },
+        {
+          "name": "DataTable",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface DataTable {\n    readonly columns: readonly string[];\n    readonly rows: readonly (readonly string[])[];\n}"
+        },
+        {
+          "name": "describeBubbleScale",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function describeBubbleScale(layer: PreparedPointLayer, options?: BubbleScaleDescriptionOptions): MapResult<BubbleScaleDescription>;"
+        },
+        {
+          "name": "describeColorScale",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function describeColorScale(options?: ColorScale, values?: readonly number[], settings?: ColorScaleDescriptionOptions): MapResult<ColorScaleDescription>;"
+        },
+        {
+          "name": "DistanceBand",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface DistanceBand {\n    readonly id: string;\n    readonly maxKm: number;\n    readonly name?: string;\n}"
+        },
+        {
+          "name": "DistanceBandGeometry",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface DistanceBandGeometry {\n    readonly type: \"FeatureCollection\";\n    readonly features: readonly {\n        readonly type: \"Feature\";\n        readonly id: string;\n        readonly properties: {\n            readonly name: string;\n            readonly minKm: number;\n            readonly maxKm: number;\n        };\n        readonly geometry: {\n            readonly type: \"Polygon\";\n            readonly coordinates: readonly (readonly Position[])[];\n        };\n    }[];\n}"
+        },
+        {
+          "name": "estimateLabelWidth",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function estimateLabelWidth(text: string, fontSize: number): number;"
+        },
+        {
+          "name": "exportHeatmapGridBuffers",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function exportHeatmapGridBuffers(grid: PreparedHeatmapGrid): MapResult<HeatmapGridBuffers>;"
+        },
+        {
+          "name": "exportSonificationMidi",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function exportSonificationMidi(timeline: SonificationScore, options?: SonificationMidiOptions): MapResult<Uint8Array>;"
+        },
+        {
+          "name": "exportSonificationWav",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function exportSonificationWav(timeline: SonificationScore, options?: SonificationWavOptions): MapResult<Uint8Array>;"
+        },
+        {
+          "name": "FitBoundsOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FitBoundsOptions {\n    readonly space?: \"pixels\" | \"projected\";\n    readonly padding?: number;\n    readonly maxZoom?: number;\n}"
+        },
+        {
+          "name": "fitFeatureCamera",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function fitFeatureCamera(frame: MapFrame, id: string): MapCamera | undefined;"
+        },
+        {
+          "name": "fitMapBounds",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function fitMapBounds(frame: MapFrame, bounds: Bounds, options?: FitBoundsOptions): MapResult<MapCamera>;"
+        },
+        {
+          "name": "FlattenedSvgPath",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FlattenedSvgPath {\n    readonly subpaths: readonly PlanarSubpath[];\n    readonly vertexCount: number;\n    readonly bounds: Bounds | undefined;\n    readonly tolerance: number;\n}"
+        },
+        {
+          "name": "flattenSvgPath",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function flattenSvgPath(input: string, options?: SvgPathOptions): MapResult<FlattenedSvgPath>;"
+        },
+        {
+          "name": "FlowBodyClip",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FlowBodyClip {\n    readonly kind: \"circle\";\n    readonly center: XY;\n    readonly radius: number;\n}"
+        },
+        {
+          "name": "FlowBodyStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FlowBodyStyle {\n    readonly shape?: \"stroke\" | \"ribbon\";\n    readonly growTowards?: boolean;\n    readonly fill?: string;\n    readonly fillOpacity?: number;\n    readonly stroke?: string;\n    readonly strokeWidth?: number;\n    readonly tolerance?: number;\n    readonly maxVertices?: number;\n    readonly maxWork?: number;\n}"
+        },
+        {
+          "name": "FlowDatum",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FlowDatum extends RouteAppearance {\n    readonly colorValue?: number | null;\n    readonly id: string;\n    readonly name?: string;\n    readonly from: FlowEndpoint;\n    readonly to: FlowEndpoint;\n    readonly weight?: number | null;\n    readonly color?: string;\n    readonly curvature?: number;\n}"
+        },
+        {
+          "name": "FlowEndpoint",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type FlowEndpoint = Position | string | Readonly<{\n    layerId: string;\n    id: string;\n}>;"
+        },
+        {
+          "name": "FlowLayerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface FlowLayerOptions extends RouteLayerOptions {\n    readonly pointLayers?: readonly PreparedPointLayer[];\n}"
+        },
+        {
+          "name": "FlowPartCut",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type FlowPartCut = 'none' | 'antimeridian' | 'horizon';"
+        },
+        {
+          "name": "GeoCellDatum",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface GeoCellDatum {\n    readonly id: string;\n    readonly name?: string;\n    readonly coordinate: Position;\n    readonly value: number | null;\n}"
+        },
+        {
+          "name": "GeographicBounds",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface GeographicBounds {\n    readonly west: number;\n    readonly east: number;\n    readonly south: number;\n    readonly north: number;\n}"
+        },
+        {
+          "name": "geographicDistanceKm",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function geographicDistanceKm(from: Position, to: Position): number;"
+        },
+        {
+          "name": "GeoHeatmapOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface GeoHeatmapOptions extends AreaLayerOptions {\n    readonly source: SourceMetadata;\n    readonly colSize?: number;\n    readonly rowSize?: number;\n}"
+        },
+        {
+          "name": "Geometry",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type Geometry = Readonly<{\n    type: 'Point';\n    coordinates: Position;\n}> | Readonly<{\n    type: 'MultiPoint' | 'LineString';\n    coordinates: readonly Position[];\n}> | Readonly<{\n    type: 'MultiLineString' | 'Polygon';\n    coordinates: readonly Ring[];\n}> | Readonly<{\n    type: 'MultiPolygon';\n    coordinates: readonly (readonly Ring[])[];\n}> | Readonly<{\n    type: 'GeometryCollection';\n    geometries: readonly Geometry[];\n}>;"
+        },
+        {
+          "name": "getAreaFeature",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getAreaFeature(frame: MapFrame, layerId: string, id: string, viewId?: string): AreaHit | undefined;"
+        },
+        {
+          "name": "getAreaLayerCategories",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getAreaLayerCategories(layer: PreparedAreaLayer): AreaLayerCategories | undefined;"
+        },
+        {
+          "name": "getAreaLayerCategoryIndex",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getAreaLayerCategoryIndex(layer: PreparedAreaLayer, id: string): number | undefined;"
+        },
+        {
+          "name": "getBaseMapFeature",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getBaseMapFeature(frame: MapFrame, id: string, viewId?: string): MapRegion | undefined;"
+        },
+        {
+          "name": "getClusterBounds",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getClusterBounds(frame: MapFrame, layerId: string, id: string, viewId?: string): Bounds | undefined;"
+        },
+        {
+          "name": "getMapCacheStats",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getMapCacheStats(data: PreparedMap): MapResult<MapCacheStats>;"
+        },
+        {
+          "name": "getMapFeature",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getMapFeature(frame: MapFrame, id: string, viewId?: string): MapRegion | undefined;"
+        },
+        {
+          "name": "getMapPoint",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getMapPoint(frame: MapFrame, layerId: string, id: string, viewId?: string): PlannedPoint | undefined;"
+        },
+        {
+          "name": "getMapRoute",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getMapRoute(frame: MapFrame, layerId: string, id: string, viewId?: string): PlannedRoute | undefined;"
+        },
+        {
+          "name": "getMapSourceView",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getMapSourceView(map: PreparedMap): MapResult<MapSourceView | undefined>;"
+        },
+        {
+          "name": "getMapTopologyReport",
+          "kind": "VariableDeclaration",
+          "declaration": "getMapTopologyReport: (map: PreparedMap) => MapTopologyReport | undefined"
+        },
+        {
+          "name": "getMapView",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getMapView(frame: MapFrame, viewId?: string): MapFrame | undefined;"
+        },
+        {
+          "name": "getPreparedMapFeature",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getPreparedMapFeature(data: PreparedMap, id: string | number): MapFeature | undefined;"
+        },
+        {
+          "name": "getPreparedPoint",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function findPreparedPoint(layer: PreparedPointLayer, id: string): PreparedPointDatum | undefined;"
+        },
+        {
+          "name": "getPreparedPointAvailability",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getPreparedPointAvailability(layer: PreparedPointLayer, id: string): 'absent' | 'null' | 'value' | undefined;"
+        },
+        {
+          "name": "getPreparedRouteAvailability",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getPreparedRouteAvailability(layer: PreparedRouteLayer, id: string): 'absent' | 'null' | 'value' | undefined;"
+        },
+        {
+          "name": "getRasterProviderInfo",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getRasterProviderInfo(provider: RasterProviderName): MapResult<RasterProviderInfo>;"
+        },
+        {
+          "name": "getTilePoint",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getTilePoint(frame: MapFrame, layerId: string, id: string): TilePoint | undefined;"
+        },
+        {
+          "name": "getVisiblePointAt",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getVisiblePointAt(frame: PointLayerFrame, index: number): PlannedPoint | undefined;"
+        },
+        {
+          "name": "getVisiblePointIndex",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function getVisiblePointIndex(frame: PointLayerFrame, id: string): number | undefined;"
+        },
+        {
+          "name": "HeatmapColorSampler",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HeatmapColorSampler {\n    readonly domain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly quantization: 0;\n    at(value: number | null | undefined): HeatmapRgba;\n    write(value: number | null | undefined, target: Uint8ClampedArray, offset: number): boolean;\n}"
+        },
+        {
+          "name": "HeatmapGridBuffers",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HeatmapGridBuffers {\n    readonly columns: number;\n    readonly rows: number;\n    readonly values: Float64Array;\n    readonly valid: Uint8Array;\n    readonly sourceIndices: Int32Array;\n    readonly sourceCoordinates: Float64Array;\n    readonly sourceValues: Float64Array;\n    readonly sourceValid: Uint8Array;\n    readonly sourceAvailability: Uint8Array;\n}"
+        },
+        {
+          "name": "HeatmapGridCell",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HeatmapGridCell extends HeatmapGridCellInput {\n    readonly name: string;\n    readonly availability: \"value\" | \"null\" | \"absent\";\n}"
+        },
+        {
+          "name": "HeatmapGridCellInput",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HeatmapGridCellInput {\n    readonly id: string;\n    readonly name?: string;\n    readonly coordinate: Position;\n    readonly value?: number | null;\n}"
+        },
+        {
+          "name": "HeatmapGridOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HeatmapGridOptions {\n    readonly colSize: number;\n    readonly rowSize: number;\n    readonly missing?: \"transparent\" | \"nearest\";\n    readonly irregular?: \"reject\" | \"nearest\";\n    readonly wrapLongitude?: boolean;\n    readonly interpolateAroundMissing?: boolean;\n    readonly tolerance?: number;\n    readonly maxSourceCells?: number;\n    readonly maxGridCells?: number;\n    readonly maxBufferBytes?: number;\n}"
+        },
+        {
+          "name": "HeatmapLayerGridOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HeatmapLayerGridOptions extends Omit<HeatmapGridOptions, \"colSize\" | \"rowSize\"> {\n    readonly colSize?: number;\n    readonly rowSize?: number;\n}"
+        },
+        {
+          "name": "HeatmapRgba",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type HeatmapRgba = readonly [\n    number,\n    number,\n    number,\n    number\n];"
+        },
+        {
+          "name": "HeatmapSample",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HeatmapSample {\n    readonly value: number;\n    readonly kind: \"original\" | \"bilinear\" | \"nearest\";\n    readonly derived: boolean;\n    readonly contributors: readonly Readonly<{\n        id: string;\n        index: number;\n        weight: number;\n    }>[];\n}"
+        },
+        {
+          "name": "HeatmapSampler",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HeatmapSampler {\n    readonly method: \"bilinear\" | \"nearest\";\n    readonly maskBytes: number;\n    sample(coordinate: Position): HeatmapSample | undefined;\n    valueAt(coordinate: Position): number | undefined;\n    sourceIndexAt(coordinate: Position): number | undefined;\n}"
+        },
+        {
+          "name": "HeatmapSamplerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HeatmapSamplerOptions {\n    readonly method?: \"bilinear\" | \"nearest\";\n    readonly sourceIds?: readonly string[];\n}"
+        },
+        {
+          "name": "HiddenColorClasses",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface HiddenColorClasses {\n    readonly regions?: readonly number[];\n    readonly layers?: Readonly<Record<string, readonly number[]>>;\n}"
+        },
+        {
+          "name": "hitTestArea",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function hitTestArea(frame: MapFrame, x: number, y: number, layerId?: string, tolerance?: number): AreaHit | undefined;"
+        },
+        {
+          "name": "hitTestMap",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function hitTestMap(frame: MapFrame, x: number, y: number, tolerance?: number): MapRegion | undefined;"
+        },
+        {
+          "name": "hitTestPoint",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function hitTestPoint(frame: MapFrame, x: number, y: number, tolerance?: number, layerId?: string): PlannedPoint | undefined;"
+        },
+        {
+          "name": "hitTestRoute",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function hitTestRoute(frame: MapFrame, x: number, y: number, tolerance?: number, layerId?: string): PlannedRoute | undefined;"
+        },
+        {
+          "name": "hitTestTile",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function hitTestTile(frame: MapFrame, x: number, y: number, layerId?: string): TilePoint | undefined;"
+        },
+        {
+          "name": "importSvgMap",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function importSvgMap(input: string, options: SvgMapImportOptions): MapResult<SvgMapImport>;"
+        },
+        {
+          "name": "InjectedSourceTransform",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface InjectedSourceTransform {\n    readonly crs: string;\n    readonly toWgs84: (coordinate: Position, context: SourceTransformContext) => Position | undefined;\n}"
+        },
+        {
+          "name": "insetForCoordinate",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function insetForCoordinate(frame: MapFrame, coordinate: Position): string | undefined;"
+        },
+        {
+          "name": "InsetViewport",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface InsetViewport {\n    readonly x: number;\n    readonly y: number;\n    readonly width: number;\n    readonly height: number;\n    readonly units?: \"percent\" | \"pixels\";\n}"
+        },
+        {
+          "name": "isPreparedMap",
+          "kind": "VariableDeclaration",
+          "declaration": "isPreparedMap: (value: unknown) => value is PreparedMap"
+        },
+        {
+          "name": "isPreparedMapData",
+          "kind": "VariableDeclaration",
+          "declaration": "isPreparedMapData: (value: unknown) => value is PreparedMapData"
+        },
+        {
+          "name": "isPreparedPointImage",
+          "kind": "VariableDeclaration",
+          "declaration": "isPreparedPointImage: (value: unknown) => value is PreparedPointImage"
+        },
+        {
+          "name": "isPreparedPointSymbol",
+          "kind": "VariableDeclaration",
+          "declaration": "isPreparedPointSymbol: (value: unknown) => value is PreparedPointSymbol"
+        },
+        {
+          "name": "JoinedMapData",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface JoinedMapData {\n    readonly data: readonly MapDatum[];\n    readonly unmatchedKeys: readonly string[];\n}"
+        },
+        {
+          "name": "joinMapData",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function joinMapData(map: PreparedMap, input: readonly unknown[], options?: JoinMapDataOptions): MapResult<JoinedMapData>;"
+        },
+        {
+          "name": "JoinMapDataOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface JoinMapDataOptions {\n    readonly joinBy?: string | readonly [\n        string,\n        string\n    ] | null;\n    readonly valueKey?: string;\n}"
+        },
+        {
+          "name": "JsonValue",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type JsonValue = null | boolean | number | string | readonly JsonValue[] | {\n    readonly [key: string]: JsonValue;\n};"
+        },
+        {
+          "name": "LabelAlign",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type LabelAlign = 'left' | 'center' | 'right';"
+        },
+        {
+          "name": "LabelCandidate",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LabelCandidate extends LabelFont {\n    readonly id: string;\n    readonly text: string;\n    readonly anchor: XY;\n    readonly priority?: number;\n    readonly fontSize?: number;\n    readonly lineHeight?: number;\n    readonly offset?: XY;\n    readonly positions?: readonly LabelPosition[];\n    readonly distance?: number;\n    readonly rotation?: number;\n    readonly align?: LabelAlign;\n    readonly verticalAlign?: LabelVerticalAlign;\n    readonly richText?: LabelRichText;\n    readonly connector?: LabelConnector;\n}"
+        },
+        {
+          "name": "LabelClip",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type LabelClip = Readonly<{\n    type: 'ellipse';\n    bounds: Bounds;\n}> | Readonly<{\n    type: 'polygon';\n    points: readonly XY[];\n}>;"
+        },
+        {
+          "name": "LabelConnector",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LabelConnector {\n    readonly gap?: number;\n    readonly minLength?: number;\n}"
+        },
+        {
+          "name": "LabelFont",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LabelFont {\n    readonly fontFamily?: string;\n    readonly fontWeight?: \"normal\" | \"bold\";\n    readonly fontStyle?: \"normal\" | \"italic\";\n}"
+        },
+        {
+          "name": "LabelLayout",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LabelLayout {\n    readonly labels: readonly PlacedLabel[];\n    readonly candidateCount: number;\n    readonly rejectedCount: number;\n    readonly limitReached: boolean;\n}"
+        },
+        {
+          "name": "LabelLayoutOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LabelLayoutOptions {\n    readonly width: number;\n    readonly height: number;\n    readonly maxLabels?: number;\n    readonly padding?: number;\n    readonly allowOverlap?: boolean;\n    readonly allowOutside?: boolean;\n    readonly clip?: LabelClip;\n    readonly maxVisits?: number;\n    readonly maxComparisons?: number;\n    readonly maxTextCharacters?: number;\n    readonly maxTextRuns?: number;\n    readonly measureText?: (text: string, fontSize: number, font?: Readonly<LabelFont>) => number;\n}"
+        },
+        {
+          "name": "LabelPosition",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type LabelPosition = 'center' | 'above' | 'below' | 'left' | 'right';"
+        },
+        {
+          "name": "LabelRichText",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LabelRichText {\n    readonly lines: readonly Readonly<{\n        runs: readonly LabelTextRun[];\n    }>[];\n}"
+        },
+        {
+          "name": "LabelTextRun",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface LabelTextRun extends LabelFont {\n    readonly text: string;\n    readonly fontSize?: number;\n    readonly color?: string;\n}"
+        },
+        {
+          "name": "LabelVerticalAlign",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type LabelVerticalAlign = 'top' | 'middle' | 'bottom';"
+        },
+        {
+          "name": "layoutLabels",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function layoutLabels(candidates: readonly LabelCandidate[], options: LabelLayoutOptions): MapResult<LabelLayout>;"
+        },
+        {
+          "name": "lonLatToPixel",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function lonLatToPixel(frame: MapFrame, point: Position, viewId?: string): XY;"
+        },
+        {
+          "name": "MapAnchor",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type MapAnchor = Readonly<{\n    offset?: XY;\n}> & (Readonly<{\n    type: 'coordinate';\n    coordinate: Position;\n    viewId?: string;\n}> | Readonly<{\n    type: 'source-coordinate';\n    coordinate: Position;\n    coordinateSpace: import('./types.js').CoordinateSpace;\n    viewId?: string;\n}> | Readonly<{\n    type: 'projected';\n    coordinate: Position;\n    viewId?: string;\n}> | Readonly<{\n    type: 'region';\n    id: string;\n    viewId?: string;\n}> | Readonly<{\n    type: 'point' | 'area';\n    layerId: string;\n    id: string;\n    viewId?: string;\n}> | Readonly<{\n    type: 'tile';\n    layerId: string;\n    id: string;\n}> | Readonly<{\n    type: 'route';\n    layerId: string;\n    id: string;\n    ratio?: number;\n    viewId?: string;\n}> | Readonly<{\n    type: 'pixel';\n    x: number;\n    y: number;\n    viewId?: string;\n}>);"
+        },
+        {
+          "name": "MapCacheCounts",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCacheCounts {\n    readonly projections: number;\n    readonly layouts: number;\n    readonly geographic: number;\n    readonly partitionIndexes: number;\n}"
+        },
+        {
+          "name": "MapCacheOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCacheOptions {\n    readonly maxProjections?: number;\n    readonly maxLayouts?: number;\n    readonly geographic?: boolean;\n}"
+        },
+        {
+          "name": "MapCachePolicy",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCachePolicy {\n    readonly maxProjections: number;\n    readonly maxLayouts: number;\n    readonly geographic: boolean;\n}"
+        },
+        {
+          "name": "MapCacheStats",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCacheStats {\n    readonly own: MapCacheCounts;\n    readonly totals: MapCacheCounts;\n    readonly derivedSources: number;\n    readonly policy: MapCachePolicy;\n}"
+        },
+        {
+          "name": "MapCamera",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCamera {\n    readonly zoom: number;\n    readonly panX: number;\n    readonly panY: number;\n}"
+        },
+        {
+          "name": "MapCatalog",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCatalog {\n    readonly schema: \"neural-map-catalog/1\";\n    readonly entries: readonly MapCatalogEntry[];\n}"
+        },
+        {
+          "name": "MapCatalogEntry",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCatalogEntry {\n    readonly id: string;\n    readonly title: string;\n    readonly format: \"geojson\" | \"topojson\";\n    readonly objectName?: string;\n    readonly idProperty?: string;\n    readonly nameProperty?: string;\n    readonly source: SourceMetadata;\n    readonly urls: readonly string[];\n    readonly sha256: string;\n    readonly bytes: number;\n    readonly count: Readonly<{\n        features: number;\n        positions: number;\n    }>;\n    readonly resolution: string;\n    readonly coordinateSpace: CoordinateSpace;\n    readonly bounds: CatalogBounds;\n    readonly viewRecommendations: readonly MapViewRecommendation[];\n    readonly insets: readonly MapCatalogInset[];\n    readonly notes: readonly string[];\n}"
+        },
+        {
+          "name": "MapCatalogEntryInput",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type MapCatalogEntryInput = Omit<MapCatalogEntry, 'viewRecommendations' | 'insets' | 'notes'> & Partial<Pick<MapCatalogEntry, 'viewRecommendations' | 'insets' | 'notes'>>;"
+        },
+        {
+          "name": "MapCatalogInset",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCatalogInset {\n    readonly id: string;\n    readonly name?: string;\n    readonly featureIds?: readonly string[];\n    readonly geoBounds?: GeographicBounds;\n    readonly geoPolygon?: MapInsetOptions[\"geoPolygon\"];\n    readonly viewport: InsetViewport;\n    readonly projection?: ProjectionOptions;\n}"
+        },
+        {
+          "name": "MapColorAxis",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapColorAxis {\n    readonly id: string;\n    readonly title?: string;\n    readonly regions?: boolean;\n    readonly layers: readonly string[];\n    readonly scale?: ColorScale;\n}"
+        },
+        {
+          "name": "MapCsvOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCsvOptions extends CsvOptions {\n    readonly idColumn?: string | number;\n    readonly valueColumn?: string | number;\n    readonly mapKey?: string;\n    readonly decimalPoint?: \".\" | \",\";\n}"
+        },
+        {
+          "name": "MapDatum",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapDatum {\n    readonly featureId: string;\n    readonly value: number | null;\n}"
+        },
+        {
+          "name": "MapDiagnostic",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapDiagnostic {\n    readonly code: string;\n    readonly message: string;\n    readonly path: string;\n}"
+        },
+        {
+          "name": "MapDrawTarget",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type MapDrawTarget = Readonly<{\n    kind: 'source' | 'labels' | 'markers';\n}> | Readonly<{\n    kind: 'raster' | 'area' | 'tile' | 'route' | 'point';\n    layerId: string;\n}>;"
+        },
+        {
+          "name": "MapFeature",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapFeature {\n    readonly properties: Readonly<Record<string, JsonValue>>;\n    readonly id: string;\n    readonly name: string;\n    readonly geometry: Geometry | null;\n}"
+        },
+        {
+          "name": "MapFlowColumns",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapFlowColumns extends MapMeasurementColumns {\n    readonly from: string;\n    readonly to: string;\n    readonly fromLayer?: string;\n    readonly toLayer?: string;\n}"
+        },
+        {
+          "name": "MapFrame",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapFrame {\n    readonly colorAxes?: readonly ResolvedMapColorAxis[];\n    readonly stack: readonly MapStackEntry[];\n    readonly coordinateSpace: CoordinateSpace;\n    readonly insets: readonly MapInsetFrame[];\n    readonly rasterLayers: readonly RasterLayerFrame[];\n    readonly layers: readonly MapLayerInfo[];\n    readonly schema: \"neural-map-scene/1\";\n    readonly width: number;\n    readonly height: number;\n    readonly projectionModel: Projection;\n    readonly projection: ProjectionName;\n    readonly cameraLimits: readonly [\n        number,\n        number\n    ];\n    readonly camera: MapCamera;\n    readonly features: readonly MapRegion[];\n    readonly baseFeatures: readonly MapRegion[];\n    readonly layout: MapLayout;\n    readonly tileLayers: readonly TileLayerFrame[];\n    readonly areaLayers: readonly AreaLayerFrame[];\n    readonly pointLayers: readonly PointLayerFrame[];\n    readonly routeLayers: readonly RouteLayerFrame[];\n    readonly viewTransform: Readonly<{\n        scale: number;\n        offsetX: number;\n        offsetY: number;\n    }>;\n    readonly markers: readonly PlannedMarker[];\n    readonly unmatchedDataIds: readonly string[];\n    readonly missingValueCount: number;\n    readonly vertexCount: number;\n    readonly source: SourceMetadata;\n    readonly colorDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly transform: Readonly<{\n        scale: number;\n        offsetX: number;\n        offsetY: number;\n    }>;\n}"
+        },
+        {
+          "name": "mapInsetAt",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function mapInsetAt(frame: MapFrame, x: number, y: number): MapInsetFrame | undefined;"
+        },
+        {
+          "name": "MapInsetFrame",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapInsetFrame {\n    readonly id: string;\n    readonly name: string;\n    readonly bounds: Bounds;\n    readonly field: readonly XY[];\n    readonly shape: \"rectangle\" | \"ellipse\" | \"polygon\";\n    readonly background: string;\n    readonly borderColor: string;\n    readonly borderWidth: number;\n    readonly frame: MapFrame;\n}"
+        },
+        {
+          "name": "MapInsetOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapInsetOptions {\n    readonly id: string;\n    readonly name?: string;\n    readonly featureIds?: readonly string[];\n    readonly geoBounds?: GeographicBounds;\n    readonly geoPolygon?: Readonly<{\n        type: \"Polygon\";\n        coordinates: readonly Ring[];\n    }>;\n    readonly viewport: InsetViewport;\n    readonly viewBounds?: Bounds;\n    readonly projection?: ProjectionInput;\n    readonly camera?: MapCamera;\n    readonly zoomLimits?: readonly [\n        number,\n        number\n    ];\n    readonly padding?: number;\n    readonly shape?: \"rectangle\" | \"ellipse\";\n    readonly field?: readonly XY[];\n    readonly fieldUnits?: \"percent\" | \"pixels\";\n    readonly background?: string;\n    readonly borderColor?: string;\n    readonly borderWidth?: number;\n}"
+        },
+        {
+          "name": "MapLayerInfo",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapLayerInfo {\n    readonly id: string;\n    readonly name: string;\n    readonly type: \"point\" | \"bubble\" | \"line\" | \"flow\" | \"area\" | \"geoheatmap\" | \"tilemap\" | \"raster\";\n    readonly visible: boolean;\n    readonly color: string;\n    readonly totalCount: number;\n}"
+        },
+        {
+          "name": "MapLayerOrderEntry",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapLayerOrderEntry {\n    readonly target: MapDrawTarget;\n    readonly zIndex: number;\n}"
+        },
+        {
+          "name": "MapLayout",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapLayout {\n    readonly key: string;\n    readonly features: readonly MapRegion[];\n}"
+        },
+        {
+          "name": "MapLineColumns",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapLineColumns extends MapMeasurementColumns {\n    readonly startX: string;\n    readonly startY: string;\n    readonly endX: string;\n    readonly endY: string;\n}"
+        },
+        {
+          "name": "MapMarker",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapMarker {\n    readonly coordinateSpace?: CoordinateSpace;\n    readonly id: string;\n    readonly name: string;\n    readonly coordinate: Position;\n    readonly value?: number;\n}"
+        },
+        {
+          "name": "MapMeasurementColumns",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapMeasurementColumns {\n    readonly id: string;\n    readonly name?: string;\n    readonly value?: string;\n    readonly colorValue?: string;\n}"
+        },
+        {
+          "name": "MapPlanOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapPlanOptions {\n    readonly regionNames?: Readonly<Record<string, string>>;\n    readonly colorAxes?: readonly MapColorAxis[];\n    readonly hiddenColorClasses?: HiddenColorClasses;\n    readonly layerOrder?: readonly MapLayerOrderEntry[];\n    readonly regionVisibility?: RegionVisibilityOptions;\n    readonly viewBounds?: Bounds;\n    readonly viewGeometry?: PreparedMap;\n    readonly insets?: readonly MapInsetOptions[];\n    readonly rasterLayers?: readonly PreparedRasterLayer[];\n    readonly hiddenLayers?: readonly string[];\n    readonly width: number;\n    readonly height: number;\n    readonly projection?: ProjectionInput;\n    readonly zoomLimits?: readonly [\n        number,\n        number\n    ];\n    readonly camera?: MapCamera;\n    readonly data?: readonly MapDatum[] | PreparedMapData;\n    readonly markers?: readonly MapMarker[];\n    readonly tileLayers?: readonly PreparedTileLayer[];\n    readonly areaLayers?: readonly PreparedAreaLayer[];\n    readonly pointLayers?: readonly PreparedPointLayer[];\n    readonly routeLayers?: readonly PreparedRouteLayer[];\n    readonly colorScale?: ColorScale;\n    readonly padding?: number;\n    readonly colors?: Readonly<Record<string, string>>;\n}"
+        },
+        {
+          "name": "MapPointColumns",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapPointColumns extends MapMeasurementColumns {\n    readonly x: string;\n    readonly y: string;\n}"
+        },
+        {
+          "name": "MapQueryItem",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type MapQueryItem = ItemBase & (Readonly<{\n    kind: 'region' | 'area';\n    feature: MapRegion;\n}> | Readonly<{\n    kind: 'point' | 'bubble' | 'cluster';\n    point: PlannedPoint;\n}> | Readonly<{\n    kind: 'tile';\n    tile: TilePoint;\n}> | Readonly<{\n    kind: 'route';\n    route: PlannedRoute;\n}> | Readonly<{\n    kind: 'marker';\n    marker: PlannedMarker;\n}>);"
+        },
+        {
+          "name": "MapQueryKind",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type MapQueryKind = 'region' | 'area' | 'tile' | 'point' | 'bubble' | 'cluster' | 'route' | 'marker';"
+        },
+        {
+          "name": "MapQueryOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapQueryOptions {\n    readonly kinds?: readonly MapQueryKind[];\n    readonly layers?: readonly string[];\n    readonly excludeLayers?: readonly string[];\n    readonly tolerance?: number;\n    readonly maxItems?: number;\n}"
+        },
+        {
+          "name": "MapQueryRef",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapQueryRef {\n    readonly kind: MapQueryKind;\n    readonly id: string;\n    readonly layerId: string | undefined;\n    readonly viewId: string;\n}"
+        },
+        {
+          "name": "MapQueryResult",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapQueryResult {\n    readonly items: readonly MapQueryItem[];\n    readonly truncated: boolean;\n    readonly viewId: string | undefined;\n    readonly coordinateSpace: \"geographic\" | \"planar\" | undefined;\n}"
+        },
+        {
+          "name": "MapRegion",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapRegion {\n    readonly classHidden?: true;\n    readonly properties?: Readonly<Record<string, JsonValue>>;\n    readonly viewId?: string;\n    readonly id: string;\n    readonly name: string;\n    readonly polygons: readonly ProjectedPolygon[];\n    readonly lines: readonly (readonly XY[])[];\n    readonly points: readonly XY[];\n    readonly path: string;\n    readonly linePath: string;\n    readonly boundaryLines?: readonly (readonly XY[])[];\n    readonly boundaryPath?: string;\n    readonly value: number | null;\n    readonly availability: \"value\" | \"null\" | \"absent\";\n    readonly color: string;\n    readonly anchor: XY | undefined;\n    readonly bounds: Bounds | undefined;\n}"
+        },
+        {
+          "name": "MapRegionStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapRegionStyle {\n    readonly id: string;\n    readonly value: number | null;\n    readonly availability: \"value\" | \"null\" | \"absent\";\n    readonly color: string;\n}"
+        },
+        {
+          "name": "MapResult",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type MapResult<T> = Readonly<{\n    status: 'ok';\n    value: T;\n}> | Readonly<{\n    status: 'invalid';\n    diagnostic: MapDiagnostic;\n}>;"
+        },
+        {
+          "name": "MapRowsOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapRowsOptions {\n    readonly keys?: readonly string[];\n    readonly idKey?: string;\n    readonly valueKey?: string;\n    readonly nameKey?: string;\n    readonly maxRows?: number;\n    readonly maxColumns?: number;\n    readonly maxCells?: number;\n    readonly maxCharacters?: number;\n}"
+        },
+        {
+          "name": "MapSeriesOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapSeriesOptions extends Omit<AreaLayerOptions, \"data\"> {\n    readonly source?: SourceMetadata;\n    readonly map?: PreparedMap;\n    readonly coordinateSpace?: CoordinateSpace;\n    readonly maxRows?: number;\n    readonly maxVertices?: number;\n    readonly maxFeatures?: number;\n}"
+        },
+        {
+          "name": "MapSeriesRecord",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapSeriesRecord {\n    readonly id: string | number;\n    readonly name?: string;\n    readonly geometry?: Geometry | null;\n    readonly properties?: Readonly<Record<string, JsonValue>>;\n    readonly value?: number | null;\n}"
+        },
+        {
+          "name": "MapSourceView",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapSourceView {\n    readonly projection?: ProjectionOptions;\n    readonly insets: readonly MapInsetOptions[];\n    readonly center?: Position;\n    readonly sourceZoom?: number;\n    readonly original: JsonValue;\n    readonly warnings: readonly MapDiagnostic[];\n}"
+        },
+        {
+          "name": "MapStackEntry",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapStackEntry {\n    readonly target: MapDrawTarget;\n    readonly index: number;\n    readonly zIndex: number;\n    readonly order: number;\n}"
+        },
+        {
+          "name": "MapTableCell",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type MapTableCell = string | number | boolean | null | undefined;"
+        },
+        {
+          "name": "MapTableData",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapTableData extends JoinedMapData {\n    readonly table: NormalizedMapRows;\n    readonly matches: readonly MapTableMatch[];\n}"
+        },
+        {
+          "name": "MapTableInput",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapTableInput {\n    readonly columns: readonly string[];\n    readonly rows: readonly (readonly MapTableCell[])[];\n}"
+        },
+        {
+          "name": "MapTableMatch",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapTableMatch {\n    readonly sourceIndex: number;\n    readonly featureId: string | undefined;\n}"
+        },
+        {
+          "name": "MapTableOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapTableOptions extends MapRowsOptions {\n    readonly joinBy?: \"key\" | \"position\";\n    readonly mapKey?: string;\n}"
+        },
+        {
+          "name": "MapTableTransform",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapTableTransform {\n    readonly schema: \"neural-map-table-transform/1\";\n    readonly original: MapTableInput;\n    readonly table: MapTableInput;\n    readonly sourceRows: readonly number[];\n    readonly sourceColumns: readonly number[];\n    readonly transposed: boolean;\n}"
+        },
+        {
+          "name": "MapTableTransformOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapTableTransformOptions {\n    readonly startRow?: number;\n    readonly endRow?: number;\n    readonly startColumn?: number;\n    readonly endColumn?: number;\n    readonly transpose?: boolean;\n    readonly maxRows?: number;\n    readonly maxColumns?: number;\n    readonly maxCells?: number;\n    readonly maxCharacters?: number;\n}"
+        },
+        {
+          "name": "MapTextTableOptions",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type MapTextTableOptions = Pick<MapCsvOptions, 'idColumn' | 'valueColumn' | 'mapKey' | 'decimalPoint'>;"
+        },
+        {
+          "name": "MapTopologyAmbiguityReason",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type MapTopologyAmbiguityReason = 'quantized-self-intersection' | 'spherical-ring-winding' | 'nonproper-boundary-contact';"
+        },
+        {
+          "name": "MapTopologyReport",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapTopologyReport {\n    readonly schema: \"neural-map-topology-report/1\";\n    readonly scope: \"source\";\n    readonly coordinateSpace: CoordinateSpace;\n    readonly quantization: Position | undefined;\n    readonly polygons: number;\n    readonly rings: number;\n    readonly zeroAreaRings: number;\n    readonly seamClosures: number;\n    readonly sphericalPolygons: number;\n    readonly recognizedSphericalPolygons: number;\n    readonly unsupportedSphericalPolygons: number;\n    readonly quantizedSelfIntersections: number;\n    readonly nonProperContacts: number;\n    readonly ambiguous: boolean;\n    readonly samples: readonly MapTopologySample[];\n    readonly samplesTruncated: boolean;\n    readonly work: Readonly<{\n        visits: number;\n        comparisons: number;\n        maxVisits: number;\n        maxComparisons: number;\n    }>;\n}"
+        },
+        {
+          "name": "MapTopologySample",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapTopologySample {\n    readonly featureId: string;\n    readonly path: string;\n    readonly reason: MapTopologyAmbiguityReason;\n}"
+        },
+        {
+          "name": "mapViewPixel",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function mapViewPixel(frame: MapFrame, viewId: string | undefined, point: XY): XY;"
+        },
+        {
+          "name": "MapViewRecommendation",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapViewRecommendation {\n    readonly projection: ProjectionOptions;\n    readonly rule: string;\n    readonly reason: string;\n}"
+        },
+        {
+          "name": "NormalizedClusterOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NormalizedClusterOptions {\n    readonly marker?: ClusterMarkerStyle;\n    readonly noiseStyle?: ClusterMarkerStyle;\n    readonly label?: false | ClusterLabelOptions;\n    readonly allowOverlap: boolean;\n    readonly overlap: Required<ClusterOverlapOptions> | undefined;\n    readonly enabled: boolean;\n    readonly algorithm: ClusterAlgorithm;\n    readonly cellSize: number;\n    readonly minPoints: number;\n    readonly distance: number;\n    readonly iterations: number;\n    readonly threshold: number;\n    readonly zones: readonly ClusterZone[];\n    readonly customAlgorithm: CustomClusterAlgorithm | undefined;\n}"
+        },
+        {
+          "name": "NormalizedMapRow",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NormalizedMapRow {\n    readonly sourceIndex: number;\n    readonly key: string | undefined;\n    readonly name: string | undefined;\n    readonly value: number | null | undefined;\n    readonly availability: \"value\" | \"null\" | \"absent\";\n}"
+        },
+        {
+          "name": "NormalizedMapRows",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface NormalizedMapRows {\n    readonly schema: \"neural-map-table/1\";\n    readonly format: \"values\" | \"tuples\" | \"objects\" | \"table\";\n    readonly columns: readonly string[];\n    readonly cells: readonly (readonly MapTableCell[])[];\n    readonly rows: readonly NormalizedMapRow[];\n}"
+        },
+        {
+          "name": "normalizeMapRows",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function normalizeMapRows(input: readonly unknown[] | MapTableInput, options?: MapRowsOptions): MapResult<NormalizedMapRows>;"
+        },
+        {
+          "name": "parseCsv",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function parseCsv(input: string, options?: CsvOptions): MapResult<DataTable>;"
+        },
+        {
+          "name": "parseSvgTransform",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function parseSvgTransform(input: string): MapResult<SvgTransform>;"
+        },
+        {
+          "name": "patchPointLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function patchPointLayer(layer: PreparedPointLayer, changes: readonly PointPatch[]): MapResult<PreparedPointLayer>;"
+        },
+        {
+          "name": "pixelToLonLat",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function pixelToLonLat(frame: MapFrame, x: number, y: number, viewId?: string): Position | undefined;"
+        },
+        {
+          "name": "pixelToProjected",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function pixelToProjected(frame: MapFrame, x: number, y: number, viewId?: string): Position | undefined;"
+        },
+        {
+          "name": "pixelToSourceCoordinate",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function pixelToSourceCoordinate(frame: MapFrame, x: number, y: number, viewId?: string): Position | undefined;"
+        },
+        {
+          "name": "PlacedLabel",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlacedLabel extends XY {\n    readonly id: string;\n    readonly index: number;\n    readonly text: string;\n    readonly lines: readonly string[];\n    readonly fontSize: number;\n    readonly lineHeight: number;\n    readonly bounds: Bounds;\n    readonly position: LabelPosition;\n    readonly rotation?: number;\n    readonly align?: LabelAlign;\n    readonly verticalAlign?: LabelVerticalAlign;\n    readonly corners?: readonly XY[];\n    readonly sourceAnchor?: XY;\n    readonly renderedLines?: readonly PlacedLabelLine[];\n    readonly connectorLine?: readonly XY[];\n}"
+        },
+        {
+          "name": "PlacedLabelLine",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlacedLabelLine {\n    readonly runs: readonly PlacedLabelRun[];\n    readonly width: number;\n    readonly height: number;\n}"
+        },
+        {
+          "name": "PlacedLabelRun",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlacedLabelRun extends LabelTextRun, XY {\n    readonly fontSize: number;\n    readonly width: number;\n}"
+        },
+        {
+          "name": "PlanarHeatmapCell",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanarHeatmapCell {\n    readonly id: string;\n    readonly x: number;\n    readonly y: number;\n    readonly name?: string;\n    readonly value?: number | null;\n}"
+        },
+        {
+          "name": "PlanarHeatmapOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanarHeatmapOptions extends AreaLayerOptions {\n    readonly source: SourceMetadata;\n    readonly colSize?: number;\n    readonly rowSize?: number;\n}"
+        },
+        {
+          "name": "PlanarPathFeature",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanarPathFeature {\n    readonly id: string | number;\n    readonly name?: string;\n    readonly path: string;\n    readonly fillRule?: \"evenodd\" | \"nonzero\";\n    readonly fill?: boolean;\n    readonly properties?: Readonly<Record<string, JsonValue>>;\n}"
+        },
+        {
+          "name": "PlanarSubpath",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlanarSubpath {\n    readonly points: readonly Position[];\n    readonly closed: boolean;\n}"
+        },
+        {
+          "name": "planMap",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function planMap(data: PreparedMap, options: MapPlanOptions): MapResult<MapFrame>;"
+        },
+        {
+          "name": "PlannedFlowBody",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlannedFlowBody {\n    readonly shape: \"ribbon\";\n    readonly fillRule: \"evenodd\";\n    readonly growTowards: boolean;\n    readonly fill: string;\n    readonly fillOpacity: number;\n    readonly stroke: string;\n    readonly strokeWidth: number;\n    readonly inheritFill: boolean;\n    readonly parts: readonly PlannedFlowBodyPart[];\n    readonly clip: FlowBodyClip | undefined;\n    readonly bounds: Bounds | undefined;\n    readonly tolerance: number;\n    readonly vertexCount: number;\n}"
+        },
+        {
+          "name": "PlannedFlowBodyPart",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlannedFlowBodyPart {\n    readonly polygon: readonly XY[];\n    readonly fillPath: string;\n    readonly strokeLines: readonly (readonly XY[])[];\n    readonly strokePath: string;\n    readonly sourceRange: readonly [\n        number,\n        number\n    ];\n    readonly startCut: FlowPartCut;\n    readonly endCut: FlowPartCut;\n    readonly bounds: Bounds | undefined;\n}"
+        },
+        {
+          "name": "PlannedMarker",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlannedMarker extends XY {\n    readonly coordinateSpace: CoordinateSpace;\n    readonly id: string;\n    readonly name: string;\n    readonly coordinate: Position;\n    readonly value?: number;\n}"
+        },
+        {
+          "name": "PlannedPoint",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlannedPoint extends XY, PointPresentation {\n    readonly clusterAnchor?: XY;\n    readonly clusterOffset?: XY;\n    readonly placement?: PreparedPointPlacement;\n    readonly colorValue: number | null | undefined;\n    readonly symbol: PointSymbol;\n    readonly rotation: number;\n    readonly viewId?: string;\n    readonly id: string;\n    readonly layerId: string;\n    readonly name: string;\n    readonly coordinate: Position;\n    readonly value: number | null;\n    readonly radius: number;\n    readonly color: string;\n    readonly opacity: number;\n    readonly stroke: string;\n    readonly strokeWidth: number;\n    readonly memberIds: readonly string[];\n    readonly count: number;\n}"
+        },
+        {
+          "name": "PlannedRoute",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlannedRoute {\n    readonly body: PlannedFlowBody | undefined;\n    readonly startMarker: PlannedRouteEndpoint | undefined;\n    readonly endMarker: PlannedRouteEndpoint | undefined;\n    readonly dash: readonly number[];\n    readonly dashOffset: number;\n    readonly lineCap: \"round\" | \"butt\" | \"square\";\n    readonly lineJoin: \"round\" | \"bevel\" | \"miter\";\n    readonly miterLimit: number;\n    readonly colorValue: number | null | undefined;\n    readonly viewId?: string;\n    readonly curves: readonly QuadraticCurve[];\n    readonly id: string;\n    readonly layerId: string;\n    readonly name: string;\n    readonly path: string;\n    readonly markerPolygon: readonly XY[];\n    readonly arrowPath: string;\n    readonly color: string;\n    readonly width: number;\n    readonly opacity: number;\n    readonly value: number | null;\n    readonly lines: readonly (readonly XY[])[];\n    readonly bounds: Bounds | undefined;\n}"
+        },
+        {
+          "name": "PlannedRouteEndpoint",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PlannedRouteEndpoint {\n    readonly type: \"arrow\" | \"mushroom\";\n    readonly width: number;\n    readonly height: number;\n    readonly fill: string;\n    readonly stroke: string;\n    readonly strokeWidth: number;\n    readonly opacity: number;\n    readonly offset: number;\n    readonly inheritFill: boolean;\n    readonly polygon: readonly XY[];\n    readonly path: string;\n    readonly bounds: Bounds | undefined;\n}"
+        },
+        {
+          "name": "PointAppearance",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PointAppearance {\n    readonly className?: string;\n    readonly symbol?: PointSymbol;\n    readonly rotation?: number;\n    readonly radius?: number;\n    readonly stroke?: string;\n    readonly strokeWidth?: number;\n    readonly opacity?: number;\n}"
+        },
+        {
+          "name": "PointDatum",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PointDatum extends PointAppearance {\n    readonly id: string;\n    readonly name?: string;\n    readonly coordinate: Position;\n    readonly value?: number | null;\n    readonly colorValue?: number | null;\n    readonly color?: string;\n}"
+        },
+        {
+          "name": "PointLayerFrame",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PointLayerFrame {\n    readonly coordinateSpace: CoordinateSpace;\n    readonly hasImageSymbols: boolean;\n    readonly colorScale: ColorScale | undefined;\n    readonly colorKey: \"value\" | \"colorValue\";\n    readonly colorDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly colorSourceCount: number;\n    readonly name: string;\n    readonly id: string;\n    readonly type: \"point\" | \"bubble\";\n    readonly points: readonly PlannedPoint[];\n    readonly totalCount: number;\n    readonly visibleCount: number;\n    readonly drawCount: number;\n    readonly clustered: boolean;\n    readonly clusterAlgorithm: ClusterAlgorithm | undefined;\n}"
+        },
+        {
+          "name": "PointLayerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PointLayerOptions {\n    readonly coordinateSpace?: CoordinateSpace;\n    readonly colorScale?: ColorScale;\n    readonly colorKey?: \"value\" | \"colorValue\";\n    readonly affectsMapView?: boolean;\n    readonly symbol?: PointSymbol;\n    readonly rotation?: number;\n    readonly name?: string;\n    readonly id: string;\n    readonly type?: \"point\" | \"bubble\";\n    readonly negativePolicy?: \"reject\" | \"absolute\" | \"hide\";\n    readonly negativeColor?: string;\n    readonly radius?: number;\n    readonly minRadius?: BubbleRadius;\n    readonly maxRadius?: BubbleRadius;\n    readonly sizeThreshold?: number;\n    readonly sizeByAbsoluteValue?: boolean;\n    readonly sizeDomain?: readonly [\n        number,\n        number\n    ];\n    readonly sizeBy?: \"area\" | \"radius\";\n    readonly color?: string;\n    readonly opacity?: number;\n    readonly stroke?: string;\n    readonly strokeWidth?: number;\n    readonly maxPoints?: number;\n    readonly cluster?: ClusterOptions;\n}"
+        },
+        {
+          "name": "PointPainter",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PointPainter = (x: number, y: number, radius: number, color: string, opacity: number, stroke: string, strokeWidth: number, count: number, symbol?: PointSymbol, rotation?: number, id?: string, name?: string, value?: number | null, colorValue?: number | null, presentation?: PointPresentation) => void;"
+        },
+        {
+          "name": "PointPatch",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PointPatch extends PointAppearance {\n    readonly id: string;\n    readonly name?: string;\n    readonly coordinate?: Position;\n    readonly value?: number | null;\n    readonly colorValue?: number | null;\n    readonly color?: string;\n}"
+        },
+        {
+          "name": "PointPlacement",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PointPlacement = Readonly<{\n    offset?: XY;\n}> & (Readonly<{\n    type: 'projected';\n    coordinate: Position;\n    projection: ProjectionInput;\n}> | Readonly<{\n    type: 'region';\n    id: string;\n}>);"
+        },
+        {
+          "name": "PointPresentation",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PointPresentation {\n    readonly className?: string;\n    readonly clusterLabel?: false | ClusterLabelStyle;\n}"
+        },
+        {
+          "name": "PointSymbol",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PointSymbol = BuiltinPointSymbol | PreparedPointSymbol | PreparedPointImage;"
+        },
+        {
+          "name": "pointSymbolContains",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function pointSymbolContains(symbol: PointSymbol, radius: number, rotation: number, dx: number, dy: number, tolerance?: number): boolean;"
+        },
+        {
+          "name": "pointSymbolContours",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function pointSymbolContours(symbol: PointSymbol, rotation?: number): readonly (readonly XY[])[];"
+        },
+        {
+          "name": "pointSymbolPath",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function pointSymbolPath(symbol: PointSymbol, radius: number, rotation?: number): string;"
+        },
+        {
+          "name": "pointSymbols",
+          "kind": "VariableDeclaration",
+          "declaration": "pointSymbols: readonly BuiltinPointSymbol[]"
+        },
+        {
+          "name": "PointSymbolSource",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PointSymbolSource = Readonly<{\n    path: string;\n    contours?: never;\n}> | Readonly<{\n    contours: readonly (readonly Position[])[];\n    path?: never;\n}>;"
+        },
+        {
+          "name": "pointSymbolVertices",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function pointSymbolVertices(symbol: BuiltinPointSymbol, rotation?: number): readonly XY[];"
+        },
+        {
+          "name": "Position",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type Position = readonly [\n    number,\n    number\n];"
+        },
+        {
+          "name": "PositionedPointDatum",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PositionedPointDatum = PointDatum | Readonly<Omit<PointDatum, 'coordinate'> & {\n    coordinate?: never;\n    placement: PointPlacement;\n}>;"
+        },
+        {
+          "name": "prepareAreaLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareAreaLayer(data: PreparedMap, options: AreaLayerOptions): MapResult<PreparedAreaLayer>;"
+        },
+        {
+          "name": "prepareCategoricalAreaLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareCategoricalAreaLayer(data: PreparedMap, options: CategoricalAreaLayerOptions): MapResult<PreparedAreaLayer>;"
+        },
+        {
+          "name": "prepareContourLayers",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareContourLayers(input: ContourGrid | ContourSamples, options: ContourLayerOptions): MapResult<PreparedContourLayers>;"
+        },
+        {
+          "name": "PreparedAreaLayer",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedAreaLayer {\n    readonly name: string;\n    readonly schema: \"neural-map-areas/1\";\n    readonly id: string;\n    readonly kind: \"area\" | \"geoheatmap\";\n    readonly map: PreparedMap;\n    readonly values: readonly MapDatum[];\n    readonly colors: Readonly<Record<string, string>>;\n    readonly colorScale: ColorScale;\n    readonly style: Required<AreaStyle>;\n    readonly affectsMapView: boolean;\n    readonly cellData: readonly GeoCellDatum[] | undefined;\n    readonly cellSize?: readonly [\n        number,\n        number\n    ];\n}"
+        },
+        {
+          "name": "PreparedContourField",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedContourField {\n    readonly schema: \"neural-map-contour-field/1\";\n    readonly coordinateSpace: CoordinateSpace;\n    readonly domain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly sampleCount: number;\n}"
+        },
+        {
+          "name": "PreparedContourLayers",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedContourLayers {\n    readonly bands: PreparedAreaLayer;\n    readonly lines: PreparedRouteLayer;\n    readonly levels: readonly number[];\n    readonly field?: PreparedContourField;\n}"
+        },
+        {
+          "name": "PreparedFlowBodyStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedFlowBodyStyle extends FlowBodyStyle {\n    readonly shape: \"stroke\" | \"ribbon\";\n    readonly growTowards: boolean;\n    readonly fillOpacity: number;\n    readonly stroke: string;\n    readonly strokeWidth: number;\n    readonly tolerance: number;\n    readonly maxVertices: number;\n    readonly maxWork: number;\n}"
+        },
+        {
+          "name": "PreparedHeatmapGrid",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedHeatmapGrid {\n    readonly schema: \"neural-map-heatmap-grid/1\";\n    readonly layout: \"regular\" | \"irregular\";\n    readonly cells: readonly HeatmapGridCell[];\n    readonly columns: number;\n    readonly rows: number;\n    readonly colSize: number;\n    readonly rowSize: number;\n    readonly origin: Position | undefined;\n    readonly unwrappedExtent: readonly [\n        number,\n        number,\n        number,\n        number\n    ] | undefined;\n    readonly missing: \"transparent\" | \"nearest\";\n    readonly wrapLongitude: boolean;\n    readonly periodic: boolean;\n    readonly tolerance: number;\n    readonly interpolateAroundMissing?: boolean;\n    readonly maxAlignmentError: number;\n    readonly missingNodeCount: number;\n    readonly nullCount: number;\n    readonly absentCount: number;\n    readonly measuredCount: number;\n    readonly bufferBytes: number;\n}"
+        },
+        {
+          "name": "PreparedMap",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedMap {\n    readonly coordinateSpace: CoordinateSpace;\n    readonly schema: \"neural-map-data/1\";\n    readonly features: readonly MapFeature[];\n    readonly source: SourceMetadata;\n    readonly vertexCount: number;\n    readonly format: \"geojson\" | \"topojson\" | \"planar\";\n}"
+        },
+        {
+          "name": "PreparedMapData",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedMapData {\n    readonly schema: \"neural-map-measurements/1\";\n    readonly rows: readonly MapDatum[];\n}"
+        },
+        {
+          "name": "PreparedMapSeries",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedMapSeries {\n    readonly schema: \"neural-map-series/1\";\n    readonly layer: PreparedAreaLayer;\n    readonly map: PreparedMap;\n    readonly sharedMap: PreparedMap | undefined;\n    readonly records: readonly PreparedMapSeriesRecord[];\n    readonly inlineIds: readonly string[];\n    readonly unmatchedIds: readonly string[];\n}"
+        },
+        {
+          "name": "PreparedMapSeriesRecord",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedMapSeriesRecord {\n    readonly sourceIndex: number;\n    readonly id: string;\n    readonly name: string | undefined;\n    readonly geometry: Geometry | null | undefined;\n    readonly properties: Readonly<Record<string, JsonValue>>;\n    readonly value: number | null | undefined;\n    readonly availability: \"value\" | \"null\" | \"absent\";\n    readonly kind: \"inline\" | \"reference\";\n}"
+        },
+        {
+          "name": "PreparedPlanarMap",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedPlanarMap extends PreparedMap {\n    readonly coordinateSpace: \"planar\";\n    readonly format: \"planar\";\n}"
+        },
+        {
+          "name": "PreparedPointDatum",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedPointDatum extends PointDatum {\n    readonly placement?: PreparedPointPlacement;\n}"
+        },
+        {
+          "name": "PreparedPointImage",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedPointImage {\n    readonly schema: \"neural-map-image-symbol/1\";\n    readonly name: string | undefined;\n    readonly referenceWidth: number;\n    readonly referenceHeight: number;\n    readonly referenceRadius: number;\n    readonly anchor: Position;\n    readonly width: number;\n    readonly height: number;\n    readonly bounds: Bounds;\n    readonly contours: readonly (readonly XY[])[];\n    readonly path: string;\n    readonly vertexCount: 4;\n    readonly fillRule: \"evenodd\";\n}"
+        },
+        {
+          "name": "PreparedPointLayer",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedPointLayer {\n    readonly coordinateSpace: CoordinateSpace;\n    readonly colorScale: ColorScale | undefined;\n    readonly colorKey: \"value\" | \"colorValue\";\n    readonly colorDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly colorSourceCount: number;\n    readonly affectsMapView: boolean;\n    readonly symbol: PointSymbol;\n    readonly rotation: number;\n    readonly name: string;\n    readonly schema: \"neural-map-points/1\";\n    readonly id: string;\n    readonly type: \"point\" | \"bubble\";\n    readonly negativePolicy: \"reject\" | \"absolute\" | \"hide\";\n    readonly negativeColor: string | undefined;\n    readonly regionData: readonly RegionBubbleDatum[] | undefined;\n    readonly points: readonly PreparedPointDatum[];\n    readonly radius: number;\n    readonly minRadius: BubbleRadius;\n    readonly maxRadius: BubbleRadius;\n    readonly sizeThreshold: number;\n    readonly sizeByAbsoluteValue: boolean;\n    readonly sizeDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly sizeValueDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly sizeBy: \"area\" | \"radius\";\n    readonly color: string;\n    readonly opacity: number;\n    readonly stroke: string;\n    readonly strokeWidth: number;\n    readonly cluster: NormalizedClusterOptions;\n}"
+        },
+        {
+          "name": "PreparedPointPlacement",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type PreparedPointPlacement = Readonly<{\n    offset?: XY;\n}> & (Readonly<{\n    type: 'projected';\n    coordinate: Position;\n    projection: Projection;\n}> | Readonly<{\n    type: 'region';\n    id: string;\n}>);"
+        },
+        {
+          "name": "PreparedPointSymbol",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedPointSymbol {\n    readonly schema: \"neural-map-symbol/1\";\n    readonly name: string | undefined;\n    readonly contours: readonly (readonly XY[])[];\n    readonly path: string;\n    readonly bounds: Bounds;\n    readonly vertexCount: number;\n    readonly fillRule: \"evenodd\";\n}"
+        },
+        {
+          "name": "PreparedRasterLayer",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedRasterLayer {\n    readonly schema: \"neural-map-raster/1\";\n    readonly id: string;\n    readonly name: string;\n    readonly urlTemplate: string;\n    readonly source: SourceMetadata;\n    readonly subdomains: readonly string[];\n    readonly minZoom: number;\n    readonly maxZoom: number;\n    readonly tileSize: number;\n    readonly opacity: number;\n    readonly maxTiles: number;\n    readonly wrapX: boolean;\n}"
+        },
+        {
+          "name": "PreparedRouteEndpointStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedRouteEndpointStyle extends RouteEndpointStyle {\n    readonly type: RouteMarkerType;\n}"
+        },
+        {
+          "name": "PreparedRouteLayer",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedRouteLayer {\n    readonly coordinateSpace: CoordinateSpace;\n    readonly body: PreparedFlowBodyStyle;\n    readonly dash: readonly number[];\n    readonly dashOffset: number;\n    readonly lineCap: \"round\" | \"butt\" | \"square\";\n    readonly lineJoin: \"round\" | \"bevel\" | \"miter\";\n    readonly miterLimit: number;\n    readonly startMarker: PreparedRouteEndpointStyle;\n    readonly endMarker: PreparedRouteEndpointStyle;\n    readonly colorKey: \"value\" | \"colorValue\";\n    readonly colorScale: ColorScale | undefined;\n    readonly colorDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly colorSourceCount: number;\n    readonly affectsMapView: boolean;\n    readonly name: string;\n    readonly schema: \"neural-map-routes/1\";\n    readonly id: string;\n    readonly type: \"line\" | \"flow\";\n    readonly routes: readonly RouteDatum[];\n    readonly color: string;\n    readonly width: number;\n    readonly minWidth: number;\n    readonly maxWidth: number;\n    readonly valueDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly curvature: number | \"auto\";\n    readonly markerEnd: RouteMarkerType;\n    readonly flowData: readonly FlowDatum[] | undefined;\n    readonly arrow: boolean;\n    readonly opacity: number;\n}"
+        },
+        {
+          "name": "PreparedTileLayer",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparedTileLayer {\n    readonly name: string;\n    readonly schema: \"neural-map-tiles/1\";\n    readonly id: string;\n    readonly shape: TileShape;\n    readonly orientation: \"flat\" | \"pointy\";\n    readonly gap: number;\n    readonly padding: number;\n    readonly data: readonly TileDatum[];\n    readonly colorScale: ColorScale;\n    readonly style: Required<AreaStyle>;\n    readonly source: SourceMetadata;\n    readonly borderRadius: TileCornerRadius;\n    readonly nullInteraction: boolean;\n}"
+        },
+        {
+          "name": "prepareFlowLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareFlowLayer(input: readonly FlowDatum[], options: FlowLayerOptions): MapResult<PreparedRouteLayer>;"
+        },
+        {
+          "name": "prepareFlowLayerFromTable",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareFlowLayerFromTable(table: MapTableInput, columns: MapFlowColumns, options: FlowLayerOptions): MapResult<PreparedRouteLayer>;"
+        },
+        {
+          "name": "prepareGeoHeatmapLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareGeoHeatmapLayer(input: readonly GeoCellDatum[], options: GeoHeatmapOptions): MapResult<PreparedAreaLayer>;"
+        },
+        {
+          "name": "prepareHeatmapGrid",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareHeatmapGrid(input: readonly HeatmapGridCellInput[], options: HeatmapGridOptions): MapResult<PreparedHeatmapGrid>;"
+        },
+        {
+          "name": "prepareHeatmapLayerGrid",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareHeatmapLayerGrid(layer: PreparedAreaLayer, options?: HeatmapLayerGridOptions): MapResult<PreparedHeatmapGrid>;"
+        },
+        {
+          "name": "prepareHiddenColorClasses",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareHiddenColorClasses(input: unknown): import('./types.js').MapResult<HiddenColorClasses>;"
+        },
+        {
+          "name": "prepareLineLayerFromTable",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareLineLayerFromTable(table: MapTableInput, columns: MapLineColumns, options: Omit<RouteLayerOptions, 'type'>): MapResult<PreparedRouteLayer>;"
+        },
+        {
+          "name": "prepareMap",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareMap(input: unknown, options: PrepareMapOptions): MapResult<PreparedMap>;"
+        },
+        {
+          "name": "prepareMapAnchor",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareMapAnchor(anchor: MapAnchor): MapResult<MapAnchor>;"
+        },
+        {
+          "name": "prepareMapCatalogEntry",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareMapCatalogEntry(input: MapCatalogEntryInput): MapResult<MapCatalogEntry>;"
+        },
+        {
+          "name": "prepareMapData",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareMapData(input: readonly MapDatum[] | PreparedMapData, options?: PrepareMapDataOptions): MapResult<PreparedMapData>;"
+        },
+        {
+          "name": "PrepareMapDataOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PrepareMapDataOptions {\n    readonly maxRows?: number;\n}"
+        },
+        {
+          "name": "PrepareMapOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PrepareMapOptions {\n    readonly coordinateSpace?: CoordinateSpace;\n    readonly idProperty?: string;\n    readonly nameProperty?: string;\n    readonly objectName?: string;\n    readonly source: SourceMetadata;\n    readonly maxVertices?: number;\n    readonly maxFeatures?: number;\n}"
+        },
+        {
+          "name": "prepareMapSeries",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareMapSeries(input: readonly MapSeriesRecord[], options: MapSeriesOptions): MapResult<PreparedMapSeries>;"
+        },
+        {
+          "name": "preparePlanarHeatmapLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function preparePlanarHeatmapLayer(cells: readonly PlanarHeatmapCell[], options: PlanarHeatmapOptions): MapResult<PreparedAreaLayer>;"
+        },
+        {
+          "name": "preparePlanarMap",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function preparePlanarMap(input: unknown, options: PreparePlanarMapOptions): MapResult<PreparedPlanarMap>;"
+        },
+        {
+          "name": "PreparePlanarMapOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparePlanarMapOptions extends Omit<PrepareMapOptions, \"coordinateSpace\"> {\n}"
+        },
+        {
+          "name": "preparePlanarPaths",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function preparePlanarPaths(input: readonly PlanarPathFeature[], options: PreparePlanarPathsOptions): MapResult<PreparedPlanarMap>;"
+        },
+        {
+          "name": "PreparePlanarPathsOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparePlanarPathsOptions extends PreparePlanarMapOptions, SvgPathOptions {\n}"
+        },
+        {
+          "name": "preparePointImage",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function preparePointImage(options: PreparePointImageOptions): MapResult<PreparedPointImage>;"
+        },
+        {
+          "name": "PreparePointImageOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparePointImageOptions {\n    readonly name?: string;\n    readonly width: number;\n    readonly height: number;\n    readonly anchor?: Position;\n}"
+        },
+        {
+          "name": "preparePointLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function preparePointLayer(input: readonly PointDatum[], options: PointLayerOptions): MapResult<PreparedPointLayer>;"
+        },
+        {
+          "name": "preparePointLayerFromTable",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function preparePointLayerFromTable(table: MapTableInput, columns: MapPointColumns, options: PointLayerOptions): MapResult<PreparedPointLayer>;"
+        },
+        {
+          "name": "preparePointSymbol",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function preparePointSymbol(input: PointSymbolSource, options?: PreparePointSymbolOptions): MapResult<PreparedPointSymbol>;"
+        },
+        {
+          "name": "PreparePointSymbolOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PreparePointSymbolOptions {\n    readonly name?: string;\n    readonly anchor?: Position;\n    readonly tolerance?: number;\n    readonly maxVertices?: number;\n    readonly maxCommands?: number;\n    readonly maxCharacters?: number;\n    readonly maxContours?: number;\n}"
+        },
+        {
+          "name": "preparePositionedPointLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function preparePositionedPointLayer(input: readonly PositionedPointDatum[], options: PointLayerOptions, map?: PreparedMap): MapResult<PreparedPointLayer>;"
+        },
+        {
+          "name": "prepareProjectedMap",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareProjectedMap(input: unknown, options: PrepareProjectedMapOptions): MapResult<PreparedMap>;"
+        },
+        {
+          "name": "PrepareProjectedMapOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface PrepareProjectedMapOptions extends Omit<PrepareMapOptions, \"coordinateSpace\"> {\n    readonly from: ProjectedMapSource;\n    readonly legacyCoordinates?: \"geojson\" | \"chart\";\n    readonly transformId?: string;\n    readonly convertCrs?: (coordinate: Position, crs: string, context: SourceTransformContext) => Position | undefined;\n    readonly maxTransformChecks?: number;\n}"
+        },
+        {
+          "name": "prepareProviderRasterLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareProviderRasterLayer(options: ProviderRasterLayerOptions): MapResult<PreparedRasterLayer>;"
+        },
+        {
+          "name": "prepareRasterLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareRasterLayer(options: RasterLayerOptions): MapResult<PreparedRasterLayer>;"
+        },
+        {
+          "name": "prepareRegionBubbleLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareRegionBubbleLayer(map: PreparedMap, input: readonly RegionBubbleDatum[], options: PointLayerOptions): MapResult<RegionBubbleResult>;"
+        },
+        {
+          "name": "prepareRouteLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareRouteLayer(input: readonly RouteDatum[], options: RouteLayerOptions): MapResult<PreparedRouteLayer>;"
+        },
+        {
+          "name": "prepareSonificationComposition",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareSonificationComposition(tracks: readonly SonificationTrackInput[], options?: SonificationCompositionOptions): MapResult<SonificationComposition>;"
+        },
+        {
+          "name": "prepareSonificationTimeline",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareSonificationTimeline(data: readonly SonificationDatum[], options?: SonificationOptions): MapResult<SonificationTimeline>;"
+        },
+        {
+          "name": "prepareTileLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function prepareTileLayer(input: readonly TileDatum[], options: TileLayerOptions): MapResult<PreparedTileLayer>;"
+        },
+        {
+          "name": "ProjectedArc",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ProjectedArc {\n    readonly ring: number;\n    readonly index: number;\n    readonly center: XY;\n    readonly radius: number;\n    readonly start: number;\n    readonly end: number;\n}"
+        },
+        {
+          "name": "ProjectedMapSource",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ProjectedMapSource = 'EPSG:3857' | 'EPSG:4326' | `EPSG:326${number}` | `EPSG:327${number}` | InjectedSourceTransform | 'hc-transform';"
+        },
+        {
+          "name": "ProjectedPolygon",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ProjectedPolygon {\n    readonly arcs?: readonly ProjectedArc[];\n    readonly outer: readonly XY[];\n    readonly holes: readonly (readonly XY[])[];\n    readonly bounds: Bounds;\n}"
+        },
+        {
+          "name": "projectedToPixel",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function projectedToPixel(frame: MapFrame, point: Position, viewId?: string): XY | undefined;"
+        },
+        {
+          "name": "Projection",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface Projection {\n    readonly coordinateSpace: CoordinateSpace;\n    readonly schema: \"neural-map-projection/1\";\n    readonly name: ProjectionName;\n    readonly key: string;\n    readonly options: Readonly<ProjectionOptions>;\n    readonly clip: \"antimeridian\" | \"hemisphere\" | \"none\";\n    readonly bounds: Bounds | undefined;\n    readonly forward: (point: Position) => Position;\n    readonly inverse: (point: Position) => Position | undefined;\n    readonly visible: (point: Position) => boolean;\n}"
+        },
+        {
+          "name": "ProjectionDefinition",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ProjectionDefinition {\n    readonly coordinateSpace?: CoordinateSpace;\n    readonly forward: (point: Position) => Position;\n    readonly inverse: (point: Position) => Position | undefined;\n    readonly clip?: \"antimeridian\" | \"hemisphere\" | \"none\";\n    readonly visible?: (point: Position) => boolean;\n    readonly view3D?: (point: Position) => Vector3;\n    readonly bounds?: Bounds;\n}"
+        },
+        {
+          "name": "ProjectionFactory",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ProjectionFactory = (options: Readonly<ProjectionOptions>) => ProjectionDefinition;"
+        },
+        {
+          "name": "ProjectionInput",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ProjectionInput = ProjectionName | ProjectionOptions | Projection;"
+        },
+        {
+          "name": "ProjectionName",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type ProjectionName = 'equirectangular' | 'mercator' | 'equalEarth' | 'miller' | 'lambertConformalConic' | 'orthographic' | (string & {});"
+        },
+        {
+          "name": "ProjectionOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ProjectionOptions {\n    readonly name: ProjectionName;\n    readonly rotation?: readonly [\n        number,\n        number,\n        number\n    ];\n    readonly centralMeridian?: number;\n    readonly parallels?: readonly [\n        number,\n        number\n    ];\n    readonly latitudeLimit?: number;\n    readonly parameters?: Readonly<Record<string, JsonValue>>;\n}"
+        },
+        {
+          "name": "ProviderRasterLayerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ProviderRasterLayerOptions extends Pick<RasterLayerOptions, \"id\" | \"name\" | \"minZoom\" | \"maxZoom\" | \"opacity\" | \"maxTiles\" | \"wrapX\"> {\n    readonly provider: RasterProviderName;\n    readonly theme?: string;\n    readonly apiKey?: string;\n    readonly auth?: \"apiKey\" | \"domain\";\n    readonly retina?: boolean;\n}"
+        },
+        {
+          "name": "QuadraticCurve",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface QuadraticCurve {\n    readonly start: XY;\n    readonly control: XY;\n    readonly end: XY;\n}"
+        },
+        {
+          "name": "queryMapItems",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function queryMapItems(frame: MapFrame, x: number, y: number, options?: MapQueryOptions): MapResult<MapQueryResult>;"
+        },
+        {
+          "name": "RasterLayerFrame",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RasterLayerFrame {\n    readonly id: string;\n    readonly name: string;\n    readonly tiles: readonly RasterTile[];\n    readonly zoom: number;\n    readonly opacity: number;\n    readonly source: SourceMetadata;\n}"
+        },
+        {
+          "name": "RasterLayerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RasterLayerOptions {\n    readonly id: string;\n    readonly name?: string;\n    readonly urlTemplate: string;\n    readonly source: SourceMetadata;\n    readonly subdomains?: readonly string[];\n    readonly minZoom?: number;\n    readonly maxZoom?: number;\n    readonly tileSize?: number;\n    readonly opacity?: number;\n    readonly maxTiles?: number;\n    readonly wrapX?: boolean;\n}"
+        },
+        {
+          "name": "RasterProviderCredit",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RasterProviderCredit {\n    readonly text: string;\n    readonly url: string;\n}"
+        },
+        {
+          "name": "RasterProviderInfo",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RasterProviderInfo {\n    readonly id: RasterProviderName;\n    readonly title: string;\n    readonly status: \"documented\" | \"unavailable\";\n    readonly authentication: \"none\" | \"apiKey\" | \"apiKey-or-domain\";\n    readonly defaultTheme: string | undefined;\n    readonly themes: readonly RasterProviderTheme[];\n    readonly documentationURL: string;\n    readonly policyURL: string;\n    readonly reviewed: string;\n    readonly notes: readonly string[];\n}"
+        },
+        {
+          "name": "RasterProviderName",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type RasterProviderName = 'osm' | 'thunderforest' | 'esri' | 'stamen' | 'usgs' | 'limaLabs';"
+        },
+        {
+          "name": "rasterProviderNames",
+          "kind": "VariableDeclaration",
+          "declaration": "rasterProviderNames: readonly RasterProviderName[]"
+        },
+        {
+          "name": "RasterProviderTheme",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RasterProviderTheme {\n    readonly id: string;\n    readonly title: string;\n    readonly minZoom: number;\n    readonly maxZoom: number;\n    readonly defaultMaxZoom: number;\n    readonly tileSize: number;\n    readonly retina: boolean;\n    readonly credits: readonly RasterProviderCredit[];\n    readonly authentication?: RasterProviderInfo[\"authentication\"];\n    readonly policyURL?: string;\n}"
+        },
+        {
+          "name": "RasterTile",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RasterTile {\n    readonly key: string;\n    readonly url: string;\n    readonly z: number;\n    readonly column: number;\n    readonly row: number;\n    readonly worldColumn: number;\n    readonly x: number;\n    readonly y: number;\n    readonly size: number;\n}"
+        },
+        {
+          "name": "readMapCsv",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function readMapCsv(map: PreparedMap, input: string, options?: MapCsvOptions): MapResult<CsvMapData>;"
+        },
+        {
+          "name": "readMapTable",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function readMapTable(map: PreparedMap, input: readonly unknown[] | MapTableInput, options?: MapTableOptions): MapResult<MapTableData>;"
+        },
+        {
+          "name": "readMapTextTable",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function readMapTextTable(map: PreparedMap, input: DataTable, options?: MapTextTableOptions): MapResult<CsvMapData>;"
+        },
+        {
+          "name": "rebindFlowLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function rebindFlowLayer(layer: PreparedRouteLayer, pointLayers: readonly PreparedPointLayer[]): MapResult<PreparedRouteLayer>;"
+        },
+        {
+          "name": "recommendMapView",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function recommendMapView(extent: CatalogBounds, coordinateSpace?: CoordinateSpace): MapResult<MapViewRecommendation>;"
+        },
+        {
+          "name": "RegionBubbleDatum",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RegionBubbleDatum extends PointAppearance {\n    readonly id?: string;\n    readonly featureId: string;\n    readonly value: number | null;\n    readonly colorValue?: number | null;\n    readonly color?: string;\n}"
+        },
+        {
+          "name": "RegionBubbleResult",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RegionBubbleResult {\n    readonly layer: PreparedPointLayer;\n    readonly unmatchedFeatureIds: readonly string[];\n    readonly unanchoredFeatureIds: readonly string[];\n}"
+        },
+        {
+          "name": "RegionVisibilityOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RegionVisibilityOptions {\n    readonly mode?: \"all\" | \"matched\";\n    readonly hiddenIds?: readonly string[];\n    readonly visibleIds?: readonly string[];\n}"
+        },
+        {
+          "name": "registerCatalogMaps",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function registerCatalogMaps(catalog: MapCatalog, entries: readonly MapCatalogEntryInput[]): MapResult<MapCatalog>;"
+        },
+        {
+          "name": "registerProjection",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function registerProjection(name: string, factory: ProjectionFactory): () => void;"
+        },
+        {
+          "name": "releaseMapCaches",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function releaseMapCaches(data: PreparedMap): MapResult<MapCacheStats>;"
+        },
+        {
+          "name": "resolveBubbleRadii",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function resolveBubbleRadii(layer: Pick<PreparedPointLayer, 'minRadius' | 'maxRadius'>, viewport?: BubbleViewport): MapResult<ResolvedBubbleRadii>;"
+        },
+        {
+          "name": "resolveCatalogMap",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function resolveCatalogMap(catalog: MapCatalog, id: string): MapResult<MapCatalogEntry | undefined>;"
+        },
+        {
+          "name": "ResolvedBubbleRadii",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ResolvedBubbleRadii {\n    readonly minRadius: number;\n    readonly maxRadius: number;\n}"
+        },
+        {
+          "name": "ResolvedMapAnchor",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ResolvedMapAnchor extends XY {\n    readonly sourceCoordinate?: Position;\n    readonly sourceCoordinateSpace?: import(\"./types.js\").CoordinateSpace;\n    readonly viewId: string;\n    readonly coordinate: Position | undefined;\n}"
+        },
+        {
+          "name": "ResolvedMapColorAxis",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface ResolvedMapColorAxis {\n    readonly id: string;\n    readonly title: string;\n    readonly regions: boolean;\n    readonly layers: readonly string[];\n    readonly scale: ColorScale;\n    readonly domain: readonly [\n        number,\n        number\n    ] | undefined;\n}"
+        },
+        {
+          "name": "resolveMapAnchor",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function resolveMapAnchor(frame: MapFrame, anchor: MapAnchor): MapResult<ResolvedMapAnchor | undefined>;"
+        },
+        {
+          "name": "resolveMapProjection",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function resolveMapProjection(map: PreparedMap, input?: ProjectionInput): Projection;"
+        },
+        {
+          "name": "Ring",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type Ring = readonly Position[];"
+        },
+        {
+          "name": "RouteAppearance",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RouteAppearance {\n    readonly body?: FlowBodyStyle;\n    readonly width?: number;\n    readonly opacity?: number;\n    readonly dash?: readonly number[];\n    readonly dashOffset?: number;\n    readonly lineCap?: \"round\" | \"butt\" | \"square\";\n    readonly lineJoin?: \"round\" | \"bevel\" | \"miter\";\n    readonly miterLimit?: number;\n    readonly startMarker?: RouteEndpointStyle;\n    readonly endMarker?: RouteEndpointStyle;\n}"
+        },
+        {
+          "name": "RouteDatum",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RouteDatum extends RouteAppearance {\n    readonly colorValue?: number | null;\n    readonly curvature?: number;\n    readonly id: string;\n    readonly name?: string;\n    readonly coordinates: readonly Position[];\n    readonly value?: number | null;\n    readonly color?: string;\n}"
+        },
+        {
+          "name": "RouteEndpointStyle",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RouteEndpointStyle {\n    readonly type?: RouteMarkerType;\n    readonly width?: number;\n    readonly height?: number;\n    readonly fill?: string;\n    readonly stroke?: string;\n    readonly strokeWidth?: number;\n    readonly opacity?: number;\n    readonly offset?: number;\n}"
+        },
+        {
+          "name": "RouteLayerFrame",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RouteLayerFrame {\n    readonly coordinateSpace: CoordinateSpace;\n    readonly colorKey: \"value\" | \"colorValue\";\n    readonly colorScale: ColorScale | undefined;\n    readonly colorDomain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly colorSourceCount: number;\n    readonly name: string;\n    readonly id: string;\n    readonly type: \"line\" | \"flow\";\n    readonly routes: readonly PlannedRoute[];\n    readonly totalCount: number;\n}"
+        },
+        {
+          "name": "RouteLayerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface RouteLayerOptions extends RouteAppearance {\n    readonly coordinateSpace?: CoordinateSpace;\n    readonly colorKey?: \"value\" | \"colorValue\";\n    readonly colorScale?: ColorScale;\n    readonly affectsMapView?: boolean;\n    readonly name?: string;\n    readonly id: string;\n    readonly type?: \"line\" | \"flow\";\n    readonly color?: string;\n    readonly minWidth?: number;\n    readonly maxWidth?: number;\n    readonly valueDomain?: readonly [\n        number,\n        number\n    ];\n    readonly curvature?: number | \"auto\";\n    readonly markerEnd?: RouteMarkerType;\n    readonly arrow?: boolean;\n}"
+        },
+        {
+          "name": "RouteMarkerType",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type RouteMarkerType = 'none' | 'arrow' | 'mushroom';"
+        },
+        {
+          "name": "sampleHeatmapGrid",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function sampleHeatmapGrid(grid: PreparedHeatmapGrid, coordinate: Position, options?: HeatmapSamplerOptions): MapResult<HeatmapSample | undefined>;"
+        },
+        {
+          "name": "SonificationComposition",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationComposition {\n    readonly schema: \"neural-sonification-composition/1\";\n    readonly order: \"sequential\" | \"simultaneous\";\n    readonly gapMs: number;\n    readonly tracks: readonly SonificationTrack[];\n    readonly events: readonly SonificationTrackEvent[];\n    readonly durationMs: number;\n    readonly sourceCount: number;\n    readonly omittedCount: number;\n    readonly sampled: boolean;\n}"
+        },
+        {
+          "name": "SonificationCompositionOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationCompositionOptions {\n    readonly order?: \"sequential\" | \"simultaneous\";\n    readonly gapMs?: number;\n    readonly maxNotes?: number;\n    readonly maxDurationMs?: number;\n}"
+        },
+        {
+          "name": "SonificationDatum",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationDatum extends SonificationMapping {\n    readonly id: string;\n    readonly name?: string;\n    readonly value: number | null;\n}"
+        },
+        {
+          "name": "SonificationEvent",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationEvent {\n    readonly id: string;\n    readonly name: string;\n    readonly value: number | null;\n    readonly sourceIndex: number;\n    readonly startMs: number;\n    readonly durationMs: number;\n    readonly frequency: number | undefined;\n    readonly pan: number;\n    readonly pitchValue?: number | null;\n    readonly volume?: number;\n    readonly instrument?: SonificationInstrument;\n    readonly speech?: string;\n}"
+        },
+        {
+          "name": "SonificationInstrument",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationInstrument {\n    readonly waveform?: SonificationWaveform;\n    readonly harmonics?: readonly number[];\n    readonly attackMs?: number;\n    readonly releaseMs?: number;\n    readonly midiProgram?: number;\n}"
+        },
+        {
+          "name": "SonificationMapping",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationMapping {\n    readonly pitchValue?: number | null;\n    readonly orderValue?: number | null;\n    readonly durationMs?: number;\n    readonly volume?: number;\n    readonly pan?: number;\n    readonly instrument?: SonificationInstrument;\n    readonly speech?: string;\n}"
+        },
+        {
+          "name": "SonificationMidiOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationMidiOptions {\n    readonly tempo?: number;\n    readonly velocity?: number;\n    readonly program?: number;\n    readonly channel?: number;\n}"
+        },
+        {
+          "name": "SonificationOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationOptions {\n    readonly domain?: readonly [\n        number,\n        number\n    ];\n    readonly scale?: \"linear\" | \"logarithmic\";\n    readonly minFrequency?: number;\n    readonly maxFrequency?: number;\n    readonly noteDurationMs?: number;\n    readonly gapMs?: number;\n    readonly order?: \"source\" | \"ascending\" | \"descending\";\n    readonly missing?: \"skip\" | \"rest\";\n    readonly maxNotes?: number;\n    readonly sampling?: \"none\" | \"uniform\";\n    readonly maxDurationMs?: number;\n    readonly instrument?: SonificationInstrument;\n}"
+        },
+        {
+          "name": "SonificationScore",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type SonificationScore = SonificationTimeline | SonificationComposition;"
+        },
+        {
+          "name": "SonificationTimeline",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationTimeline {\n    readonly events: readonly SonificationEvent[];\n    readonly sourceCount: number;\n    readonly omittedCount: number;\n    readonly sampled: boolean;\n    readonly domain: readonly [\n        number,\n        number\n    ] | undefined;\n    readonly durationMs: number;\n}"
+        },
+        {
+          "name": "SonificationTrack",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationTrack extends SonificationTrackInput {\n    readonly volume: number;\n    readonly gain: number;\n    readonly offsetMs: number;\n    readonly tone: boolean;\n}"
+        },
+        {
+          "name": "SonificationTrackEvent",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationTrackEvent extends SonificationEvent {\n    readonly trackId: string;\n}"
+        },
+        {
+          "name": "SonificationTrackInput",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationTrackInput {\n    readonly id: string;\n    readonly timeline: SonificationTimeline;\n    readonly volume?: number;\n    readonly waveform?: SonificationWaveform;\n    readonly tone?: boolean;\n}"
+        },
+        {
+          "name": "SonificationWaveform",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type SonificationWaveform = 'sine' | 'square' | 'sawtooth' | 'triangle';"
+        },
+        {
+          "name": "SonificationWavOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SonificationWavOptions {\n    readonly sampleRate?: number;\n    readonly volume?: number;\n    readonly waveform?: SonificationWavWaveform;\n    readonly channels?: 1 | 2;\n    readonly maxBytes?: number;\n    readonly fadeMs?: number;\n}"
+        },
+        {
+          "name": "SonificationWavWaveform",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type SonificationWavWaveform = SonificationWaveform;"
+        },
+        {
+          "name": "sourceCoordinateToPixel",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function sourceCoordinateToPixel(frame: MapFrame, point: Position, viewId?: string): XY;"
+        },
+        {
+          "name": "SourceMetadata",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SourceMetadata {\n    readonly title: string;\n    readonly url: string;\n    readonly license: string;\n    readonly version: string;\n    readonly attribution: string;\n}"
+        },
+        {
+          "name": "SourceTransformContext",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SourceTransformContext {\n    readonly featureId: string;\n    readonly geometryType: Geometry[\"type\"];\n    readonly path: string;\n}"
+        },
+        {
+          "name": "SvgImportedElement",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SvgImportedElement {\n    readonly id: string;\n    readonly tag: string;\n    readonly sourcePath: string;\n    readonly transform: SvgTransform;\n    readonly vertexCount: number;\n}"
+        },
+        {
+          "name": "SvgMapImport",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SvgMapImport {\n    readonly map: PreparedPlanarMap;\n    readonly sourceText: string;\n    readonly viewBox: Bounds | undefined;\n    readonly viewport: Readonly<{\n        width: number | undefined;\n        height: number | undefined;\n    }>;\n    readonly elements: readonly SvgImportedElement[];\n    readonly tolerance: number;\n}"
+        },
+        {
+          "name": "SvgMapImportOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SvgMapImportOptions extends SvgPathOptions {\n    readonly source: SourceMetadata;\n    readonly idAttribute?: string;\n    readonly nameAttribute?: string;\n    readonly maxFeatures?: number;\n    readonly maxElements?: number;\n    readonly maxXmlDepth?: number;\n}"
+        },
+        {
+          "name": "SvgPathOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface SvgPathOptions {\n    readonly tolerance?: number;\n    readonly maxVertices?: number;\n    readonly maxCommands?: number;\n    readonly maxCharacters?: number;\n    readonly maxDepth?: number;\n}"
+        },
+        {
+          "name": "SvgTransform",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type SvgTransform = readonly [\n    number,\n    number,\n    number,\n    number,\n    number,\n    number\n];"
+        },
+        {
+          "name": "TileCornerRadius",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type TileCornerRadius = number | `${number}%`;"
+        },
+        {
+          "name": "TileDatum",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface TileDatum {\n    readonly id: string;\n    readonly name?: string;\n    readonly x: number;\n    readonly y: number;\n    readonly value?: number | null;\n    readonly color?: string;\n    readonly borderRadius?: TileCornerRadius;\n}"
+        },
+        {
+          "name": "TileLayerFrame",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface TileLayerFrame {\n    readonly name: string;\n    readonly id: string;\n    readonly shape: TileShape;\n    readonly points: readonly TilePoint[];\n    readonly style: Required<AreaStyle>;\n    readonly source: SourceMetadata;\n    readonly colorDomain: readonly [\n        number,\n        number\n    ] | undefined;\n}"
+        },
+        {
+          "name": "TileLayerOptions",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface TileLayerOptions {\n    readonly name?: string;\n    readonly id: string;\n    readonly shape?: TileShape;\n    readonly orientation?: \"flat\" | \"pointy\";\n    readonly gap?: number;\n    readonly padding?: number;\n    readonly colorScale?: ColorScale;\n    readonly style?: AreaStyle;\n    readonly source: SourceMetadata;\n    readonly borderRadius?: TileCornerRadius;\n    readonly nullInteraction?: boolean;\n}"
+        },
+        {
+          "name": "TilePoint",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface TilePoint extends XY {\n    readonly viewId?: string;\n    readonly id: string;\n    readonly layerId: string;\n    readonly name: string;\n    readonly value: number | null;\n    readonly availability: \"absent\" | \"null\" | \"value\";\n    readonly interactive: boolean;\n    readonly color: string;\n    readonly radius: number;\n    readonly shape: TileShape;\n    readonly polygon: readonly XY[];\n    readonly path: string;\n    readonly bounds: Bounds;\n    readonly borderRadius?: number;\n}"
+        },
+        {
+          "name": "TileShape",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type TileShape = 'hexagon' | 'circle' | 'diamond' | 'square';"
+        },
+        {
+          "name": "transformMapTable",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function transformMapTable(input: MapTableInput, options?: MapTableTransformOptions): MapResult<MapTableTransform>;"
+        },
+        {
+          "name": "Vector3",
+          "kind": "TypeAliasDeclaration",
+          "declaration": "export type Vector3 = readonly [\n    number,\n    number,\n    number\n];"
+        },
+        {
+          "name": "visibleMapFeatures",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function visibleMapFeatures(frame: MapFrame): readonly MapRegion[];"
+        },
+        {
+          "name": "visitPointLayer",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function visitPointLayer(frame: PointLayerFrame, paint: PointPainter): void;"
+        },
+        {
+          "name": "withInsetCamera",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function withInsetCamera(frame: MapFrame, id: string, camera: MapCamera): MapResult<MapFrame>;"
+        },
+        {
+          "name": "withMapCamera",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function withMapCamera(frame: MapFrame, camera: MapCamera): MapResult<MapFrame>;"
+        },
+        {
+          "name": "XY",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface XY {\n    readonly x: number;\n    readonly y: number;\n}"
+        },
+        {
+          "name": "zoomCamera",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function zoomCamera(frame: Pick<MapFrame, 'camera' | 'width' | 'height'> & Readonly<{\n    cameraLimits?: readonly [\n        number,\n        number\n    ];\n}>, factor: number, anchor?: XY): MapCamera;"
+        }
+      ]
+    }
+  },
+  "tokens": [],
+  "assets": {}
+}

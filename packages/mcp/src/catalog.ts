@@ -22,6 +22,9 @@ export interface Catalog {
 
 export type Library = keyof typeof LIBRARY_VERSIONS;
 const catalogSources = {
+  'maps-web': { file: 'maps-web-', package: '@neural-maps/web', scheme: 'neural-maps-web' },
+  'maps-angular': { file: 'maps-angular-', package: '@neural-maps/angular', scheme: 'neural-maps-angular' },
+  'maps-core': { file: 'maps-core-', package: '@neural-maps/core', scheme: 'neural-maps-core' },
   web: { file: '', package: '@neural-ui/core', scheme: 'neural-ui' },
   vue: { file: 'vue-', package: '@neural-ui/vue', scheme: 'neural-ui-vue' },
   react: { file: 'react-', package: '@neural-ui/react', scheme: 'neural-ui-react' },

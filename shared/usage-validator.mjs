@@ -130,6 +130,7 @@ export function analyzeSource(text, api, filename = 'example.ts') {
   const isCharts = api.package === '@neural-charts/native';
   const isNative = api.package === '@neural-ui/native' || isCharts;
   const ownsSelector = tag => isCharts ? /^(?:neu-c-|nc-chart)/.test(tag)
+    : api.package === '@neural-maps/angular' ? tag === 'neu-maps' || tag.startsWith('nm-')
     : api.package === '@neural-charts/angular' ? tag.startsWith('nc-') : tag.startsWith('neu-');
   function entryFor(specifier) {
     if (vue && /^@neural-(ui|charts)\//.test(specifier) && ![api.package,...api.assets].includes(specifier)) errors.push('Unsupported Vue UI import: '+specifier);

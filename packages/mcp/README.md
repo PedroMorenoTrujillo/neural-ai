@@ -2,19 +2,21 @@
 
 [Español](#instalar-desde-npm) · [English](#english)
 
-Servidor MCP local, de solo lectura, para Neural UI Angular, React y Vue, Neural Native y Neural Charts Web y Native. Ofrece contratos públicos, documentación, ejemplos y validación estática. La versión **0.8.0** incluye Neural Native 0.1.0-beta.24 y el catálogo de Charts Native 0.1.0-beta.26, con la familia Stellar. El catálogo Web de Neural UI usa Core 2.5.9. Los catálogos Native y Charts Native usan Angular Native 0.34.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
+Servidor MCP local, de solo lectura, para Neural UI Angular, React y Vue, Neural Native, Neural Charts Web y Native y Neural Maps. Ofrece contratos públicos, documentación, ejemplos y validación estática. La versión **0.9.0** incluye Neural Native 0.1.0-beta.24 y el catálogo de Charts Native 0.1.0-beta.26, con la familia Stellar. El catálogo Web de Neural UI usa Core 2.5.9. Los catálogos Native y Charts Native usan Angular Native 0.34.0. Licencia MIT. Requiere Node **22.22.3 o posterior**.
 
 El servidor funciona sin backend ni conexión de red durante la ejecución. La descarga de dependencias sí usa npm. El cliente de IA que elijas mantiene sus propias condiciones de uso.
 
 ## Instalar desde npm
 
+Los comandos de npm requieren que 0.9.0 esté publicada. / npm commands require the 0.9.0 release.
+
 Puedes iniciar el servidor desde npm con este comando.
 
 ```sh
-npx --yes neural-ui-mcp@0.8.0
+npx --yes neural-ui-mcp@0.9.0
 ```
 
-El proceso espera mensajes MCP en stdin. Para instalarlo como dependencia de tu proyecto usa `npm install --save-dev --save-exact neural-ui-mcp@0.8.0`. La instalación, el binario y el arranque con npx se comprueban con un cliente MCP real. [Publicaciones y artefactos verificados](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
+El proceso espera mensajes MCP en stdin. Para instalarlo como dependencia de tu proyecto usa `npm install --save-dev --save-exact neural-ui-mcp@0.9.0`. La instalación, el binario y el arranque con npx se comprueban con un cliente MCP real. [Publicaciones y artefactos verificados](https://github.com/PedroMorenoTrujillo/neural-ai/releases).
 
 ## Instalar el tarball verificado
 
@@ -24,7 +26,7 @@ Desde una copia del repositorio [Neural AI](https://github.com/PedroMorenoTrujil
 npm ci
 npm ci --prefix packages/mcp
 npm run verify:mcp
-npm install --prefix /ruta/absoluta/neural-mcp-local ./dist/mcp/neural-ui-mcp-0.8.0.tgz
+npm install --prefix /ruta/absoluta/neural-mcp-local ./dist/mcp/neural-ui-mcp-0.9.0.tgz
 ```
 
 El último comando instala el paquete local preparado por las pruebas. Comprueba su SHA-256 con `dist/mcp/SHA256SUMS`. También puedes ejecutar directamente `node /ruta/absoluta/neural-ai/packages/mcp/dist/cli.js` después de compilarlo. El proceso espera a un cliente en stdin.
@@ -36,8 +38,8 @@ Usa un Node compatible disponible para el cliente.
 Para usar directamente la versión publicada:
 
 ```sh
-codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.8.0
-claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.8.0
+codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.9.0
+claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.9.0
 ```
 
 Para una instalación local del tarball:
@@ -109,6 +111,24 @@ Recursos fijos: `neural-ui://docs/references/forms`, el resto de referencias baj
 
 Native usa el espacio separado `neural-native://docs/references/forms` y `neural-native://examples/examples/forms`. La búsqueda de una biblioteca no devuelve documentos de la otra. Todos los URI Web existentes se conservan.
 
+## Neural Maps 1.0.0
+
+En MCP 0.9.0 selecciona la integración con `library` y usa `version: "1.0.0"`. Si omites la biblioteca se mantiene Neural UI Angular. Instala en tu proyecto las dependencias de la fila elegida. Consulta el [primer mapa en español](https://maps.neuralui.org/docs/primer-mapa?lang=es&integration=javascript).
+
+In MCP 0.9.0 choose a Maps library explicitly and set `version: "1.0.0"`. The default remains Neural UI Angular. Install the matching dependencies in your project. See the [Angular quickstart in English](https://maps.neuralui.org/docs/primer-mapa?lang=en&integration=angular).
+
+| library | get_example · id | Instalación / Installation |
+|---|---|---|
+| `maps-web` | `map-web` | `npm i -E @neural-maps/web@1.0.0` |
+| `maps-angular` | `map-angular` | `npm i -E @neural-maps/angular@1.0.0 @neural-maps/web@1.0.0` (Angular ^22.2.3) |
+| `maps-core` | `map-core` | `npm i -E @neural-maps/core@1.0.0` |
+
+Argumentos de ejemplo / Sample arguments for `get_api`
+
+```json
+{"library":"maps-web","version":"1.0.0","entrypoint":"@neural-maps/web","symbol":"createMap"}
+```
+
 ## Vue UI
 
 Selecciona `vue` para componentes y directivas de [Neural UI Vue](https://ui.neuralui.org/vue/v1/es). Selecciona `charts-vue` para el adaptador de gráficas. Obtén el contrato con `get_api`.
@@ -160,7 +180,7 @@ Los tres ejemplos también se distribuyen con la skill Neural Charts Web en [Git
 
 ## English
 
-Neural UI MCP provides local, read-only API references, documentation search, examples and static validation for Angular, React, Vue, Neural Native, Neural Charts Web and Charts Native. For Vue components choose `library: "vue"` at `1.0.0`. For the chart adapter choose `charts-vue`. The Vue catalogue indexes named exports from `@neural-ui/vue`. Use `get_example` with `forms` or `overlays`, then validate the SFC with `vue-tsc` in your application.
+Neural UI MCP provides local, read-only API references, documentation search, examples and static validation for Angular, React, Vue, Neural Native, Neural Charts Web, Charts Native and Neural Maps. For Vue components choose `library: "vue"` at `1.0.0`. For the chart adapter choose `charts-vue`. The Vue catalogue indexes named exports from `@neural-ui/vue`. Use `get_example` with `forms` or `overlays`, then validate the SFC with `vue-tsc` in your application.
 
 For React UI components use `library: "react"` with `version: "1.0.3"`. Use `charts-react` for charts. For example, call `get_api` with the following arguments.
 
@@ -168,12 +188,12 @@ For React UI components use `library: "react"` with `version: "1.0.3"`. Use `cha
 {"library":"react","version":"1.0.3","entrypoint":"@neural-ui/react","symbol":"Dialog"}
 ```
 
-Neural UI MCP is a local, read-only stdio server for the published Neural UI, Neural Native and Neural Charts APIs. Use Node.js **22.22.3 or later**. Install from npm or let your MCP client launch the pinned package:
+Neural UI MCP is a local, read-only stdio server for the published Neural UI, Neural Native, Neural Charts and Neural Maps APIs. Use Node.js **22.22.3 or later**. Install from npm or let your MCP client launch the pinned package:
 
 ```sh
-npx --yes neural-ui-mcp@0.8.0
-codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.8.0
-claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.8.0
+npx --yes neural-ui-mcp@0.9.0
+codex mcp add neural-ui -- npx --yes neural-ui-mcp@0.9.0
+claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp@0.9.0
 ```
 
 Select the `library` and version listed in the [compatibility table](#herramientas). Use `list_components` for discovery, `get_api` for typed API details and `search_documentation` to find reference sections. Use `get_example` for verified examples, `validate_usage` for individual snippets and `validate_usage_batch` for multiple files.

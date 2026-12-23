@@ -1,4 +1,4 @@
-import { WEB_VERSION, REACT_VERSION, VUE_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from '../../scripts/release-state.mjs';
+import { MAPS_VERSIONS, WEB_VERSION, REACT_VERSION, VUE_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from '../../scripts/release-state.mjs';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -197,4 +197,31 @@ export async function assertVue(client) {
   const bad = await request('validate_usage',{filename:'bad.vue',source:files[0].source.replace('v-model:value','v-model:typo')});
   assert.equal(bad.valid,false);
   assert.ok(bad.errors.some(e=>e.includes('typo')));
+}
+
+export async function assertMaps(client) {
+  for (const [adapter, symbol] of Object.entries({ core: 'planMap', web: 'createMap', angular: 'NeuralMap' })) {
+    const library = 'maps-' + adapter;
+    const scope = { library, version: MAPS_VERSIONS[library] };
+    const entrypoint = '@neural-maps/' + adapter;
+    const request = (name, args) => call(client, name, { ...scope, ...args });
+    const { contract } = await request('get_api', { entrypoint, symbol });
+    assert.equal(contract.name, symbol);
+    const example = await request('get_example', { id: 'map-' + adapter });
+    assert.match(example.text, /prepareMap/);
+    const report = await request('validate_usage', { source: example.text });
+    assert.ok(report.valid, JSON.stringify(report.errors));
+    assert.ok((await request('search_documentation', { query: 'TopoJSON' })).results.length);
+    assert.ok((await client.readResource({ uri: 'neural-maps-' + adapter + '://docs/references/' + adapter })).contents[0].text.includes('GeoJSON'));
+    const other = await client.callTool({ name: 'get_api', arguments: { ...scope, entrypoint: '@neural-ui/core' } });
+    assert.ok(other.isError);
+    if (adapter === 'angular') {
+      assert.ok(contract.inputs.some(i => i.alias === 'data' && i.required));
+      assert.ok(contract.outputs.some(o => o.alias === 'featureSelect'));
+      assert.ok((await request('list_components', { query: 'NeuralMap' })).items.some(item => item.name === symbol));
+      assert.equal((await request('validate_usage', { source: example.text.replace('[data]', '[unknown]') })).valid, false);
+      const invalid = await client.callTool({ name: 'get_api', arguments: { ...scope, entrypoint, symbol: 'prepareMap' } });
+      assert.ok(invalid.isError);
+    }
+  }
 }
