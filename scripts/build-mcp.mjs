@@ -3,7 +3,7 @@ import { resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { WEB_VERSION, REACT_VERSION, VUE_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from './release-state.mjs';
+import { WEB_VERSION, REACT_VERSION, VUE_VERSION, NATIVE_VERSION, CHARTS_VERSION, MAPS_VERSIONS, CHARTS_BROWSER_VERSIONS } from './release-state.mjs';
 import { generateMcpVersions } from './generate-mcp-versions.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -69,6 +69,20 @@ if (chartsApi.package !== '@neural-charts/native' || chartsApi.version !== CHART
 const chartsCatalog = JSON.stringify({ schemaVersion: 1, api: chartsApi, documents: chartsDocuments, examples: chartsExamples }) + '\n';
 writeFileSync(resolve(pkg, 'data/charts-native-catalog.json'), chartsCatalog);
 writeFileSync(resolve(pkg, 'data/charts-native-sha256'), createHash('sha256').update(chartsCatalog).digest('hex') + '\n');
+const mapsDocs = [], mapsExamples = [];
+collect(resolve(root, 'skills/neural-maps/references'), mapsDocs, '.md', 'neural-maps');
+collect(resolve(root, 'skills/neural-maps/examples'), mapsExamples, '.ts', 'neural-maps');
+for (const [library, version] of Object.entries(MAPS_VERSIONS)) {
+  const adapter = library.slice('maps-'.length);
+  const api = JSON.parse(readFileSync(resolve(root, `evidence/${library}-api.json`), 'utf8'));
+  if (api.package !== `@neural-maps/${adapter}` || api.version !== version) throw new Error(`Unsupported ${library} catalogue`);
+  const documents = mapsDocs.filter(doc => doc.id === `references/${adapter}`);
+  const examples = mapsExamples.filter(example => example.id === `examples/map-${adapter}`);
+  if (documents.length !== 1 || examples.length !== 1) throw new Error(`Missing Maps resources for ${library}`);
+  const contents = JSON.stringify({ schemaVersion: 1, api, documents, examples }) + '\n';
+  writeFileSync(resolve(pkg, `data/${library}-catalog.json`), contents);
+  writeFileSync(resolve(pkg, `data/${library}-sha256`), createHash('sha256').update(contents).digest('hex') + '\n');
+}
 const browserDocs = [], browserExamples = [];
 collect(resolve(root, 'skills/neural-charts-web/references'), browserDocs, '.md', 'neural-charts-web');
 collect(resolve(root, 'skills/neural-charts-web/examples'), browserExamples, '.ts', 'neural-charts-web');
@@ -89,4 +103,4 @@ rmSync(resolve(pkg, 'dist'), { recursive: true, force: true });
 execFileSync(process.execPath, [resolve(root, 'node_modules/typescript/bin/tsc'), '-p', resolve(pkg, 'tsconfig.json')], { stdio: 'inherit' });
 copyFileSync(resolve(root, 'shared/usage-validator.mjs'), resolve(pkg, 'dist/usage-validator.mjs'));
 chmodSync(resolve(pkg, 'dist/cli.js'), 0o755);
-console.log(`MCP built for Angular, React, Vue UI, Native and ${Object.keys(CHARTS_BROWSER_VERSIONS).length + 1} Charts catalogues (${chartsExamples.length + browserExamples.length} chart examples)`);
+console.log(`MCP built for Angular, React, Vue UI, Native, Maps and ${Object.keys(CHARTS_BROWSER_VERSIONS).length + 1} Charts catalogues (${chartsExamples.length + browserExamples.length} chart examples)`);

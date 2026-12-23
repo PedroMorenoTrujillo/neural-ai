@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact, assertVue } from '../tests/mcp/helpers.mjs';
-import { CHARTS_BROWSER_VERSIONS, NATIVE_VERSION, VUE_VERSION, REACT_VERSION, WEB_VERSION } from './release-state.mjs';
+import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact, assertVue, assertMaps } from '../tests/mcp/helpers.mjs';
+import { CHARTS_BROWSER_VERSIONS, MAPS_VERSIONS, NATIVE_VERSION, VUE_VERSION, REACT_VERSION, WEB_VERSION } from './release-state.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const target = join(root, 'dist/mcp');
@@ -62,6 +62,7 @@ try {
   await assertChartsBrowser(client);
   await assertReact(client);
   await assertVue(client);
+  await assertMaps(client);
   assert.equal(connection.stderr(), '');
   await client.close();
   connection = undefined;
@@ -79,7 +80,7 @@ try {
     filename: packed.filename, sha256, packedFiles: packed.files.length, unpackedBytes: packed.unpackedSize,
     cleanInstall: true, installedBinExecuted: true, officialSdkClient: '2.3.1', protocol: '2026-07-28', allFiveTools: true, batchUsage: true, resources: true,
     runtimeNetworkBlocked: true, stdoutProtocolOnly: true, corruptDataFailsClosed: true,
-    webCatalogue: WEB_VERSION, reactCatalogue: REACT_VERSION, vueCatalogue: VUE_VERSION, allSixTools: true,
+    mapsCatalogues: MAPS_VERSIONS, webCatalogue: WEB_VERSION, reactCatalogue: REACT_VERSION, vueCatalogue: VUE_VERSION, allSixTools: true,
     nativeCatalogue: NATIVE_VERSION, nativeAllFiveTools: true,
     publishedToNpm: false, hostAgentSessionsTested: [] };
   writeFileSync(join(root, 'evidence/mcp/package-verification.json'), JSON.stringify(report, null, 2) + '\n');

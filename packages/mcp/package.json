@@ -1,7 +1,7 @@
 {
   "name": "neural-ui-mcp",
-  "version": "0.8.0",
-  "description": "Local MCP server for Neural UI Angular, React and Vue, Neural Native, Neural Charts Web and Native. Public APIs, documentation, examples and static usage validation.",
+  "version": "0.9.0",
+  "description": "Local MCP server for Neural UI Angular, React and Vue, Neural Native, Neural Maps, Neural Charts Web and Native. Public APIs, documentation, examples and static usage validation.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -40,6 +40,7 @@
     "vue3",
     "neural-native",
     "neural-charts",
+    "neural-maps",
     "components",
     "accessibility",
     "static-analysis"

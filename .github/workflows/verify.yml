@@ -50,6 +50,8 @@ jobs:
         if: steps.previous.outputs.match != 'pass'
       - run: npm run verify:vue
         if: steps.previous.outputs.match != 'pass'
+      - run: npm run verify:maps
+        if: steps.previous.outputs.match != 'pass'
       - run: npm run verify:charts-web
         if: steps.previous.outputs.match != 'pass'
       - run: npm run verify:mcp
@@ -79,6 +81,7 @@ jobs:
       - run: npm run package:vue
       - run: npm run package:native
       - run: npm run package:charts-native
+      - run: npm run package:maps
       - run: npm run package:charts-web
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -95,6 +98,7 @@ jobs:
             dist/vue-skill/
             dist/native-skill/
             dist/charts-native-skill/
+            dist/maps-skill/
             dist/charts-web-skill/
           if-no-files-found: error
           retention-days: 14
