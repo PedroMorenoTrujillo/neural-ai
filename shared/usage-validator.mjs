@@ -5,12 +5,13 @@ import { BindingType, CssSelector, DomElementSchemaRegistry, SelectorMatcher, pa
 // Shared by repository verification and the MCP. Parses strings only: no resolver,
 // compilation, filesystem access, eval, imports of submitted code, or execution.
 // Inspect imported JSX components without evaluating expressions or resolving files.
-function inspectReact(source, available, errors, warnings) {
+function inspectReact(source, available, errors, warnings, maps = false) {
   let templatesChecked = 0;
   function visit(node) {
     if (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) {
       const tag = node.tagName.getText(source);
       const component = available.get(tag);
+      if (maps && ['NeuralMap','Map'].includes(tag) && !component) errors.push('Missing React Maps component import: ' + tag);
       if (component?.kind === 'component') {
         templatesChecked++;
         const props = new Set();
@@ -61,7 +62,7 @@ function readVue(text, errors, warnings) {
   return { script, template:templates[0] };
 }
 
-function inspectVue(template, available, errors, warnings) {
+function inspectVue(template, available, errors, warnings, maps = false) {
   const camel = s => s.replace(/-([a-z])/g, (_,c)=>c.toUpperCase());
   const upper = s => s.charAt(0).toUpperCase()+s.slice(1);
   let templatesChecked=0;
@@ -81,7 +82,7 @@ function inspectVue(template, available, errors, warnings) {
       }
     }
     if (!contract) {
-      if (/^Neu[A-Z]/.test(tag)) errors.push('Missing Vue component import: '+node.tag);
+      if (/^Neu[A-Z]/.test(tag) || maps && ['NeuralMap','Map'].includes(tag)) errors.push('Missing Vue component import: '+node.tag);
       continue;
     }
     if(contract.kind!=='component'){errors.push('Not a Vue component: '+node.tag);continue}
@@ -102,7 +103,8 @@ function inspectVue(template, available, errors, warnings) {
       if(/^(?:aria-|data-)/.test(key)||['id','key','ref','class','style','title','tabindex','role'].includes(key)) continue;
       key=camel(key);
       if(directive && a.name==='on'){
-        if(!contract.events.some(e=>e.name===key))warnings.push(tag+': undeclared event or native listener '+key);
+        if(maps && contract.props.some(prop=>prop.name==='on'+upper(key)))warnings.push(tag+': prefer a function-valued :on-* prop; the adapter declares callback props, not emitted events');
+        else if(!contract.events.some(e=>e.name===key))warnings.push(tag+': undeclared event or native listener '+key);
         continue;
       }
       seen.add(key);
@@ -114,14 +116,15 @@ function inspectVue(template, available, errors, warnings) {
   return {errors:[...new Set(errors)],warnings:[...new Set(warnings)],templatesChecked};
 }
 
-export function analyzeSource(text, api, filename = 'example.ts') {
+export function analyzeSource(text, api, filename = 'example.ts', relatedApi) {
   const errors = [];
   const warnings = [];
   let templatesChecked = 0;
-  const react = api.package === '@neural-ui/react';
-  const vue = api.package === '@neural-ui/vue';
+  const maps = api.package.startsWith('@neural-maps/');
+  const react = api.package === '@neural-ui/react' || api.package === '@neural-maps/react';
+  const vue = api.package === '@neural-ui/vue' || api.package === '@neural-maps/vue';
   const sfc = vue ? readVue(text,errors,warnings) : undefined;
-  if (!vue && filename.endsWith('.vue')) errors.push('Select library vue for Vue SFC files');
+  if (!vue && filename.endsWith('.vue')) errors.push('Select the matching Vue library for Vue SFC files');
   const source = ts.createSourceFile(vue?'source.ts':filename,sfc?.script ?? text,ts.ScriptTarget.Latest,true,react ? ts.ScriptKind.TSX : undefined);
   for (const diagnostic of source.parseDiagnostics) errors.push(`TypeScript syntax TS${diagnostic.code}: ${ts.flattenDiagnosticMessageText(diagnostic.messageText,' ')}`);
   const available = new Map();
@@ -133,12 +136,21 @@ export function analyzeSource(text, api, filename = 'example.ts') {
     : api.package === '@neural-maps/angular' ? tag === 'neu-maps' || tag.startsWith('nm-')
     : api.package === '@neural-charts/angular' ? tag.startsWith('nc-') : tag.startsWith('neu-');
   function entryFor(specifier) {
-    if (vue && /^@neural-(ui|charts)\//.test(specifier) && ![api.package,...api.assets].includes(specifier)) errors.push('Unsupported Vue UI import: '+specifier);
+    if (api.package === '@neural-ui/vue' && /^@neural-(ui|charts)\//.test(specifier) && ![api.package,...api.assets].includes(specifier)) errors.push('Unsupported Vue UI import: '+specifier);
     if (!vue && /^@neural-ui\/vue(?:\/|$)/.test(specifier)) errors.push('Select library vue for: '+specifier);
     if ((react || vue) && api.assets.includes(specifier)) return null;
     if (react && /^@neural-ui\/core(?:\/|$)/.test(specifier)) errors.push('Angular import in React: ' + specifier);
     if (!isNative && /neural.*native|neural-native/.test(specifier)) errors.push(`Neural Native import forbidden: ${specifier}`);
     if (isNative && (specifier === '@neural-ui/core' || specifier.startsWith('@neural-ui/core/'))) errors.push(`Neural Web import forbidden in Native: ${specifier}`);
+    if (maps && specifier.startsWith('@neural-maps/') && specifier !== api.package && !specifier.startsWith(api.package + '/')) {
+      if (relatedApi?.package === '@neural-maps/web' && (specifier === relatedApi.package || specifier.startsWith(relatedApi.package + '/'))) {
+        const entry=relatedApi.entrypoints[specifier];
+        if(!entry)errors.push('Unsupported public Web entrypoint: '+specifier);
+        return entry??null;
+      }
+      errors.push('Neural Maps import does not belong to selected library: '+specifier);
+      return null;
+    }
     if (specifier !== api.package && !specifier.startsWith(api.package + '/')) return null;
     const entry = api.entrypoints[specifier];
     if (!entry) errors.push(`Unsupported public entrypoint: ${specifier}`);
@@ -157,12 +169,12 @@ export function analyzeSource(text, api, filename = 'example.ts') {
       const name = item.propertyName?.text ?? item.name.text;
       const contract = entry.symbols.find(s=>s.name===name);
       if (!contract) errors.push(`Unknown public export: ${specifier}#${name}`);
-      else if(vue && !contract.runtime && !item.isType && !node.importClause.isTypeOnly) errors.push('Use import type for '+name);
-      else if (!vue || (!item.isType && !node.importClause.isTypeOnly)) available.set(item.name.text,contract);
+      else if((maps && contract.runtime===false || vue && !contract.runtime) && !item.isTypeOnly && !node.importClause.isTypeOnly) errors.push('Use import type for '+name);
+      else if (!(vue||maps) || (!item.isTypeOnly && !node.importClause.isTypeOnly)) available.set(item.name.text,contract);
     }
   }
-  if (vue) return inspectVue(sfc.template,available,errors,warnings);
-  if (react) return inspectReact(source, available, errors, warnings);
+  if (vue) return inspectVue(sfc.template,available,errors,warnings,maps);
+  if (react) return inspectReact(source, available, errors, warnings,maps);
   const matcher = new SelectorMatcher();
   const dom = new DomElementSchemaRegistry();
   for (const contract of available.values()) if (contract.selector) matcher.addSelectables(CssSelector.parse(contract.selector),contract);
@@ -220,6 +232,6 @@ export function analyzeSource(text, api, filename = 'example.ts') {
   return { errors:[...new Set(errors)], warnings:[...new Set(warnings)], templatesChecked };
 }
 
-export function validateSource(text,api,filename = 'example.ts') {
-  return analyzeSource(text,api,filename).errors;
+export function validateSource(text,api,filename = 'example.ts',relatedApi) {
+  return analyzeSource(text,api,filename,relatedApi).errors;
 }

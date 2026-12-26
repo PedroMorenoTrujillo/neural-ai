@@ -1,11 +1,11 @@
 {
-  "testedAt": "2026-12-23T12:05:45.884Z",
+  "testedAt": "2026-12-26T16:24:34.049Z",
   "package": "neural-ui-mcp",
-  "version": "0.9.0",
-  "filename": "neural-ui-mcp-0.9.0.tgz",
-  "sha256": "19b42e34b8c38327b167545ae27561a3802a590d06cf53cbcdef50cd900bf244",
-  "packedFiles": 37,
-  "unpackedBytes": 4099087,
+  "version": "0.10.0",
+  "filename": "neural-ui-mcp-0.10.0.tgz",
+  "sha256": "a07a9bbd85f97eb5fd783edaa8d6a0cfa0d9b9456375314799de3333a3e0df04",
+  "packedFiles": 41,
+  "unpackedBytes": 4548555,
   "cleanInstall": true,
   "installedBinExecuted": true,
   "officialSdkClient": "2.3.1",
@@ -17,9 +17,11 @@
   "stdoutProtocolOnly": true,
   "corruptDataFailsClosed": true,
   "mapsCatalogues": {
-    "maps-core": "1.0.0",
-    "maps-web": "1.0.0",
-    "maps-angular": "1.0.0"
+    "maps-core": "1.0.1",
+    "maps-web": "1.0.1",
+    "maps-angular": "1.0.1",
+    "maps-react": "1.0.0",
+    "maps-vue": "1.0.0"
   },
   "webCatalogue": "2.5.9",
   "reactCatalogue": "1.0.3",

@@ -72,6 +72,7 @@ writeFileSync(resolve(pkg, 'data/charts-native-sha256'), createHash('sha256').up
 const mapsDocs = [], mapsExamples = [];
 collect(resolve(root, 'skills/neural-maps/references'), mapsDocs, '.md', 'neural-maps');
 collect(resolve(root, 'skills/neural-maps/examples'), mapsExamples, '.ts', 'neural-maps');
+collect(resolve(root, 'skills/neural-maps/examples'), mapsExamples, '.vue', 'neural-maps');
 for (const [library, version] of Object.entries(MAPS_VERSIONS)) {
   const adapter = library.slice('maps-'.length);
   const api = JSON.parse(readFileSync(resolve(root, `evidence/${library}-api.json`), 'utf8'));

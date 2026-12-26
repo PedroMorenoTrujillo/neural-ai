@@ -21,7 +21,7 @@
     "package:native": "node scripts/package.mjs --native",
     "package:charts-native": "node scripts/package.mjs --charts-native",
     "package:maps": "node scripts/package.mjs --maps",
-    "verify:maps": "npm ci --prefix tests/maps-consumer --strict-peer-deps --no-audit --no-fund && node scripts/maps-api.mjs && tests/maps-consumer/node_modules/.bin/ngc -p tests/maps-consumer/tsconfig.json",
+    "verify:maps": "npm ci --prefix tests/maps-consumer --strict-peer-deps --no-audit --no-fund && node scripts/maps-api.mjs && node scripts/maps-consumer.mjs --browser",
     "package:charts-web": "node scripts/package.mjs --charts-web",
     "verify:charts-web": "npm ci --prefix tests/charts-web-consumer --strict-peer-deps --no-audit --no-fund && node scripts/charts-web-api.mjs --browser",
     "api:charts-native:check": "node scripts/charts-native-api.mjs",
