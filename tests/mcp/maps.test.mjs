@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { connect, assertMaps } from './helpers.mjs';
 
-test('Maps 1.0.0 catalogues keep web, core and Angular contracts separate', async () => {
+test('Maps catalogues keep Core, Web, Angular, React and Vue runtime and type contracts separate', async () => {
   const { client } = await connect();
   try {
     await assertMaps(client);

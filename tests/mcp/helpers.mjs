@@ -200,28 +200,72 @@ export async function assertVue(client) {
 }
 
 export async function assertMaps(client) {
-  for (const [adapter, symbol] of Object.entries({ core: 'planMap', web: 'createMap', angular: 'NeuralMap' })) {
+  for (const [adapter, symbol] of Object.entries({ core: 'planMap', web: 'createMap', angular: 'NeuralMap', react: 'NeuralMap', vue: 'NeuralMap' })) {
     const library = 'maps-' + adapter;
     const scope = { library, version: MAPS_VERSIONS[library] };
     const entrypoint = '@neural-maps/' + adapter;
     const request = (name, args) => call(client, name, { ...scope, ...args });
     const { contract } = await request('get_api', { entrypoint, symbol });
     assert.equal(contract.name, symbol);
+    assert.equal(contract.runtime, true);
     const example = await request('get_example', { id: 'map-' + adapter });
     assert.match(example.text, /prepareMap/);
-    const report = await request('validate_usage', { source: example.text });
+    const filename = 'map-' + adapter + (adapter==='react'?'.tsx':adapter==='vue'?'.vue':'.ts');
+    assert.ok(example.source.endsWith(filename));
+    const resource = await client.readResource({uri:'neural-maps-'+adapter+'://examples/examples/map-'+adapter});
+    assert.equal(resource.contents[0].text, example.text);
+    const report = await request('validate_usage', { source: example.text, filename });
     assert.ok(report.valid, JSON.stringify(report.errors));
+    assert.equal(report.compilationChecked,false);
+    assert.ok((await request('search_documentation', { query: 'TopoJSON' })).results.every(hit=>hit.uri.startsWith('neural-maps-'+adapter+'://')));
     assert.ok((await request('search_documentation', { query: 'TopoJSON' })).results.length);
     assert.ok((await client.readResource({ uri: 'neural-maps-' + adapter + '://docs/references/' + adapter })).contents[0].text.includes('GeoJSON'));
-    const other = await client.callTool({ name: 'get_api', arguments: { ...scope, entrypoint: '@neural-ui/core' } });
-    assert.ok(other.isError);
+    for(const args of [{...scope,entrypoint:'@neural-ui/core'},{...scope,entrypoint:'@neural-maps/'+(adapter==='react'?'vue':'react')},{...scope,version:scope.version==='1.0.0'?'1.0.1':'1.0.0',entrypoint}]){
+      assert.ok((await client.callTool({name:'get_api',arguments:args})).isError,'cross-scope or wrong version accepted');
+    }
+    const otherExample = await client.callTool({name:'get_example',arguments:{...scope,id:'map-'+(adapter==='vue'?'react':'vue')}});
+    assert.ok(otherExample.isError);
     if (adapter === 'angular') {
       assert.ok(contract.inputs.some(i => i.alias === 'data' && i.required));
       assert.ok(contract.outputs.some(o => o.alias === 'featureSelect'));
+      assert.ok(contract.members.some(member=>member.includes('resetView(')));
       assert.ok((await request('list_components', { query: 'NeuralMap' })).items.some(item => item.name === symbol));
-      assert.equal((await request('validate_usage', { source: example.text.replace('[data]', '[unknown]') })).valid, false);
+      assert.equal((await request('validate_usage', { source: example.text.replace('[data]', '[unknown]'), filename })).valid, false);
+    }
+    if(['angular','react','vue'].includes(adapter)){
       const invalid = await client.callTool({ name: 'get_api', arguments: { ...scope, entrypoint, symbol: 'prepareMap' } });
       assert.ok(invalid.isError);
+      assert.equal((await request('validate_usage',{filename,source:example.text.replace("prepareMap } from '@neural-maps/web'",`prepareMap } from '${entrypoint}'`)})).valid,false);
+      assert.equal((await request('validate_usage',{filename,source:example.text.replace(/prepareMap(?= } from '@neural-maps\/web')/,'nonexistentRuntime')})).valid,false);
+    }
+    if(adapter==='react'||adapter==='vue'){
+      assert.equal(contract.kind,'component');
+      const props=adapter==='react'?contract.variants[0].props:contract.props;
+      assert.deepEqual(props.filter(prop=>prop.required).map(prop=>prop.name),['data']);
+      assert.ok(props.some(prop=>prop.name==='onFeatureSelect'));
+      assert.ok(props.some(prop=>prop.name==='onClusterSelect'));
+      assert.ok(props.some(prop=>prop.name==='onInsetCameraChange'&&prop.type.includes('camera')));
+      assert.equal((await request('get_api',{entrypoint,symbol:'Map'})).contract.aliasOf,'NeuralMap');
+      const handle=(await request('get_api',{entrypoint,symbol:'MapHandle'})).contract;
+      assert.equal(handle.runtime,false);assert.match(handle.declaration,/getController\(\)/);
+      assert.equal((await request('get_api',{entrypoint,symbol:'MapProps'})).contract.runtime,false);
+      const components=await request('list_components',{kind:'component'});
+      assert.deepEqual(components.items.map(item=>item.name).sort(),['Map','NeuralMap']);
+      assert.equal((await request('list_components',{kind:'directive'})).total,0);
+      assert.equal(report.templatesChecked,1);
+      const invalidSources=[
+        example.text.replace(adapter==='react'?'data={districts}':':data="districts"',''),
+        example.text.replace(adapter==='react'?'onFeatureSelect=':':on-feature-select=',adapter==='react'?'unknownCallback=':':unknown-callback='),
+        example.text.replace(entrypoint,'@neural-maps/'+(adapter==='react'?'vue':'react')),
+        `import { MapProps } from '${entrypoint}'`,
+      ];
+      for(const source of invalidSources){
+        const invalid=await request('validate_usage',{filename,source});
+        assert.equal(invalid.valid,false, JSON.stringify(invalid));
+      }
+      const batch=await request('validate_usage_batch',{files:[{filename,source:example.text},{filename:'invalid-'+filename,source:invalidSources[0]}]});
+      assert.equal(batch.valid,false);assert.deepEqual(batch.files.map(file=>file.status),['valid','invalid']);
+      assert.equal(batch.compilationChecked,false);
     }
   }
 }

@@ -1,5 +1,11 @@
 # Verificación de Neural AI
 
+## Neural Maps React y Vue · skill Maps 0.2.0 · MCP 0.10.0
+
+La candidata utiliza Core, Web y Angular 1.0.1 y React y Vue 1.0.0, instalados desde el registro npm con resolución estricta de dependencias. Los cinco catálogos se contrastan con las declaraciones y las exportaciones reales. Sus cinco ejemplos compilan con TypeScript estricto, plantillas Angular estrictas y Vue SFC. Los ejemplos React y Vue renderizan SVG antes del montaje en servidor; Chromium verifica el montaje, la selección, el restablecimiento y la limpieza tras desmontar.
+
+La verificación del servidor MCP incluye 25 pruebas, transporte stdio, validación de consumos por ámbito y paquete aislado sin acceso a red en ejecución. La auditoría de dependencias de producción no comunica vulnerabilidades conocidas. La publicación seguirá la política de revisión y publicación autorizada del repositorio.
+
 ## Angular Native 0.33.0 · skills Native 0.1.11 y Charts Native 0.1.9 · MCP 0.5.3
 
 - La skill Native utiliza Neural Native beta.17 y pasó los recorridos del renderer de navegador. La skill Charts Native utiliza Charts Native beta.18. El consumidor con las dos librerías y Core 0.1.5 compila los ejemplos con validación estricta de plantillas y dependencias.

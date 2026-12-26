@@ -4,23 +4,35 @@ Skills oficiales de **Neural UI v2 Web**, **Neural UI React**, **Neural UI Vue**
 
 Skills especializadas, referencias bajo demanda y ejemplos compilables. El [servidor MCP local opcional](packages/mcp/README.md) se distribuye como [neural-ui-mcp en npm](https://www.npmjs.com/package/neural-ui-mcp) y mantiene catálogos separados. Las skills se instalan desde GitHub y el proyecto consumidor instala su librería y sus peers.
 
-## Neural Maps 1.0.0
+## Neural Maps: Core / Web / Angular 1.0.1 · React / Vue 1.0.0
 
-En MCP 0.9.0 selecciona la integración con `library` y usa `version: "1.0.0"`. Si omites la biblioteca se mantiene Neural UI Angular. Instala en tu proyecto las dependencias de la fila elegida. Consulta el [primer mapa en español](https://maps.neuralui.org/docs/primer-mapa?lang=es&integration=javascript).
+La skill Neural Maps **0.2.0** y MCP **0.10.0** incluyen cinco catálogos independientes. Elige `library` con la versión instalada de tu proyecto, no solo el framework; si omites la biblioteca se mantiene Neural UI Angular. Los comandos de npm seleccionan la versión vigente. Las versiones de esta tabla son las que valida el catálogo.
 
-In MCP 0.9.0 choose a Maps library explicitly and set `version: "1.0.0"`. The default remains Neural UI Angular. Install the matching dependencies in your project. See the [Angular quickstart in English](https://maps.neuralui.org/docs/primer-mapa?lang=en&integration=angular).
+Choose the Maps library and reviewed version matching your project. The default remains Neural UI Angular. Installation uses the current npm release; the table identifies the independently reviewed catalogue baseline.
 
-| library | get_example · id | Instalación / Installation |
-|---|---|---|
-| `maps-web` | `map-web` | `npm i -E @neural-maps/web@1.0.0` |
-| `maps-angular` | `map-angular` | `npm i -E @neural-maps/angular@1.0.0 @neural-maps/web@1.0.0` (Angular ^22.2.3) |
-| `maps-core` | `map-core` | `npm i -E @neural-maps/core@1.0.0` |
+| library | Versión / Version | get_example · id | Instalación / Installation | Guía / Guide |
+|---|---|---|---|---|
+| `maps-web` | 1.0.1 | `map-web` | `npm install @neural-maps/web` | [JS/TS](https://maps.neuralui.org/docs/integracion?integration=javascript&lang=en) |
+| `maps-angular` | 1.0.1 | `map-angular` | `npm install @neural-maps/angular` | [Angular](https://maps.neuralui.org/docs/integracion?integration=angular&lang=en) |
+| `maps-react` | 1.0.0 | `map-react` | `npm install @neural-maps/react` | [React](https://maps.neuralui.org/docs/integracion?integration=react&lang=en) |
+| `maps-vue` | 1.0.0 | `map-vue` | `npm install @neural-maps/vue` | [Vue](https://maps.neuralui.org/docs/integracion?integration=vue&lang=en) |
+| `maps-core` | 1.0.1 | `map-core` | `npm install @neural-maps/core` | [Shared API](https://maps.neuralui.org/docs/api?integration=javascript&lang=en) |
 
-Argumentos de ejemplo / Sample arguments for `get_api`
+Angular requiere ^22.2.3, React 19 y Vue 3.5 o superior dentro de Vue 3. Los adaptadores usan el peer Web compatible y Web instala Core; las funciones de ejecución del motor se importan de Web, no de los adaptadores. Cada adaptador documenta `NeuralMap` y sus propios contratos; React/Vue incluyen `MapProps`, `MapHandle` y el alias `Map`.
+
+Angular requires ^22.2.3, React 19 and Vue 3.5+. The adapters depend on a compatible Web peer; import engine runtime helpers from Web rather than the adapters, which re-export Web types. Use the adapter reference for `NeuralMap`, `MapProps`, `MapHandle` and `Map`; prepare source geometry with Web.
+
+Argumentos de ejemplo / Sample arguments for `get_api`:
 
 ```json
-{"library":"maps-web","version":"1.0.0","entrypoint":"@neural-maps/web","symbol":"createMap"}
+{"library":"maps-react","version":"1.0.0","entrypoint":"@neural-maps/react","symbol":"MapProps"}
 ```
+
+```json
+{"library":"maps-vue","version":"1.0.0","entrypoint":"@neural-maps/vue","symbol":"MapHandle"}
+```
+
+Usa `get_example` con `map-react` o `map-vue` y `validate_usage` con el nombre `.tsx` o `.vue` respectivo. La validación estática comprueba props y callbacks declarados, imports del motor y rechaza cruces de adaptadores; no ejecuta ni compila aplicaciones. Use consumer TypeScript, Angular or Vue compilation and browser checks for the actual app. Resources have separate schemes `neural-maps-web://`, `neural-maps-angular://`, `neural-maps-react://`, `neural-maps-vue://`, `neural-maps-core://`.
 
 [Skill neural-maps](skills/neural-maps/SKILL.md) · Desde la raíz del checkout / From the checkout root
 
@@ -71,7 +83,7 @@ También puedes descargar la skill desde [GitHub Releases](https://github.com/Pe
 
 La skill también está disponible en [Skills.sh](https://www.skills.sh/pedromorenotrujillo/neural-ai/neural-ui). Consulta el [informe de distribución](docs/distribution.md) para la instalación con su CLI, la prueba en Angular limpio y el estado real de los directorios.
 
-Tras publicar 0.9.0, el MCP requiere Node 22.22.3 o posterior y se puede iniciar con `npx --yes neural-ui-mcp@0.9.0`. Es un proceso stdio para conectar desde un cliente MCP. Consulta su [configuración para Codex y Claude Code](packages/mcp/README.md#conectar-codex-y-claude-code).
+El MCP 0.10.0 requiere Node 22.22.3 o posterior y se puede iniciar con `npx --yes neural-ui-mcp`. Es un proceso stdio para conectar desde un cliente MCP. Consulta su [configuración para Codex y Claude Code](packages/mcp/README.md#conectar-codex-y-claude-code).
 
 ## Ampliación Native
 

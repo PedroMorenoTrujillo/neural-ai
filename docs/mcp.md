@@ -1,8 +1,8 @@
-# MCP local de Neural Web y Native
+# MCP local de Neural AI
 
-## Versión actual 0.8.0
+## Versión actual 0.10.0
 
-Usa `npx --yes neural-ui-mcp@0.8.0`. Los catálogos corresponden a Neural UI Core 2.5.9, Neural UI React 1.0.3, Neural UI Vue 1.0.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.1, Charts Angular 1.2.0 y Charts React y Vue 1.1.0. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
+Usa `npx --yes neural-ui-mcp`. Los catálogos corresponden a Neural UI Core 2.5.9, Neural UI React 1.0.3, Neural UI Vue 1.0.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.1, Charts Angular 1.2.0 Charts React y Vue 1.1.0, Maps Core/Web/Angular 1.0.1 y Maps React/Vue 1.0.0. Selecciona `maps-react` o `maps-vue` para los adaptadores de mapas; sus ejemplos son `map-react` y `map-vue`, con validación estática de props, callbacks e imports del motor. El transporte sigue siendo stdio local y no ejecuta código de las peticiones. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
 
 En Vue, usa `library: "vue"` para los componentes de `@neural-ui/vue` y `library: "charts-vue"` para el adaptador de gráficas. Consulta `get_example` con `id: "forms"`, envía el contenido a `validate_usage` como `Form.vue` y compílalo con `vue-tsc`. El análisis estático comprueba las importaciones, las propiedades obligatorias y la correspondencia entre los modelos y los eventos declarados. Los enlaces dinámicos requieren una comprobación en la aplicación.
 

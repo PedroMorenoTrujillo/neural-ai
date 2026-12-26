@@ -25,7 +25,7 @@ export const NATIVE_SKILL_VERSION = skillMetadata('neural-native', 'version');
 export const CHARTS_SKILL_VERSION = skillMetadata('neural-charts-native', 'version');
 export const CHARTS_VERSION = skillMetadata('neural-charts-native', 'library-version');
 export const MAPS_SKILL_VERSION = skillMetadata('neural-maps', 'version');
-export const MAPS_VERSIONS = Object.fromEntries(['core', 'web', 'angular'].map(adapter =>
+export const MAPS_VERSIONS = Object.fromEntries(['core', 'web', 'angular', 'react', 'vue'].map(adapter =>
   ['maps-' + adapter, skillMetadata('neural-maps', 'maps-' + adapter + '-version')]));
 export const CHARTS_WEB_SKILL_VERSION = skillMetadata('neural-charts-web', 'version');
 export const CHARTS_BROWSER_VERSIONS = Object.fromEntries(['web', 'angular', 'react', 'vue'].map(adapter =>

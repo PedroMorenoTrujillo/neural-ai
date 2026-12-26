@@ -4,6 +4,7 @@ dist/
 .angular/
 test-results/
 tests/charts-web-consumer/.compiled-*/
+tests/maps-consumer/.compiled-*/
 playwright-report/
 *.log
 .DS_Store

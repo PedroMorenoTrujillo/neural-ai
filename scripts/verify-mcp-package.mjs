@@ -19,7 +19,7 @@ for (const file of packed.files) {
   assert.ok(/^(dist\/|data\/|README\.md$|LICENSE$|package\.json$)/.test(file.path), `Unexpected packed file: ${file.path}`);
   assert.ok(!/node_modules|\.env|package-lock/.test(file.path));
 }
-for (const path of ['dist/cli.js', 'dist/server.js', 'dist/server.d.ts', 'dist/usage-validator.mjs', 'data/catalog.json', 'data/sha256', 'data/react-catalog.json', 'data/react-sha256', 'data/vue-catalog.json', 'data/vue-sha256', 'data/native-catalog.json', 'data/native-sha256', 'data/charts-native-catalog.json', 'data/charts-native-sha256', ...Object.keys(CHARTS_BROWSER_VERSIONS).flatMap(name => [`data/${name}-catalog.json`, `data/${name}-sha256`]), 'README.md', 'LICENSE']) {
+for (const path of ['dist/cli.js', 'dist/server.js', 'dist/server.d.ts', 'dist/usage-validator.mjs', 'data/catalog.json', 'data/sha256', 'data/react-catalog.json', 'data/react-sha256', 'data/vue-catalog.json', 'data/vue-sha256', 'data/native-catalog.json', 'data/native-sha256', 'data/charts-native-catalog.json', 'data/charts-native-sha256', ...Object.keys({...CHARTS_BROWSER_VERSIONS,...MAPS_VERSIONS}).flatMap(name => [`data/${name}-catalog.json`, `data/${name}-sha256`]), 'README.md', 'LICENSE']) {
   assert.ok(packed.files.some(file => file.path === path), `Missing ${path}`);
 }
 const archive = join(target, packed.filename);

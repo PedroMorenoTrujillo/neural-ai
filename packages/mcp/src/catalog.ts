@@ -24,6 +24,8 @@ export type Library = keyof typeof LIBRARY_VERSIONS;
 const catalogSources = {
   'maps-web': { file: 'maps-web-', package: '@neural-maps/web', scheme: 'neural-maps-web' },
   'maps-angular': { file: 'maps-angular-', package: '@neural-maps/angular', scheme: 'neural-maps-angular' },
+  'maps-react': { file: 'maps-react-', package: '@neural-maps/react', scheme: 'neural-maps-react' },
+  'maps-vue': { file: 'maps-vue-', package: '@neural-maps/vue', scheme: 'neural-maps-vue' },
   'maps-core': { file: 'maps-core-', package: '@neural-maps/core', scheme: 'neural-maps-core' },
   web: { file: '', package: '@neural-ui/core', scheme: 'neural-ui' },
   vue: { file: 'vue-', package: '@neural-ui/vue', scheme: 'neural-ui-vue' },
@@ -67,6 +69,9 @@ export function components(catalog: Catalog, query = '', kind = 'all') {
     }
     if (symbol.angularKind && (kind === 'all' || symbol.angularKind === kind)) {
       return [{ entrypoint, name: symbol.name, kind: symbol.angularKind, selector: symbol.selector }];
+    }
+    if ((entrypoint === '@neural-maps/react' || entrypoint === '@neural-maps/vue') && symbol.kind === 'component' && kind !== 'directive') {
+      return [{ entrypoint, name: symbol.name, kind: 'component' as const, selector: undefined }];
     }
     if ((entrypoint === '@neural-charts/react' || entrypoint === '@neural-charts/vue') && symbol.name === 'Chart' && kind !== 'directive') {
       return [{ entrypoint, name: symbol.name, kind: 'component' as const, selector: undefined }];
