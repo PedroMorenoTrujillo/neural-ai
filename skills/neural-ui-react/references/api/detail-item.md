@@ -1,4 +1,4 @@
-# DetailItem · React 1.0.3
+# DetailItem · React 1.1.0
 
 `import { DetailItem } from "@neural-ui/react/detail-item";`
 

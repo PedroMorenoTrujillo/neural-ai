@@ -1,4 +1,4 @@
-# Autocomplete · React 1.0.3
+# Autocomplete · React 1.1.0
 
 `import { Autocomplete } from "@neural-ui/react/autocomplete";`
 

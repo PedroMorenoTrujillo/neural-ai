@@ -1,4 +1,4 @@
-# NeuTable · Vue UI 1.0.0
+# NeuTable · Vue UI 1.1.0
 
 `import { NeuTable } from "@neural-ui/vue"`
 

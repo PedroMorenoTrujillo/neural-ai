@@ -1,4 +1,4 @@
-# TimelineGrid · React 1.0.3
+# TimelineGrid · React 1.1.0
 
 `import { TimelineGrid } from "@neural-ui/react/timeline-grid";`
 

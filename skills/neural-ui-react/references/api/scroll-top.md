@@ -1,4 +1,4 @@
-# ScrollTop · React 1.0.3
+# ScrollTop · React 1.1.0
 
 `import { ScrollTop } from "@neural-ui/react/scroll-top";`
 

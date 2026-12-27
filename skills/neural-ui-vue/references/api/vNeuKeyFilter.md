@@ -1,4 +1,4 @@
-# vNeuKeyFilter · Vue UI 1.0.0
+# vNeuKeyFilter · Vue UI 1.1.0
 
 `import { vNeuKeyFilter } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# vNeuFocusTrap · Vue UI 1.0.0
+# vNeuFocusTrap · Vue UI 1.1.0
 
 `import { vNeuFocusTrap } from "@neural-ui/vue"`
 

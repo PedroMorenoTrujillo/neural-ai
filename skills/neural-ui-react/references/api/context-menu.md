@@ -1,4 +1,4 @@
-# ContextMenu · React 1.0.3
+# ContextMenu · React 1.1.0
 
 `import { ContextMenu } from "@neural-ui/react/context-menu";`
 

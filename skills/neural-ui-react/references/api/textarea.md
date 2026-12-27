@@ -1,4 +1,4 @@
-# Textarea · React 1.0.3
+# Textarea · React 1.1.0
 
 `import { Textarea } from "@neural-ui/react/textarea";`
 

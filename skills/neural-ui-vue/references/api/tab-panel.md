@@ -1,4 +1,4 @@
-# NeuTabPanel · Vue UI 1.0.0
+# NeuTabPanel · Vue UI 1.1.0
 
 `import { NeuTabPanel } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# Breadcrumb · React 1.0.3
+# Breadcrumb · React 1.1.0
 
 `import { Breadcrumb } from "@neural-ui/react/breadcrumb";`
 

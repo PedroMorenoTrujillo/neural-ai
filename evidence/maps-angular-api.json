@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "package": "@neural-maps/angular",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "entrypoints": {
     "@neural-maps/angular": {
       "types": "./dist/index.d.ts",
-      "sha256": "db1ad8989dc8001981510e79dedaf8f2ea33bd8c48a36ca8a279263473c8aae0",
+      "sha256": "1f9888c3fe8a4dc09b0e88c9d67b00181f30ebb17d64c445d48adb727d8a843d",
       "symbols": [
         {
           "name": "AnnotationEditorOptions",
@@ -3184,5 +3184,5 @@
   },
   "tokens": [],
   "assets": [],
-  "integrity": "sha512-R+IznSuj6Bwq31hyDJM5fFCsN4p0ytWsrgoOmiNxjFpimzagLfLJAAjb4WKCA5i2GJ6lMl3rqf3lraN9AIXd6A=="
+  "integrity": "sha512-/+EvNYtB28Wypx+YmNoWW9k9ErDjjc48iCzyS8QKDZcrDtdE5E/9Ahw0s6/UPu3d8CRuWLYMB7I+9UtfguTybA=="
 }

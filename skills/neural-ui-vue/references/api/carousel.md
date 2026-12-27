@@ -1,4 +1,4 @@
-# NeuCarousel · Vue UI 1.0.0
+# NeuCarousel · Vue UI 1.1.0
 
 `import { NeuCarousel } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# NeuTimelineGrid · Vue UI 1.0.0
+# NeuTimelineGrid · Vue UI 1.1.0
 
 `import { NeuTimelineGrid } from "@neural-ui/vue"`
 

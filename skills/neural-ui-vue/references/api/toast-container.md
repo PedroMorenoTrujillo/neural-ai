@@ -1,4 +1,4 @@
-# NeuToastContainer · Vue UI 1.0.0
+# NeuToastContainer · Vue UI 1.1.0
 
 `import { NeuToastContainer } from "@neural-ui/vue"`
 

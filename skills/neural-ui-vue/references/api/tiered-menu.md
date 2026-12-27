@@ -1,4 +1,4 @@
-# NeuTieredMenu · Vue UI 1.0.0
+# NeuTieredMenu · Vue UI 1.1.0
 
 `import { NeuTieredMenu } from "@neural-ui/vue"`
 

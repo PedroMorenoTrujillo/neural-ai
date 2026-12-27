@@ -1,4 +1,4 @@
-# NeuTour · Vue UI 1.0.0
+# NeuTour · Vue UI 1.1.0
 
 `import { NeuTour } from "@neural-ui/vue"`
 

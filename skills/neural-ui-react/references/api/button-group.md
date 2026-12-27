@@ -1,4 +1,4 @@
-# ButtonGroup · React 1.0.3
+# ButtonGroup · React 1.1.0
 
 `import { ButtonGroup } from "@neural-ui/react/button-group";`
 

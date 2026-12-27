@@ -1,4 +1,4 @@
-# PdfViewer · React 1.0.3
+# PdfViewer · React 1.1.0
 
 `import { PdfViewer } from "@neural-ui/react/pdf-viewer";`
 

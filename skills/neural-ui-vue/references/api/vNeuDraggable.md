@@ -1,4 +1,4 @@
-# vNeuDraggable · Vue UI 1.0.0
+# vNeuDraggable · Vue UI 1.1.0
 
 `import { vNeuDraggable } from "@neural-ui/vue"`
 

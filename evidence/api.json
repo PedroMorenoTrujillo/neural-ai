@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/core",
-  "version": "2.5.9",
+  "version": "2.6.0",
   "entrypoints": {
     "@neural-ui/core": {
       "types": "./types/neural-ui-core.d.ts",
@@ -14487,7 +14487,7 @@
     },
     "@neural-ui/core/tooltip": {
       "types": "./types/neural-ui-core-tooltip.d.ts",
-      "sha256": "810f7b1a2a9d129d0ffae913d3a894c2e15c9f6973e6f5e830e9743c36dade04",
+      "sha256": "5d97e1982da2c46ff280c136e9efe27cab062ecb11223183da943f3d5184c677",
       "symbols": [
         {
           "name": "NeuTooltipDirective",
@@ -14499,7 +14499,7 @@
               "name": "neuTooltip",
               "alias": "neuTooltip",
               "required": true,
-              "type": "import(\"@angular/core\").InputSignal<string>"
+              "type": "import(\"@angular/core\").InputSignal<string | TemplateRef<NeuTooltipTemplateContext>>"
             },
             {
               "name": "neuTooltipPosition",
@@ -14524,6 +14524,11 @@
           "name": "NeuTooltipPosition",
           "kind": "TypeAliasDeclaration",
           "declaration": "type NeuTooltipPosition = 'top' | 'bottom' | 'left' | 'right';"
+        },
+        {
+          "name": "NeuTooltipTemplateContext",
+          "kind": "InterfaceDeclaration",
+          "declaration": "interface NeuTooltipTemplateContext {\n    readonly $implicit: HTMLElement;\n    readonly trigger: HTMLElement;\n}"
         }
       ]
     },

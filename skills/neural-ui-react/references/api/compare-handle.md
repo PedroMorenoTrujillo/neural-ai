@@ -1,4 +1,4 @@
-# CompareHandle · React 1.0.3
+# CompareHandle · React 1.1.0
 
 `import { CompareHandle } from "@neural-ui/react/compare-handle";`
 

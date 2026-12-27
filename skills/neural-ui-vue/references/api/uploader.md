@@ -1,4 +1,4 @@
-# NeuUploader · Vue UI 1.0.0
+# NeuUploader · Vue UI 1.1.0
 
 `import { NeuUploader } from "@neural-ui/vue"`
 

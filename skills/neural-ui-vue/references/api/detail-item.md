@@ -1,4 +1,4 @@
-# NeuDetailItem · Vue UI 1.0.0
+# NeuDetailItem · Vue UI 1.1.0
 
 `import { NeuDetailItem } from "@neural-ui/vue"`
 

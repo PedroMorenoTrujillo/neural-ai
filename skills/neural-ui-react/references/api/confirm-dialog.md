@@ -1,4 +1,4 @@
-# ConfirmDialog · React 1.0.3
+# ConfirmDialog · React 1.1.0
 
 `import { ConfirmDialog } from "@neural-ui/react/confirm-dialog";`
 

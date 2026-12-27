@@ -1,4 +1,4 @@
-# ColorPicker · React 1.0.3
+# ColorPicker · React 1.1.0
 
 `import { ColorPicker } from "@neural-ui/react/color-picker";`
 

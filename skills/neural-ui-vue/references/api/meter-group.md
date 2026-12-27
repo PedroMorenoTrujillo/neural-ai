@@ -1,4 +1,4 @@
-# NeuMeterGroup · Vue UI 1.0.0
+# NeuMeterGroup · Vue UI 1.1.0
 
 `import { NeuMeterGroup } from "@neural-ui/vue"`
 

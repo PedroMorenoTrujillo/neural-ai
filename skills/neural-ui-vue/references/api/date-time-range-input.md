@@ -1,4 +1,4 @@
-# NeuDateTimeRangeInput · Vue UI 1.0.0
+# NeuDateTimeRangeInput · Vue UI 1.1.0
 
 `import { NeuDateTimeRangeInput } from "@neural-ui/vue"`
 

@@ -1,12 +1,14 @@
-# Neural Maps angular 1.0.1
+# Neural Maps angular 1.0.3
 
 ```sh
 npm install @neural-maps/angular
 ```
 
-[angular example / Ejemplo](../examples/map-angular.ts) · [npm · @neural-maps/angular 1.0.1](https://www.npmjs.com/package/@neural-maps/angular)
+[angular example / Ejemplo](../examples/map-angular.ts) · [npm · @neural-maps/angular 1.0.3](https://www.npmjs.com/package/@neural-maps/angular)
 
 ## English
+
+Interactive annotations become buttons with an `annotationSelect` listener or `options.onAnnotationSelect` callback. Omitted options release control. To clear a compatible retained selection pass `selectedId: null`.
 
 Requires Angular core and common ^22.2.3. npm resolves the compatible Web peer; Web installs Core. Replace the standalone root app.ts. App owns data, options and selection. DistrictMap receives inputs and emits an ID. Bind `[data]`, `[options]` and `(featureSelect)` on `<neu-maps>`. The event can be undefined when cleared. Import `prepareMap` from Web. Angular only re-exports Web types.
 

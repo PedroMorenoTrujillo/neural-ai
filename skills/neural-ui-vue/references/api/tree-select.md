@@ -1,4 +1,4 @@
-# NeuTreeSelect · Vue UI 1.0.0
+# NeuTreeSelect · Vue UI 1.1.0
 
 `import { NeuTreeSelect } from "@neural-ui/vue"`
 

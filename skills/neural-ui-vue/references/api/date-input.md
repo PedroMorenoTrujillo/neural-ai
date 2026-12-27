@@ -1,4 +1,4 @@
-# NeuDateInput · Vue UI 1.0.0
+# NeuDateInput · Vue UI 1.1.0
 
 `import { NeuDateInput } from "@neural-ui/vue"`
 

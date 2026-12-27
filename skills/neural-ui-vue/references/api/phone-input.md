@@ -1,4 +1,4 @@
-# NeuPhoneInput · Vue UI 1.0.0
+# NeuPhoneInput · Vue UI 1.1.0
 
 `import { NeuPhoneInput } from "@neural-ui/vue"`
 

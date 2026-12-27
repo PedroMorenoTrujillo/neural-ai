@@ -1,4 +1,4 @@
-# vNeuDropZone · Vue UI 1.0.0
+# vNeuDropZone · Vue UI 1.1.0
 
 `import { vNeuDropZone } from "@neural-ui/vue"`
 

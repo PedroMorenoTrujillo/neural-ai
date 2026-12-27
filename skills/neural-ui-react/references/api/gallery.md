@@ -1,4 +1,4 @@
-# Gallery · React 1.0.3
+# Gallery · React 1.1.0
 
 `import { Gallery } from "@neural-ui/react/gallery";`
 

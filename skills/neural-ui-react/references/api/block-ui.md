@@ -1,4 +1,4 @@
-# BlockUI · React 1.0.3
+# BlockUI · React 1.1.0
 
 `import { BlockUI } from "@neural-ui/react/block-ui";`
 

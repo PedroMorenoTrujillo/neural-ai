@@ -1,4 +1,4 @@
-# FormField · React 1.0.3
+# FormField · React 1.1.0
 
 `import { FormField } from "@neural-ui/react/form-field";`
 

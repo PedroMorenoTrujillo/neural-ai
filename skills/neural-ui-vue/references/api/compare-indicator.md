@@ -1,4 +1,4 @@
-# NeuCompareIndicator · Vue UI 1.0.0
+# NeuCompareIndicator · Vue UI 1.1.0
 
 `import { NeuCompareIndicator } from "@neural-ui/vue"`
 

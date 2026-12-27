@@ -1,4 +1,4 @@
-# Nav · React 1.0.3
+# Nav · React 1.1.0
 
 `import { Nav } from "@neural-ui/react/nav";`
 

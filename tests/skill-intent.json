@@ -1,0 +1,211 @@
+{
+  "client": "codex-cli 0.180.0",
+  "effort": "high",
+  "mode": "ephemeral read-only",
+  "promptSuffix": "Use only this read-only fixture. Installed dependencies: {dependencies}. No network or external tools. Read only relevant local documentation if needed. Do not edit files. Answer in at most 70 words.",
+  "cases": [
+    {
+      "skill": "neural-ui-vue",
+      "dependencies": {
+        "@neural-ui/vue": "1.1.0",
+        "vue": "3.5.48"
+      },
+      "task": "En el formulario Vue de alta, mi NeuCheckbox no actualiza el estado al usar v-model. Indica el binding correcto y el import.",
+      "check": [
+        "NeuCheckbox",
+        "v-model:checked",
+        "@neural-ui/vue"
+      ],
+      "observed": {
+        "read": [
+          "neural-ui-vue"
+        ],
+        "references": [
+          "neural-ui-vue/examples/forms.vue"
+        ],
+        "elapsedMs": 25300,
+        "inputTokens": 87414,
+        "cachedInputTokens": 78111,
+        "outputTokens": 355
+      }
+    },
+    {
+      "skill": "neural-ui",
+      "dependencies": {
+        "@neural-ui/core": "2.6.0",
+        "@angular/core": "22.2.2"
+      },
+      "task": "En el formulario web de clientes necesito el campo de texto de Neural UI con Signal Forms de Angular. Indica los dos imports públicos y el binding para el campo.",
+      "check": [
+        "NeuInputComponent",
+        "@neural-ui/core/input",
+        "@angular/forms/signals",
+        "[formField]"
+      ],
+      "observed": {
+        "read": [
+          "neural-ui"
+        ],
+        "references": [
+          "neural-ui/references/forms.md",
+          "neural-ui/references/api/index.md",
+          "neural-ui/references/api/input.md",
+          "neural-ui/examples/forms.ts"
+        ],
+        "elapsedMs": 19369,
+        "inputTokens": 89554,
+        "cachedInputTokens": 79525,
+        "outputTokens": 427
+      }
+    },
+    {
+      "skill": "neural-ui-react",
+      "dependencies": {
+        "@neural-ui/react": "1.1.0",
+        "react": "19.3.1"
+      },
+      "task": "In this React 19 app, a controlled Neural Input loses text when I use defaultValue with value. Show the import and corrected JSX for a name field.",
+      "check": [
+        "@neural-ui/react/input",
+        "onChange",
+        "value="
+      ],
+      "observed": {
+        "read": [
+          "neural-ui-react"
+        ],
+        "references": [
+          "neural-ui-react/references/components.md",
+          "neural-ui-react/references/api/input.md"
+        ],
+        "elapsedMs": 17806,
+        "inputTokens": 90057,
+        "cachedInputTokens": 79002,
+        "outputTokens": 354
+      }
+    },
+    {
+      "skill": "neural-native",
+      "dependencies": {
+        "@neural-ui/native": "0.1.0-beta.24",
+        "@ng-native/components": "0.34.0"
+      },
+      "task": "En mi pantalla Angular Native para iOS necesito una lista de actividad agrupada por fecha con refresco. ¿Qué componente de Neural UI y qué import debo usar?",
+      "check": [
+        "NeuSectionListComponent",
+        "@neural-ui/native/section-list",
+        "(refresh)"
+      ],
+      "observed": {
+        "read": [
+          "neural-native"
+        ],
+        "references": [
+          "neural-native/references/api/section-list.md"
+        ],
+        "elapsedMs": 15855,
+        "inputTokens": 71242,
+        "cachedInputTokens": 61299,
+        "outputTokens": 332
+      }
+    },
+    {
+      "skill": "neural-charts-native",
+      "dependencies": {
+        "@neural-charts/native": "0.1.0-beta.26",
+        "@ng-native/components": "0.34.0"
+      },
+      "task": "I need a Neural line chart on an Android Angular Native screen. Give the component, line data type and template tag for this renderer.",
+      "check": [
+        "NativeDataChart",
+        "NativeLineData",
+        "neu-c-chart"
+      ],
+      "observed": {
+        "read": [
+          "neural-charts-native"
+        ],
+        "references": [
+          "neural-charts-native/examples/line.ts"
+        ],
+        "elapsedMs": 14901,
+        "inputTokens": 70470,
+        "cachedInputTokens": 60953,
+        "outputTokens": 323
+      }
+    },
+    {
+      "skill": "neural-charts-web",
+      "dependencies": {
+        "@neural-charts/react": "1.1.0",
+        "@neural-charts/web": "1.5.3",
+        "react": "19.3.1"
+      },
+      "task": "Para una gráfica de visitas con Neural Charts en mi dashboard React web, indica el import del adaptador y las dos props obligatorias de la gráfica.",
+      "check": [
+        "@neural-charts/react",
+        "data",
+        "options"
+      ],
+      "observed": {
+        "read": [
+          "neural-charts-web"
+        ],
+        "references": [
+          "neural-charts-web/references/react.md",
+          "neural-charts-web/examples/line-react.tsx"
+        ],
+        "elapsedMs": 18122,
+        "inputTokens": 88192,
+        "cachedInputTokens": 78705,
+        "outputTokens": 353
+      }
+    },
+    {
+      "skill": "neural-maps",
+      "dependencies": {
+        "@neural-maps/vue": "1.0.2",
+        "@neural-maps/web": "1.0.3",
+        "vue": "3.5.48"
+      },
+      "task": "Necesito un mapa de distritos GeoJSON en una vista Vue. ¿De dónde importo la preparación y el componente, y cómo borro la selección controlada?",
+      "check": [
+        "prepareMap",
+        "@neural-maps/web",
+        "@neural-maps/vue",
+        "selectedId: null"
+      ],
+      "observed": {
+        "read": [
+          "neural-maps"
+        ],
+        "references": [
+          "neural-maps/references/vue.md",
+          "neural-maps/examples/map-vue.vue"
+        ],
+        "elapsedMs": 18431,
+        "inputTokens": 71551,
+        "cachedInputTokens": 61125,
+        "outputTokens": 393
+      }
+    },
+    {
+      "skill": null,
+      "dependencies": {
+        "svelte": "5.0.0"
+      },
+      "task": "Without adding dependencies, give me one native HTML checkbox in a Svelte 5 page bound to a boolean. No UI library.",
+      "check": [
+        "bind:checked"
+      ],
+      "observed": {
+        "read": [],
+        "references": [],
+        "elapsedMs": 5467,
+        "inputTokens": 17176,
+        "cachedInputTokens": 8576,
+        "outputTokens": 73
+      }
+    }
+  ]
+}

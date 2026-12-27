@@ -1,4 +1,4 @@
-# NeuSkeleton · Vue UI 1.0.0
+# NeuSkeleton · Vue UI 1.1.0
 
 `import { NeuSkeleton } from "@neural-ui/vue"`
 

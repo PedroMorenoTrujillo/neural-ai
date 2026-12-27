@@ -1,4 +1,4 @@
-# NeuFilterBuilder · Vue UI 1.0.0
+# NeuFilterBuilder · Vue UI 1.1.0
 
 `import { NeuFilterBuilder } from "@neural-ui/vue"`
 

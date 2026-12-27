@@ -1,8 +1,29 @@
 # Verificación de Neural AI
 
+## Candidato MCP 0.11.0 y siete skills
+
+La referencia de partida fue el servidor 0.10.0 instalado desde npm. El candidato se empaquetó en local y se instaló en otro directorio con caché vacía y peers estrictos. Consulta [el inventario comprobado](../evidence/mcp/package-verification.json) y [la auditoría de dependencias](../evidence/mcp/security-audit.json).
+
+| Comprobación por stdio | npm 0.10.0 | 0.11.0 por defecto | 0.11.0 con opción explícita |
+| --- | ---: | ---: | ---: |
+| Campos con descripción y ejemplo | 0/26 | 29/29 | — |
+| Lista de herramientas en bytes JSON | 8.735 | 12.539 | — |
+| Exportaciones de Maps Web en bytes | 40.714 | 40.714 | 1.695 |
+| Exportaciones de Vue UI en bytes | 30.930 | 30.974 | 1.238 |
+| Diagnóstico de 1.100 imports desconocidos en bytes | 61.736 | 61.736 | 451 |
+
+Cada medida cuenta una sola representación en UTF-8. Para la última columna se pidió la primera página con `limit: 25` o el resumen con `compact: true`. Las llamadas sin esos campos conservan el formato de 0.10.0. Los diagnósticos individuales que superan 256 KiB devuelven un error explícito con instrucciones para dividir la entrada o solicitar el resumen. El lote mantiene sus límites anteriores.
+
+Se ejecutaron los consumidores de referencia extraídos de 5d0dfae indicando la versión del catálogo correspondiente. Las seis herramientas conservaron las claves predeterminadas de los resultados. Los seis catálogos sin cambios admitieron su versión anterior. Los ocho actualizados rechazaron solicitudes fijadas a versiones antiguas. Para comprobar la paginación, [las pruebas de compatibilidad](../tests/mcp/compatibility.test.mjs) reconstruyen todas las exportaciones en orden y las comparan con cada una de las 347 entradas del paquete.
+
+La verificación del paquete compara todos los recursos con sus fuentes y comprueba que cada ejemplo se puede recuperar y analizar en su catálogo. Las compilaciones TypeScript, Angular y Vue y las pruebas de navegador se ejecutan aparte. Para reproducirlas usa `npm run verify`, `npm run verify:native`, `npm run verify:react`, `npm run verify:vue`, `npm run verify:charts-web`, `npm run verify:maps` y `npm run verify:mcp`. Antes de crear las etiquetas usa `npm run test:clean-install -- --local`.
+
+Con Codex CLI 0.180.0 se comprobó el descubrimiento de las siete skills, la enumeración de herramientas y recursos y la consulta de MapHandle y de un ejemplo de Maps React mediante app-server. Se usó un directorio de prueba independiente. Se comprobó además [la elección por intención en Codex](../tests/agent-scenarios.md). Quedan pendientes las sesiones de Claude Code y la generación de aplicaciones completas. No se realizaron pruebas en dispositivos físicos.
+
+
 ## Neural Maps React y Vue · skill Maps 0.2.0 · MCP 0.10.0
 
-La candidata utiliza Core, Web y Angular 1.0.1 y React y Vue 1.0.0, instalados desde el registro npm con resolución estricta de dependencias. Los cinco catálogos se contrastan con las declaraciones y las exportaciones reales. Sus cinco ejemplos compilan con TypeScript estricto, plantillas Angular estrictas y Vue SFC. Los ejemplos React y Vue renderizan SVG antes del montaje en servidor; Chromium verifica el montaje, la selección, el restablecimiento y la limpieza tras desmontar.
+La versión 0.10.0 utilizaba Core, Web y Angular 1.0.1 y React y Vue 1.0.0, instalados desde el registro npm con resolución estricta de dependencias. Los cinco catálogos se contrastan con las declaraciones y las exportaciones reales. Sus cinco ejemplos compilan con TypeScript estricto, plantillas Angular estrictas y Vue SFC. Los ejemplos React y Vue renderizan SVG antes del montaje en servidor; Chromium verifica el montaje, la selección, el restablecimiento y la limpieza tras desmontar.
 
 La verificación del servidor MCP incluye 25 pruebas, transporte stdio, validación de consumos por ámbito y paquete aislado sin acceso a red en ejecución. La auditoría de dependencias de producción no comunica vulnerabilidades conocidas. La publicación seguirá la política de revisión y publicación autorizada del repositorio.
 

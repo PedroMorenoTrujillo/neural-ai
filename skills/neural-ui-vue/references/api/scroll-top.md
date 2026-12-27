@@ -1,4 +1,4 @@
-# NeuScrollTop · Vue UI 1.0.0
+# NeuScrollTop · Vue UI 1.1.0
 
 `import { NeuScrollTop } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# Public API — @neural-ui/core@2.5.9
+# Public API — @neural-ui/core@2.6.0
 
 Generated from the installed npm declarations, filtered by the reviewed upstream support policy. Read only the relevant entrypoint. Angular metadata and private implementation methods are excluded.
 
@@ -107,7 +107,7 @@ Generated from the installed npm declarations, filtered by the reviewed upstream
 | [@neural-ui/core/toast](toast.md) | 7 |
 | [@neural-ui/core/toggle-button-group](toggle-button-group.md) | 8 |
 | [@neural-ui/core/toolbar](toolbar.md) | 6 |
-| [@neural-ui/core/tooltip](tooltip.md) | 2 |
+| [@neural-ui/core/tooltip](tooltip.md) | 3 |
 | [@neural-ui/core/tour](tour.md) | 2 |
 | [@neural-ui/core/tree](tree.md) | 33 |
 | [@neural-ui/core/tree-select](tree-select.md) | 16 |

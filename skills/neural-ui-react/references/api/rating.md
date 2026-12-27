@@ -1,4 +1,4 @@
-# Rating · React 1.0.3
+# Rating · React 1.1.0
 
 `import { Rating } from "@neural-ui/react/rating";`
 

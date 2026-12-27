@@ -1,4 +1,4 @@
-# NeuFieldset · Vue UI 1.0.0
+# NeuFieldset · Vue UI 1.1.0
 
 `import { NeuFieldset } from "@neural-ui/vue"`
 

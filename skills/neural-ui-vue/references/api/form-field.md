@@ -1,4 +1,4 @@
-# NeuFormField · Vue UI 1.0.0
+# NeuFormField · Vue UI 1.1.0
 
 `import { NeuFormField } from "@neural-ui/vue"`
 

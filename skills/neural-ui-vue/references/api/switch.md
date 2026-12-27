@@ -1,4 +1,4 @@
-# NeuSwitch · Vue UI 1.0.0
+# NeuSwitch · Vue UI 1.1.0
 
 `import { NeuSwitch } from "@neural-ui/vue"`
 
