@@ -1,6 +1,6 @@
 # Neural UI React setup
 
-Install `@neural-ui/react@1.0.3` in a React 19 project with matching React DOM. Verify the package peer ranges. The component package and the React chart adapter have separate imports and version histories.
+Run `npm install @neural-ui/react` in a React 19 project with matching React DOM. Verify the package peer ranges. The component package and the React chart adapter have separate imports and version histories.
 
 ## Instalación y formularios
 

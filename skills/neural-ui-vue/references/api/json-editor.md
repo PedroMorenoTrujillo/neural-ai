@@ -1,4 +1,4 @@
-# NeuJsonEditor · Vue UI 1.0.0
+# NeuJsonEditor · Vue UI 1.1.0
 
 `import { NeuJsonEditor } from "@neural-ui/vue"`
 

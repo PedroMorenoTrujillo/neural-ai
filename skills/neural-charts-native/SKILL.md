@@ -1,9 +1,9 @@
 ---
 name: neural-charts-native
-description: Integrate and troubleshoot @neural-charts/native charts in Angular Native apps for iOS and Android. Use for typed chart data and options, tooltips, labels, legends, point colours, coordinated panels, drilldown and accessibility. Neural UI controls and browser chart renderers have separate APIs.
+description: Create or debug @neural-charts/native charts for Angular Native iOS and Android. Use for typed series, native tooltips, point colours, panels, drilldown and touch accessibility.
 license: MIT
 metadata:
-  version: "0.1.15"
+  version: "0.1.16"
   library-version: "0.1.0-beta.26"
   compatibility: "Angular 22, Angular Native 0.34.0 and an Expo 58 app configured with the Angular Native Metro preset."
 ---

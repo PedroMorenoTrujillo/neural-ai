@@ -1,4 +1,4 @@
-# JsonEditor · React 1.0.3
+# JsonEditor · React 1.1.0
 
 `import { JsonEditor } from "@neural-ui/react/json-editor";`
 

@@ -1,4 +1,4 @@
-# NeuInlineEditor · Vue UI 1.0.0
+# NeuInlineEditor · Vue UI 1.1.0
 
 `import { NeuInlineEditor } from "@neural-ui/vue"`
 

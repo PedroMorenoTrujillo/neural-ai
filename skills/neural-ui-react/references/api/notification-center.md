@@ -1,4 +1,4 @@
-# NotificationCenter · React 1.0.3
+# NotificationCenter · React 1.1.0
 
 `import { NotificationCenter } from "@neural-ui/react/notification-center";`
 

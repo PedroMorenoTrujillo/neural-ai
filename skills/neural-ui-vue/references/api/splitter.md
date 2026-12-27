@@ -1,4 +1,4 @@
-# NeuSplitter · Vue UI 1.0.0
+# NeuSplitter · Vue UI 1.1.0
 
 `import { NeuSplitter } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# NeuFileManager · Vue UI 1.0.0
+# NeuFileManager · Vue UI 1.1.0
 
 `import { NeuFileManager } from "@neural-ui/vue"`
 

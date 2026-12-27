@@ -1,4 +1,4 @@
-# NeuKanban · Vue UI 1.0.0
+# NeuKanban · Vue UI 1.1.0
 
 `import { NeuKanban } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# Tooltip · React 1.0.3
+# Tooltip · React 1.1.0
 
 `import { Tooltip } from "@neural-ui/react/tooltip";`
 
@@ -6,5 +6,5 @@
 
 - `label` (required) — `string`
 - `icon` — `string | undefined`
-- `text` (required) — `string`
+- `text` (required) — `ReactNode`
 - `onClick` — `(() => void) | undefined`

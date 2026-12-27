@@ -1,4 +1,4 @@
-# Vue UI 1.0.0
+# Vue UI 1.1.0
 
 Import named exports from `@neural-ui/vue` and load `@neural-ui/vue/style.css` once.
 
@@ -606,6 +606,7 @@ Import named exports from `@neural-ui/vue` and load `@neural-ui/vue/style.css` o
 - `NeuToolbarWrap`
 - `NeuTooltipOptions`
 - `NeuTooltipPosition`
+- `NeuTooltipTemplate`
 - `NeuTourStep`
 - `NeuTransferItem`
 - `NeuTransferProposal`

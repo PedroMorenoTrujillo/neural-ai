@@ -1,4 +1,4 @@
-# NeuCompareItem · Vue UI 1.0.0
+# NeuCompareItem · Vue UI 1.1.0
 
 `import { NeuCompareItem } from "@neural-ui/vue"`
 

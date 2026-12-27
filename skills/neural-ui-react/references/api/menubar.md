@@ -1,4 +1,4 @@
-# Menubar · React 1.0.3
+# Menubar · React 1.1.0
 
 `import { Menubar } from "@neural-ui/react/menubar";`
 

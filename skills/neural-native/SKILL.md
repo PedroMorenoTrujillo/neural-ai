@@ -1,10 +1,10 @@
 ---
 name: neural-native
-description: Build or debug native iOS and Android Angular interfaces with @neural-ui/native, using verified component contracts, Angular signals, themes and native layouts. Use for Neural Native apps and their @ng-native/web previews; not Neural UI Web APIs.
+description: Build or debug Angular Native iOS and Android screens with @neural-ui/native. Use for signals, native lists, layouts, themes, touch and accessibility including @ng-native/web previews.
 license: MIT
 metadata:
   author: PedroMorenoTrujillo
-  version: "0.1.16"
+  version: "0.1.17"
   neural-native-version: "0.1.0-beta.24"
   angular-native-version: "0.34.0"
   angular-version: "22.2.2"

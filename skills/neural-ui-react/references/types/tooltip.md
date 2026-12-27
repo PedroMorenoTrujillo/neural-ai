@@ -3,10 +3,13 @@
 Published declarations from `dist/tooltip.d.ts`. Import via the public package path.
 
 ```ts
-export declare function Tooltip({ label, icon, text, onClick, }: {
+import { type ReactNode } from 'react';
+export type TooltipProps = {
     label: string;
     icon?: string;
-    text: string;
+    /** Plain text or non-interactive JSX. Use Popover for interactive content. */
+    text: ReactNode;
     onClick?: () => void;
-}): import("react").JSX.Element;
+};
+export declare function Tooltip({ label, icon, text, onClick }: TooltipProps): import("react").JSX.Element;
 ```

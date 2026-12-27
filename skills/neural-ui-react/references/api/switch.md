@@ -1,4 +1,4 @@
-# Switch · React 1.0.3
+# Switch · React 1.1.0
 
 `import { Switch } from "@neural-ui/react/switch";`
 

@@ -1,4 +1,4 @@
-# NeuMenuButton · Vue UI 1.0.0
+# NeuMenuButton · Vue UI 1.1.0
 
 `import { NeuMenuButton } from "@neural-ui/vue"`
 

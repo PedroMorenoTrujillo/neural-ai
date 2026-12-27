@@ -1,4 +1,4 @@
-# NeuInputMask · Vue UI 1.0.0
+# NeuInputMask · Vue UI 1.1.0
 
 `import { NeuInputMask } from "@neural-ui/vue"`
 

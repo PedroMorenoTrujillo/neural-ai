@@ -1,4 +1,4 @@
-# Badge · React 1.0.3
+# Badge · React 1.1.0
 
 `import { Badge } from "@neural-ui/react/badge";`
 

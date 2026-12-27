@@ -1,4 +1,4 @@
-# CompareItem · React 1.0.3
+# CompareItem · React 1.1.0
 
 `import { CompareItem } from "@neural-ui/react/compare-item";`
 

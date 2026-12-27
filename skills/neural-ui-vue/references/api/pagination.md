@@ -1,4 +1,4 @@
-# NeuPagination · Vue UI 1.0.0
+# NeuPagination · Vue UI 1.1.0
 
 `import { NeuPagination } from "@neural-ui/vue"`
 

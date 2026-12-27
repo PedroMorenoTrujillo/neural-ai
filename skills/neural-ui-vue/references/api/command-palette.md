@@ -1,4 +1,4 @@
-# NeuCommandPalette · Vue UI 1.0.0
+# NeuCommandPalette · Vue UI 1.1.0
 
 `import { NeuCommandPalette } from "@neural-ui/vue"`
 

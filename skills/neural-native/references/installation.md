@@ -5,9 +5,9 @@ Reviewed: Neural Native `0.1.0-beta.24`, Angular Native `0.34.0`, Angular `22.2.
 For a new app, follow the official template:
 
 ```sh
-npx create-expo-app@latest my-neural-app --template @ng-native/template@0.34.0
+npx create-expo-app my-neural-app --template @ng-native/template
 cd my-neural-app
-npm install --save-exact @neural-ui/native@0.1.0-beta.24
+npm install @neural-ui/native
 ```
 
 In an existing compatible app only the last command is needed. Keep `@ng-native/components`, `device`, `fabric`, `icons` and the app's other framework packages aligned to the same compatible release. Use `react-native-svg` 15.15.4 on mobile or 15.16.0 with the prebuilt macOS host. Angular Native 0.33.x is also supported. Use Expo 58.1.2 and React Native 0.88.2 with Angular Native 0.34.0. React Native 0.86.3 lacks the UIManager callback the 0.34.0 iOS host requires. Keep Angular Native 0.33.x if the host still uses Expo 57.

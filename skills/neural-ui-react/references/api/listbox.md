@@ -1,4 +1,4 @@
-# Listbox · React 1.0.3
+# Listbox · React 1.1.0
 
 `import { Listbox } from "@neural-ui/react/listbox";`
 

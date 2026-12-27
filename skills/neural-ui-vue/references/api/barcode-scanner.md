@@ -1,4 +1,4 @@
-# NeuBarcodeScanner · Vue UI 1.0.0
+# NeuBarcodeScanner · Vue UI 1.1.0
 
 `import { NeuBarcodeScanner } from "@neural-ui/vue"`
 

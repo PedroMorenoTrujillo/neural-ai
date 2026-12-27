@@ -1,4 +1,4 @@
-# NeuTerminal · Vue UI 1.0.0
+# NeuTerminal · Vue UI 1.1.0
 
 `import { NeuTerminal } from "@neural-ui/vue"`
 

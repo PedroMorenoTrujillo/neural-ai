@@ -1,4 +1,4 @@
-# NeuTextarea · Vue UI 1.0.0
+# NeuTextarea · Vue UI 1.1.0
 
 `import { NeuTextarea } from "@neural-ui/vue"`
 

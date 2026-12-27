@@ -1,4 +1,4 @@
-# vNeuDragDropGroup · Vue UI 1.0.0
+# vNeuDragDropGroup · Vue UI 1.1.0
 
 `import { vNeuDragDropGroup } from "@neural-ui/vue"`
 

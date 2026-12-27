@@ -1,4 +1,4 @@
-# NeuFormErrorSummary · Vue UI 1.0.0
+# NeuFormErrorSummary · Vue UI 1.1.0
 
 `import { NeuFormErrorSummary } from "@neural-ui/vue"`
 

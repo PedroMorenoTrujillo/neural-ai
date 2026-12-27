@@ -1,3 +1,4 @@
+import ts from 'typescript';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -18,6 +19,38 @@ const installed = basename => join(fixture, 'node_modules', '@neural-charts', ba
 const compileDir = mkdtempSync(join(fixture, '.compiled-'));
 const write = process.argv.includes('--write');
 
+// Resolve inherited React ChartMountOptions from the installed declarations.
+function chartContract(adapter, entry) {
+  const filename = join(installed(adapter), entry.types);
+  const program = ts.createProgram([filename], {
+    target: ts.ScriptTarget.ESNext, module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler, strict: true, types: [], skipLibCheck: true,
+  });
+  const checker = program.getTypeChecker();
+  const file = program.getSourceFile(filename);
+  function members(name) {
+    const node = file.statements.find(n => n.name?.text === name);
+    assert.ok(node, name);
+    return checker.getTypeAtLocation(node).getProperties().map(prop => ({
+      name: prop.name, required: !(prop.flags & ts.SymbolFlags.Optional),
+      type: checker.typeToString(checker.getTypeOfSymbolAtLocation(prop, node), node, ts.TypeFormatFlags.NoTruncation),
+    }));
+  }
+  const props = members('ChartProps');
+  assert.deepEqual(props.filter(p => p.required).map(p => p.name).sort(), ['data', 'options']);
+  const chart = entry.symbols.find(s => s.name === 'Chart');
+  for (const s of entry.symbols) s.runtime = s === chart;
+  chart.kind = 'component';
+  if (adapter === 'react') {
+    assert.ok(props.some(p => p.name === 'onPointActivate'));
+    chart.variants = [{ props, inherited: [], open: false }];
+  } else {
+    chart.props = props;
+    chart.events = members('ChartEvents');
+    chart.slots = [];
+  }
+}
+
 try {
   const skillFile = join(skill, 'SKILL.md');
   const source = readFileSync(skillFile, 'utf8');
@@ -32,6 +65,10 @@ try {
     assert.equal(api.version, version);
     assert.ok(api.entrypoints[name].symbols.length, `Empty primary entrypoint for ${name}`);
 
+    if (adapter === 'vue' || adapter === 'react') {
+      assert.deepEqual(Object.keys(await import(join(installed(adapter), 'dist/index.js'))), ['Chart']);
+      chartContract(adapter, api.entrypoints[name]);
+    }
     const reference = join(skill, 'references', `${adapter}.md`);
     errors.push(...localLinks(reference, readFileSync(reference, 'utf8')));
     const file = join(skill, 'examples', example);

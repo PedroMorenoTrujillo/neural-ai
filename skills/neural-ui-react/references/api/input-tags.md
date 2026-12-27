@@ -1,4 +1,4 @@
-# InputTags · React 1.0.3
+# InputTags · React 1.1.0
 
 `import { InputTags } from "@neural-ui/react/input-tags";`
 

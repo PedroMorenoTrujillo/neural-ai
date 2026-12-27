@@ -1,4 +1,4 @@
-# NeuRadioGroup · Vue UI 1.0.0
+# NeuRadioGroup · Vue UI 1.1.0
 
 `import { NeuRadioGroup } from "@neural-ui/vue"`
 

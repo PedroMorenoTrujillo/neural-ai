@@ -1,4 +1,4 @@
-# NeuRating · Vue UI 1.0.0
+# NeuRating · Vue UI 1.1.0
 
 `import { NeuRating } from "@neural-ui/vue"`
 

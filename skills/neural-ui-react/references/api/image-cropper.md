@@ -1,4 +1,4 @@
-# ImageCropper · React 1.0.3
+# ImageCropper · React 1.1.0
 
 `import { ImageCropper } from "@neural-ui/react/image-cropper";`
 

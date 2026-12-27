@@ -9,58 +9,157 @@
       "symbols": [
         {
           "name": "Chart",
-          "kind": "FunctionDeclaration",
-          "declaration": "export declare function Chart(props: ChartProps): import(\"react\").JSX.Element;"
+          "kind": "component",
+          "declaration": "export declare function Chart(props: ChartProps): import(\"react\").JSX.Element;",
+          "runtime": true,
+          "variants": [
+            {
+              "props": [
+                {
+                  "name": "data",
+                  "required": true,
+                  "type": "ChartData"
+                },
+                {
+                  "name": "options",
+                  "required": true,
+                  "type": "ChartOptions<\"networkgraph\" | \"lollipop\" | \"columnrange\" | \"columnpyramid\" | \"boxplot\" | \"errorbar\" | \"arearange\" | \"areasplinerange\" | \"spline\" | \"treegraph\" | \"stellar\" | \"abands\" | \"ad\" | \"ao\" | \"apo\" | \"aroon\" | \"aroonoscillator\" | \"atr\" | \"bb\" | \"candlestick\" | \"cci\" | \"chaikin\" | \"cmf\" | \"cmo\" | \"dema\" | \"disparityindex\" | \"dmi\" | \"dpo\" | \"ema\" | \"flags\" | \"heikinashi\" | \"hlc\" | \"hollowcandlestick\" | \"ikh\" | \"keltnerchannels\" | \"klinger\" | \"linearregression\" | \"linearregressionangle\" | \"linearregressionintercept\" | \"linearregressionslope\" | \"macd\" | \"mfi\" | \"momentum\" | \"natr\" | \"obv\" | \"ohlc\" | \"pc\" | \"pivotpoints\" | \"pointandfigure\" | \"ppo\" | \"priceenvelopes\" | \"psar\" | \"renko\" | \"roc\" | \"rsi\" | \"slowstochastic\" | \"sma\" | \"stochastic\" | \"supertrend\" | \"tema\" | \"trendline\" | \"trix\" | \"vbp\" | \"vwap\" | \"williamsr\" | \"wma\" | \"zigzag\" | \"scatter\" | \"regression\" | \"line\" | \"fan\" | \"violin\" | \"flame\" | \"dendrogram\" | \"parallel\" | \"windrose\" | \"radialbar\" | \"heatmap\" | \"venn\" | \"contour\" | \"tilemap\" | \"pictorial\" | \"wordcloud\" | \"dependencywheel\" | \"chord\" | \"arcdiagram\" | \"bullet\" | \"variwide\" | \"xrange\" | \"gantt\" | \"timeline\" | \"sankey\" | \"vector\" | \"windbarb\" | \"packedbubble\" | \"sunburst\" | \"organization\" | \"variablepie\" | \"item\" | \"polygon\" | \"dumbbell\" | \"area\" | \"streamgraph\" | \"histogram\" | \"bellcurve\" | \"areaspline\" | \"funnel\" | \"pyramid\" | \"pareto\" | \"radar\" | \"polar\" | \"column\" | \"waterfall\" | \"treemap\" | \"mixed\" | \"pie\" | \"donut\" | \"gauge\" | \"bubble\">"
+                },
+                {
+                  "name": "instanceId",
+                  "required": false,
+                  "type": "string | undefined"
+                },
+                {
+                  "name": "className",
+                  "required": false,
+                  "type": "string | undefined"
+                },
+                {
+                  "name": "ref",
+                  "required": false,
+                  "type": "Ref<ChartHandle> | undefined"
+                },
+                {
+                  "name": "content",
+                  "required": false,
+                  "type": "import(\"@neural-charts/web\").ChartContentPorts | undefined"
+                },
+                {
+                  "name": "onPointActivate",
+                  "required": false,
+                  "type": "((event: Readonly<{ id: import(\"@neural-charts/web\").ChartPointId; observation: import(\"@neural-charts/web\").PlanObservation; source: \"pointer\" | \"keyboard\"; revision: number; }>) => void) | undefined"
+                },
+                {
+                  "name": "onPlotActivate",
+                  "required": false,
+                  "type": "((event: import(\"@neural-charts/web\").ChartPlotActivation) => void) | undefined"
+                },
+                {
+                  "name": "onHiddenSeriesChange",
+                  "required": false,
+                  "type": "((ids: readonly string[]) => void) | undefined"
+                },
+                {
+                  "name": "onSelectionChange",
+                  "required": false,
+                  "type": "((ids: readonly import(\"@neural-charts/web\").ChartPointId[]) => void) | undefined"
+                },
+                {
+                  "name": "onViewportChange",
+                  "required": false,
+                  "type": "((value: import(\"@neural-charts/core\").PlanViewportValue) => void) | undefined"
+                },
+                {
+                  "name": "onGanttTaskEdit",
+                  "required": false,
+                  "type": "((event: import(\"@neural-charts/web\").ChartGanttTaskEdit) => void) | undefined"
+                },
+                {
+                  "name": "onGanttDrag",
+                  "required": false,
+                  "type": "((event: import(\"@neural-charts/web\").ChartGanttDragEvent) => void) | undefined"
+                },
+                {
+                  "name": "onNetworkNodeEdit",
+                  "required": false,
+                  "type": "((edit: import(\"@neural-charts/web\").ChartNetworkNodeEdit) => void) | undefined"
+                },
+                {
+                  "name": "onDiagnostic",
+                  "required": false,
+                  "type": "((diagnostic: import(\"@neural-charts/web\").ChartDiagnostic) => void) | undefined"
+                },
+                {
+                  "name": "synchronization",
+                  "required": false,
+                  "type": "import(\"@neural-charts/web\").ChartSynchronization | undefined"
+                }
+              ],
+              "inherited": [],
+              "open": false
+            }
+          ]
         },
         {
           "name": "ChartController",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartController {\n    update(data: ChartData, options?: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateOptions(options: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateContent(content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    getFrame(): PlanFrame;\n    getSelection(): readonly ChartPointId[];\n    getHiddenSeriesIds(): readonly string[];\n    setViewport(value: PlanViewportValue): ChartResult<PlanViewportValue>;\n    zoomBy(factor: number): ChartResult<PlanViewportValue>;\n    resetViewport(): ChartResult<PlanViewportValue>;\n    setSpaceCamera(camera: ChartSpaceCamera): ChartResult<number>;\n    resetSpaceCamera(): ChartResult<number>;\n    getSpaceCamera(): ChartSpaceCamera | undefined;\n    exportSvg(options?: import(\"./export-layout.js\").SvgExportOptions): string;\n    exportCsv(options?: import(\"./export.js\").CsvExportOptions): ChartResult<string>;\n    exportPng(options?: import(\"./export.js\").PngExportOptions): Promise<Blob>;\n    exportPdf(options?: import(\"./export.js\").PdfExportOptions): Promise<Blob>;\n    destroy(): void;\n}"
+          "declaration": "export interface ChartController {\n    update(data: ChartData, options?: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateOptions(options: ChartOptions, content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    updateContent(content?: import(\"./content.js\").ChartContentPorts): ChartResult<number>;\n    getFrame(): PlanFrame;\n    getSelection(): readonly ChartPointId[];\n    getHiddenSeriesIds(): readonly string[];\n    setViewport(value: PlanViewportValue): ChartResult<PlanViewportValue>;\n    zoomBy(factor: number): ChartResult<PlanViewportValue>;\n    resetViewport(): ChartResult<PlanViewportValue>;\n    setSpaceCamera(camera: ChartSpaceCamera): ChartResult<number>;\n    resetSpaceCamera(): ChartResult<number>;\n    getSpaceCamera(): ChartSpaceCamera | undefined;\n    exportSvg(options?: import(\"./export-layout.js\").SvgExportOptions): string;\n    exportCsv(options?: import(\"./export.js\").CsvExportOptions): ChartResult<string>;\n    exportPng(options?: import(\"./export.js\").PngExportOptions): Promise<Blob>;\n    exportPdf(options?: import(\"./export.js\").PdfExportOptions): Promise<Blob>;\n    destroy(): void;\n}",
+          "runtime": false
         },
         {
           "name": "ChartData",
           "kind": "TypeAliasDeclaration",
-          "declaration": "export type ChartData = Data<Source>;"
+          "declaration": "export type ChartData = Data<Source>;",
+          "runtime": false
         },
         {
           "name": "ChartHandle",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartHandle {\n    getController(): ChartController | undefined;\n}"
+          "declaration": "export interface ChartHandle {\n    getController(): ChartController | undefined;\n}",
+          "runtime": false
         },
         {
           "name": "ChartMountOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartMountOptions {\n    readonly instanceId: string;\n    readonly content?: import(\"./content.js\").ChartContentPorts;\n    readonly onPointActivate?: (event: Readonly<{\n        id: ChartPointId;\n        observation: PlanObservation;\n        source: \"pointer\" | \"keyboard\";\n        revision: number;\n    }>) => void;\n    readonly onPlotActivate?: (event: ChartPlotActivation) => void;\n    readonly onHiddenSeriesChange?: (ids: readonly string[]) => void;\n    readonly onSelectionChange?: (ids: readonly ChartPointId[]) => void;\n    readonly onViewportChange?: (value: PlanViewportValue) => void;\n    readonly onGanttTaskEdit?: (event: ChartGanttTaskEdit) => void;\n    readonly onGanttDrag?: (event: ChartGanttDragEvent) => void;\n    readonly onNetworkNodeEdit?: (edit: ChartNetworkNodeEdit) => void;\n    readonly onDiagnostic?: (diagnostic: ChartDiagnostic) => void;\n    readonly synchronization?: import(\"./synchronization.js\").ChartSynchronization;\n}"
+          "declaration": "export interface ChartMountOptions {\n    readonly instanceId: string;\n    readonly content?: import(\"./content.js\").ChartContentPorts;\n    readonly onPointActivate?: (event: Readonly<{\n        id: ChartPointId;\n        observation: PlanObservation;\n        source: \"pointer\" | \"keyboard\";\n        revision: number;\n    }>) => void;\n    readonly onPlotActivate?: (event: ChartPlotActivation) => void;\n    readonly onHiddenSeriesChange?: (ids: readonly string[]) => void;\n    readonly onSelectionChange?: (ids: readonly ChartPointId[]) => void;\n    readonly onViewportChange?: (value: PlanViewportValue) => void;\n    readonly onGanttTaskEdit?: (event: ChartGanttTaskEdit) => void;\n    readonly onGanttDrag?: (event: ChartGanttDragEvent) => void;\n    readonly onNetworkNodeEdit?: (edit: ChartNetworkNodeEdit) => void;\n    readonly onDiagnostic?: (diagnostic: ChartDiagnostic) => void;\n    readonly synchronization?: import(\"./synchronization.js\").ChartSynchronization;\n}",
+          "runtime": false
         },
         {
           "name": "ChartNetworkEditingOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartNetworkEditingOptions {\n    readonly keyboardStep?: number;\n}"
+          "declaration": "export interface ChartNetworkEditingOptions {\n    readonly keyboardStep?: number;\n}",
+          "runtime": false
         },
         {
           "name": "ChartNetworkNodeEdit",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartNetworkNodeEdit {\n    readonly id: ChartPointId;\n    readonly position: ChartNetworkPosition;\n    readonly source: \"pointer\" | \"keyboard\";\n}"
+          "declaration": "export interface ChartNetworkNodeEdit {\n    readonly id: ChartPointId;\n    readonly position: ChartNetworkPosition;\n    readonly source: \"pointer\" | \"keyboard\";\n}",
+          "runtime": false
         },
         {
           "name": "ChartOptions",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartOptions<T extends ChartType = ChartType> {\n    readonly title?: string;\n    readonly description?: string;\n    readonly animation?: Readonly<{\n        enabled?: boolean;\n        duration?: number;\n        revision?: number;\n        interpolateBars?: boolean;\n    }>;\n    readonly capacity?: PlanOptions[\"capacity\"];\n    readonly scales?: PlanOptions[\"scales\"];\n    readonly hierarchy?: PlanOptions[\"hierarchy\"];\n    readonly networkEditing?: ChartNetworkEditingOptions;\n    readonly space?: ChartSpaceOptions;\n    readonly gantt?: ChartGanttOptions;\n    readonly referenceBands?: PlanOptions[\"referenceBands\"];\n    readonly referenceBandStyles?: readonly ChartReferenceBandStyle[];\n    readonly referenceLabels?: readonly Readonly<{\n        id: string;\n        text: string;\n    }>[];\n    readonly referenceStyles?: readonly ChartReferenceStyle[];\n    readonly annotations?: readonly ChartPointAnnotation[];\n    readonly drawings?: readonly import(\"./drawing-types.js\").ChartDrawing[];\n    readonly unit?: string;\n    readonly theme?: \"light\" | \"dark\";\n    readonly direction?: \"ltr\" | \"rtl\";\n    readonly themeTokens?: import(\"./theme.js\").ChartTheme;\n    readonly locale?: \"en\" | \"es\";\n    readonly messages?: import(\"./locale.js\").ChartMessages;\n    readonly messagesLocale?: string;\n    readonly styledMode?: boolean;\n    readonly width?: number;\n    readonly height?: number;\n    readonly responsive?: readonly ChartResponsiveRule[];\n    readonly accessibility?: ChartAccessibilityOptions;\n    readonly formatting?: Readonly<{\n        locale?: string;\n        number?: ChartNumberFormat;\n        date?: ChartDateFormat;\n    }>;\n    readonly layout?: ChartLayoutOptions;\n    readonly appearance?: Readonly<{\n        colors?: readonly string[];\n        series?: readonly ChartSeriesStyle[];\n        points?: readonly ChartPointStyle[];\n        bandColors?: readonly string[];\n        risingColor?: string;\n        fallingColor?: string;\n        lineWidth?: number;\n        markers?: boolean;\n        markerRadius?: number;\n        dataLabels?: boolean;\n        stackLabels?: boolean;\n        centerName?: string;\n        labelLimit?: number;\n        dataLabelLayout?: ChartLabelLayout;\n        columnDataLabelRotation?: \"column\" extends T ? number : never;\n        titleStyle?: ChartTextStyle;\n        descriptionStyle?: ChartTextStyle;\n        minPlotWidth?: number;\n        waterfall?: \"waterfall\" extends T ? ChartWaterfallStyle : never;\n        heatmapInterpolation?: \"heatmap\" extends T ? \"none\" | \"bilinear\" : never;\n        contourShading?: \"contour\" extends T ? boolean : never;\n        heatmapBackdrop?: \"heatmap\" extends T ? import(\"./heatmap-backdrop.js\").ChartHeatmapBackdrop : never;\n        treemapLevels?: \"treemap\" extends T ? readonly ChartTreemapLevelStyle[] : never;\n        barCornerRadius?: \"column\" extends T ? number : never;\n    }>;\n    readonly colorAxis?: T extends \"treemap\" ? ChartTreemapColorAxisOptions : T extends \"stellar\" ? ChartStellarColorAxis : T extends \"heatmap\" | \"tilemap\" ? Extract<PlanSpec, {\n        family: \"tilemap\";\n    }>[\"colorAxis\"] : never;\n    readonly axes?: Readonly<{\n        grid?: boolean;\n        x?: ChartAxisOptions;\n        y?: ChartAxisOptions;\n        secondaryY?: ChartAxisOptions;\n        additionalY?: readonly ChartAdditionalYAxisOptions[];\n    }>;\n    readonly legend?: Readonly<{\n        visible?: boolean;\n        position?: \"top\" | \"bottom\" | \"left\" | \"right\";\n        interactive?: boolean;\n        reverse?: boolean;\n        maxLabelCharacters?: number;\n        itemSpacing?: number;\n        maxHeight?: number;\n    }>;\n    readonly tooltip?: Readonly<{\n        enabled?: boolean;\n        content?: \"point\" | \"shared\";\n        placement?: \"auto\" | \"docked\" | \"below\";\n        crosshair?: boolean;\n        pinnable?: boolean;\n        showMissing?: \"heatmap\" extends T ? boolean : never;\n        background?: string;\n        foreground?: string;\n        maxWidth?: number;\n        maxHeight?: number;\n    }>;\n    readonly downloadMenu?: readonly `${ChartDownloadFormat}`[];\n    readonly downloadMenuPosition?: `${ChartDownloadMenuPosition}`;\n    readonly toolbar?: Readonly<{\n        actions: readonly ChartToolbarAction[];\n        position?: ChartDownloadMenuPosition;\n    }>;\n    readonly viewport?: Readonly<{\n        axes: \"x\" | \"y\" | \"xy\";\n        value?: PlanViewportValue;\n        controls?: boolean;\n        zoom?: Readonly<ChartZoomOptions>;\n        pan?: boolean;\n        pinch?: boolean;\n        wheel?: false | \"ctrl\" | \"always\";\n        axisZoom?: boolean;\n    }>;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly selectedPoints?: readonly ChartPointId[];\n    readonly references?: PlanOptions[\"references\"];\n}"
+          "declaration": "export interface ChartOptions<T extends ChartType = ChartType> {\n    readonly title?: string;\n    readonly description?: string;\n    readonly animation?: Readonly<{\n        enabled?: boolean;\n        duration?: number;\n        revision?: number;\n        interpolateBars?: boolean;\n    }>;\n    readonly capacity?: PlanOptions[\"capacity\"];\n    readonly scales?: PlanOptions[\"scales\"];\n    readonly hierarchy?: PlanOptions[\"hierarchy\"];\n    readonly networkEditing?: ChartNetworkEditingOptions;\n    readonly space?: ChartSpaceOptions;\n    readonly gantt?: ChartGanttOptions;\n    readonly referenceBands?: PlanOptions[\"referenceBands\"];\n    readonly referenceBandStyles?: readonly ChartReferenceBandStyle[];\n    readonly referenceLabels?: readonly Readonly<{\n        id: string;\n        text: string;\n    }>[];\n    readonly referenceStyles?: readonly ChartReferenceStyle[];\n    readonly annotations?: readonly ChartPointAnnotation[];\n    readonly drawings?: readonly import(\"./drawing-types.js\").ChartDrawing[];\n    readonly unit?: string;\n    readonly theme?: \"light\" | \"dark\";\n    readonly direction?: \"ltr\" | \"rtl\";\n    readonly themeTokens?: import(\"./theme.js\").ChartTheme;\n    readonly locale?: \"en\" | \"es\";\n    readonly messages?: import(\"./locale.js\").ChartMessages;\n    readonly messagesLocale?: string;\n    readonly styledMode?: boolean;\n    readonly width?: number;\n    readonly height?: number;\n    readonly responsive?: readonly ChartResponsiveRule[];\n    readonly accessibility?: ChartAccessibilityOptions;\n    readonly formatting?: Readonly<{\n        locale?: string;\n        number?: ChartNumberFormat;\n        date?: ChartDateFormat;\n    }>;\n    readonly layout?: ChartLayoutOptions;\n    readonly appearance?: Readonly<{\n        colors?: readonly string[];\n        series?: readonly ChartSeriesStyle[];\n        points?: readonly ChartPointStyle[];\n        bandColors?: readonly string[];\n        risingColor?: string;\n        fallingColor?: string;\n        lineWidth?: number;\n        markers?: boolean;\n        markerRadius?: number;\n        dataLabels?: boolean;\n        stackLabels?: boolean;\n        centerName?: string;\n        labelLimit?: number;\n        dataLabelLayout?: ChartLabelLayout;\n        columnDataLabelRotation?: \"column\" extends T ? number : never;\n        titleStyle?: ChartTextStyle;\n        descriptionStyle?: ChartTextStyle;\n        minPlotWidth?: number;\n        waterfall?: \"waterfall\" extends T ? ChartWaterfallStyle : never;\n        heatmapInterpolation?: \"heatmap\" extends T ? \"none\" | \"bilinear\" : never;\n        contourShading?: \"contour\" extends T ? boolean : never;\n        heatmapBackdrop?: \"heatmap\" extends T ? import(\"./heatmap-backdrop.js\").ChartHeatmapBackdrop : never;\n        treemapLevels?: \"treemap\" extends T ? readonly ChartTreemapLevelStyle[] : never;\n        barCornerRadius?: \"column\" extends T ? number : never;\n    }>;\n    readonly colorAxis?: T extends \"treemap\" ? ChartTreemapColorAxisOptions : T extends \"stellar\" ? ChartStellarColorAxis : T extends \"heatmap\" | \"tilemap\" ? Extract<PlanSpec, {\n        family: \"tilemap\";\n    }>[\"colorAxis\"] : never;\n    readonly axes?: Readonly<{\n        grid?: boolean;\n        x?: ChartAxisOptions;\n        y?: ChartAxisOptions;\n        secondaryY?: ChartAxisOptions;\n        additionalY?: readonly ChartAdditionalYAxisOptions[];\n    }>;\n    readonly legend?: Readonly<{\n        visible?: boolean;\n        position?: \"top\" | \"bottom\" | \"left\" | \"right\";\n        interactive?: boolean;\n        reverse?: boolean;\n        maxLabelCharacters?: number;\n        itemSpacing?: number;\n        maxHeight?: number;\n    }>;\n    readonly tooltip?: Readonly<{\n        enabled?: boolean;\n        content?: \"point\" | \"shared\";\n        placement?: \"auto\" | \"docked\" | \"below\";\n        crosshair?: boolean;\n        pinnable?: boolean;\n        showMissing?: \"heatmap\" extends T ? boolean : never;\n        background?: string;\n        foreground?: string;\n        maxWidth?: number;\n        maxHeight?: number;\n    }>;\n    readonly downloadMenu?: readonly `${ChartDownloadFormat}`[];\n    readonly downloadMenuPosition?: `${ChartDownloadMenuPosition}`;\n    readonly toolbar?: Readonly<{\n        actions: readonly ChartToolbarAction[];\n        position?: ChartDownloadMenuPosition;\n    }>;\n    readonly viewport?: Readonly<{\n        axes: \"x\" | \"y\" | \"xy\";\n        value?: PlanViewportValue;\n        controls?: boolean;\n        zoom?: Readonly<ChartZoomOptions>;\n        pan?: boolean;\n        pinch?: boolean;\n        wheel?: false | \"ctrl\" | \"always\";\n        axisZoom?: boolean;\n    }>;\n    readonly hiddenSeriesIds?: readonly string[];\n    readonly selectedPoints?: readonly ChartPointId[];\n    readonly references?: PlanOptions[\"references\"];\n}",
+          "runtime": false
         },
         {
           "name": "ChartPlotActivation",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartPlotActivation {\n    readonly x: Readonly<{\n        type: \"number\" | \"time\";\n        value: number;\n    }>;\n    readonly y: Readonly<{\n        type: \"number\" | \"time\";\n        value: number;\n    }>;\n    readonly source: \"pointer\";\n    readonly revision: number;\n}"
+          "declaration": "export interface ChartPlotActivation {\n    readonly x: Readonly<{\n        type: \"number\" | \"time\";\n        value: number;\n    }>;\n    readonly y: Readonly<{\n        type: \"number\" | \"time\";\n        value: number;\n    }>;\n    readonly source: \"pointer\";\n    readonly revision: number;\n}",
+          "runtime": false
         },
         {
           "name": "ChartPointAnnotation",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartPointAnnotation {\n    readonly id: string;\n    readonly point: ChartPointId;\n    readonly text: string;\n    readonly dx?: number;\n    readonly dy?: number;\n    readonly shape?: \"label\" | \"flag\";\n    readonly details?: string;\n}"
+          "declaration": "export interface ChartPointAnnotation {\n    readonly id: string;\n    readonly point: ChartPointId;\n    readonly text: string;\n    readonly dx?: number;\n    readonly dy?: number;\n    readonly shape?: \"label\" | \"flag\";\n    readonly details?: string;\n}",
+          "runtime": false
         },
         {
           "name": "ChartProps",
           "kind": "InterfaceDeclaration",
-          "declaration": "export interface ChartProps extends Omit<ChartMountOptions, \"instanceId\"> {\n    readonly data: ChartData;\n    readonly options: ChartOptions;\n    readonly instanceId?: string;\n    readonly className?: string;\n    readonly ref?: Ref<ChartHandle>;\n}"
+          "declaration": "export interface ChartProps extends Omit<ChartMountOptions, \"instanceId\"> {\n    readonly data: ChartData;\n    readonly options: ChartOptions;\n    readonly instanceId?: string;\n    readonly className?: string;\n    readonly ref?: Ref<ChartHandle>;\n}",
+          "runtime": false
         }
       ]
     }

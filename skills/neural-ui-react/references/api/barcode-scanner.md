@@ -1,4 +1,4 @@
-# BarcodeScanner · React 1.0.3
+# BarcodeScanner · React 1.1.0
 
 `import { BarcodeScanner } from "@neural-ui/react/barcode-scanner";`
 

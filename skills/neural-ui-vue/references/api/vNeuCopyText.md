@@ -1,4 +1,4 @@
-# vNeuCopyText · Vue UI 1.0.0
+# vNeuCopyText · Vue UI 1.1.0
 
 `import { vNeuCopyText } from "@neural-ui/vue"`
 

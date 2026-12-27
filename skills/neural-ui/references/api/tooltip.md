@@ -1,6 +1,6 @@
 # @neural-ui/core/tooltip
 
-Verified against @neural-ui/core@2.5.9. Generated; do not edit.
+Verified against @neural-ui/core@2.6.0. Generated; do not edit.
 
 Types below are package contracts, not complete application examples. Referenced Angular/internal declaration types do not authorize imports from internal entrypoints.
 
@@ -10,7 +10,7 @@ Selector: `[neuTooltip]`
 
 | Input | Required | Type |
 | --- | --- | --- |
-| neuTooltip | yes | `import("@angular/core").InputSignal<string>` |
+| neuTooltip | yes | `import("@angular/core").InputSignal<string \| TemplateRef<NeuTooltipTemplateContext>>` |
 | neuTooltipPosition | no | `import("@angular/core").InputSignal<NeuTooltipPosition>` |
 | neuTooltipDisabled | no | `import("@angular/core").InputSignal<boolean>` |
 
@@ -28,5 +28,14 @@ hide(): void;
 
 ```typescript
 type NeuTooltipPosition = 'top' | 'bottom' | 'left' | 'right';
+```
+
+## NeuTooltipTemplateContext
+
+```typescript
+interface NeuTooltipTemplateContext {
+    readonly $implicit: HTMLElement;
+    readonly trigger: HTMLElement;
+}
 ```
 

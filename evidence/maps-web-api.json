@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-maps/web",
-  "version": "1.0.1",
+  "version": "1.0.3",
   "entrypoints": {
     "@neural-maps/web": {
       "types": "./dist/index.d.ts",
@@ -4167,6 +4167,42 @@
         }
       ]
     },
+    "@neural-maps/web/adapter": {
+      "types": "./dist/entries/adapter.d.ts",
+      "sha256": "8cd29dabffa088a86acfd1c823ad8efb813ac4e2c7151e8e6b382618cdcbc6d1",
+      "symbols": [
+        {
+          "name": "bindMapCallbacks",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function bindMapCallbacks(options: MapOptions, current: () => MapCallbacks, annotation: boolean): {\n    bound: MapOptions;\n    refresh: (next: MapOptions) => void;\n};",
+          "runtime": true
+        },
+        {
+          "name": "equivalentMapOptions",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function equivalentMapOptions(a: MapOptions, b: MapOptions): boolean;",
+          "runtime": true
+        },
+        {
+          "name": "MapCallbacks",
+          "kind": "InterfaceDeclaration",
+          "declaration": "export interface MapCallbacks extends Pick<MapOptions, Exclude<Handler, \"onEvent\" | \"onSelect\" | \"onInsetCameraChange\" | \"onColorLegendPageChange\">> {\n    readonly onMapEvent?: MapOptions[\"onEvent\"];\n    readonly onFeatureSelect?: MapOptions[\"onSelect\"];\n    readonly onInsetCameraChange?: (event: Readonly<{\n        id: string;\n        camera: MapCamera;\n    }>) => void;\n    readonly onColorLegendPageChange?: (event: Readonly<{\n        context: MapColorLegendContext;\n        page: number;\n    }>) => void;\n}",
+          "runtime": false
+        },
+        {
+          "name": "mapFallback",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function mapFallback<T>(data: PreparedMap, options: MapOptions, id: string, create: NodeFactory<T>): T | undefined;",
+          "runtime": true
+        },
+        {
+          "name": "revealMapHost",
+          "kind": "FunctionDeclaration",
+          "declaration": "export declare function revealMapHost(host: HTMLElement): void;",
+          "runtime": true
+        }
+      ]
+    },
     "@neural-maps/web/composition": {
       "types": "./dist/entries/composition.d.ts",
       "sha256": "a5dc44f6e40b0eadfbde5c0c701faf1a1dd5d324ab4f0fbee280b084a632e91b",
@@ -5724,5 +5760,5 @@
   },
   "tokens": [],
   "assets": [],
-  "integrity": "sha512-CU4Cq1brsuh3bNB3HVfZeEX3RZAH7lEN0+F7OI250oZhGQMDCHExXKBDkQVBlk62EicyINQ0H8KNnKsdqZ8NiA=="
+  "integrity": "sha512-1Pq+KYQvUYuktSvL53duhJNefSqQaGIrPGqebivTTuo7Jr0m9fSyumUQROGXnmgkIq57Ed1bCTDuR0K7vD9v1A=="
 }

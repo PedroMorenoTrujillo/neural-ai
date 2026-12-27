@@ -1,4 +1,4 @@
-# NeuCard · Vue UI 1.0.0
+# NeuCard · Vue UI 1.1.0
 
 `import { NeuCard } from "@neural-ui/vue"`
 

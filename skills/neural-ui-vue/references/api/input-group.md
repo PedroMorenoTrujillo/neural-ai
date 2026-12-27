@@ -1,4 +1,4 @@
-# NeuInputGroup · Vue UI 1.0.0
+# NeuInputGroup · Vue UI 1.1.0
 
 `import { NeuInputGroup } from "@neural-ui/vue"`
 

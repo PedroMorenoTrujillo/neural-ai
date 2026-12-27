@@ -1,4 +1,4 @@
-# Card · React 1.0.3
+# Card · React 1.1.0
 
 `import { Card } from "@neural-ui/react/card";`
 

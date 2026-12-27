@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-maps/react",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "entrypoints": {
     "@neural-maps/react": {
       "types": "./dist/index.d.ts",
@@ -3355,5 +3355,5 @@
   },
   "tokens": [],
   "assets": [],
-  "integrity": "sha512-i/KZeex5HqO1r+58rtstGUe7vRExKFjgNU89APRXYMCaEp0ij9EQ8xHY7BoDibKxGpgKZqI2JKyaLKqD3wx6ng=="
+  "integrity": "sha512-19fSYD+AtbfFbwuZKOX3gt9GJjsvePAR5yE0vJO1oJEdce9cje7FixCnhy86T0cAMK+qNdiKskVzr63y2THbpA=="
 }

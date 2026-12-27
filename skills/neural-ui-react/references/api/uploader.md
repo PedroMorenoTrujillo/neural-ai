@@ -1,4 +1,4 @@
-# Uploader · React 1.0.3
+# Uploader · React 1.1.0
 
 `import { Uploader } from "@neural-ui/react/uploader";`
 

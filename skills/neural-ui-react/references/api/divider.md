@@ -1,4 +1,4 @@
-# Divider · React 1.0.3
+# Divider · React 1.1.0
 
 `import { Divider } from "@neural-ui/react/divider";`
 

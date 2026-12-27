@@ -1,4 +1,4 @@
-# Accordion · React 1.0.3
+# Accordion · React 1.1.0
 
 `import { Accordion } from "@neural-ui/react/accordion";`
 

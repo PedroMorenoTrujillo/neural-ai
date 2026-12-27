@@ -1,4 +1,4 @@
-# NeuMention · Vue UI 1.0.0
+# NeuMention · Vue UI 1.1.0
 
 `import { NeuMention } from "@neural-ui/vue"`
 

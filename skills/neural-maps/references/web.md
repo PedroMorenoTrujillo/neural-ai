@@ -1,10 +1,10 @@
-# Neural Maps web 1.0.1
+# Neural Maps web 1.0.3
 
 ```sh
 npm install @neural-maps/web
 ```
 
-[web example / Ejemplo](../examples/map-web.ts) · [npm · @neural-maps/web 1.0.1](https://www.npmjs.com/package/@neural-maps/web)
+[web example / Ejemplo](../examples/map-web.ts) · [npm · @neural-maps/web 1.0.3](https://www.npmjs.com/package/@neural-maps/web)
 
 ```html
 <div id="districts" style="width: 100%; max-width: 640px"></div>

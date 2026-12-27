@@ -1,4 +1,4 @@
-# Checkbox · React 1.0.3
+# Checkbox · React 1.1.0
 
 `import { Checkbox } from "@neural-ui/react/checkbox";`
 

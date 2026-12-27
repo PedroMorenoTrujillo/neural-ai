@@ -1,4 +1,4 @@
-# NeuSavedViews · Vue UI 1.0.0
+# NeuSavedViews · Vue UI 1.1.0
 
 `import { NeuSavedViews } from "@neural-ui/vue"`
 

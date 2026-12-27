@@ -1,4 +1,4 @@
-# NeuAlert · Vue UI 1.0.0
+# NeuAlert · Vue UI 1.1.0
 
 `import { NeuAlert } from "@neural-ui/vue"`
 

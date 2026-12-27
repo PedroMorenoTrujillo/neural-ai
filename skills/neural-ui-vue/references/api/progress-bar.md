@@ -1,4 +1,4 @@
-# NeuProgressBar · Vue UI 1.0.0
+# NeuProgressBar · Vue UI 1.1.0
 
 `import { NeuProgressBar } from "@neural-ui/vue"`
 

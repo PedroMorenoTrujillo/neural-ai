@@ -1,4 +1,4 @@
-# NeuColorPicker · Vue UI 1.0.0
+# NeuColorPicker · Vue UI 1.1.0
 
 `import { NeuColorPicker } from "@neural-ui/vue"`
 
