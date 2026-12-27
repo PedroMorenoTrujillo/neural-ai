@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact, assertVue, assertMaps } from '../tests/mcp/helpers.mjs';
-import { CHARTS_BROWSER_VERSIONS, MAPS_VERSIONS, NATIVE_VERSION, VUE_VERSION, REACT_VERSION, WEB_VERSION } from './release-state.mjs';
+import { CHARTS_BROWSER_VERSIONS, CHARTS_VERSION, MAPS_VERSIONS, NATIVE_VERSION, VUE_VERSION, REACT_VERSION, WEB_VERSION } from './release-state.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const target = join(root, 'dist/mcp');
@@ -47,6 +47,49 @@ try {
   writeFileSync(guard, `const deny=()=>{throw new Error('RUNTIME_NETWORK_FORBIDDEN')};for(const m of ['node:http','node:https']){const x=require(m);x.request=deny;x.get=deny;}require('node:net').Socket.prototype.connect=deny;globalThis.fetch=deny;`);
   connection = await connect(join(installed, 'dist/cli.js'), { command: join(consumer, 'node_modules/.bin/neural-ui-mcp'), args: [], cwd: consumer, env: { PATH: process.env.PATH, NODE_OPTIONS: `--require=${guard}` } });
   const { client } = connection;
+  const protocol = client.getNegotiatedProtocolVersion();
+  const tools = (await client.listTools()).tools.map(tool => tool.name).sort();
+  assert.deepEqual(tools, ['get_api','get_example','list_components','search_documentation','validate_usage','validate_usage_batch']);
+  const resources = (await client.listResources()).resources;
+  const uris = new Set(resources.map(r => r.uri));
+  assert.equal(uris.size, resources.length);
+  let entrypoints = 0, examples = 0, documents = 0;
+  const webCatalog = JSON.parse(readFileSync(join(installed, 'data/catalog.json'), 'utf8'));
+  const versions = { web: WEB_VERSION, react: REACT_VERSION, vue: VUE_VERSION, native: NATIVE_VERSION,
+    'charts-native': CHARTS_VERSION, ...CHARTS_BROWSER_VERSIONS, ...MAPS_VERSIONS };
+  for (const [library, version] of Object.entries(versions)) {
+    const catalog = library === 'web' ? webCatalog :
+      JSON.parse(readFileSync(join(installed, 'data', library + '-catalog.json'), 'utf8'));
+    assert.equal(catalog.api.version, version);
+    const scope = { library, version };
+    const scheme = library === 'web' ? 'neural-ui' :
+      library === 'react' || library === 'vue' ? 'neural-ui-' + library : 'neural-' + library;
+    for (const [entrypoint, contract] of Object.entries(catalog.api.entrypoints)) {
+      const info = await call(client, 'get_api', { ...scope, entrypoint });
+      assert.equal(info.total, contract.symbols.length);
+      assert.equal(info.sha256, contract.sha256);
+      entrypoints++;
+    }
+    for (const [kind, entries] of [['docs', catalog.documents], ['examples', catalog.examples]]) {
+      for (const item of entries) {
+        const uri = scheme + '://' + kind + '/' + item.id;
+        assert.ok(uris.delete(uri), uri);
+        assert.match(item.source, /^skills\/[a-z-]+\/(references|examples)\/[\w./-]+$/);
+        assert.ok(!item.source.includes('..'));
+        const expected = readFileSync(join(root, item.source), 'utf8');
+        const resource = await client.readResource({ uri });
+        assert.equal(resource.contents[0].text, expected, uri);
+        if (kind === 'docs') { documents++; continue; }
+        const sample = await call(client, 'get_example', { ...scope, id: item.id.slice('examples/'.length) });
+        assert.equal(sample.text, expected);
+        const result = await call(client, 'validate_usage', { ...scope, filename: item.source.split('/').at(-1), source: sample.text });
+        assert.equal(result.valid, true, JSON.stringify(result.errors));
+        assert.equal(result.compilationChecked, false);
+        examples++;
+      }
+    }
+  }
+  assert.equal(uris.size, 0);
   await assertConsumer(client);
   await assertBatchConsumer(client);
   const nativeScope = { library: 'native', version: NATIVE_VERSION };
@@ -78,7 +121,7 @@ try {
   mkdirSync(join(root, 'evidence/mcp'), { recursive: true });
   const report = { testedAt: new Date().toISOString(), package: packed.name, version: packed.version,
     filename: packed.filename, sha256, packedFiles: packed.files.length, unpackedBytes: packed.unpackedSize,
-    cleanInstall: true, installedBinExecuted: true, officialSdkClient: '2.3.1', protocol: '2026-07-28', allFiveTools: true, batchUsage: true, resources: true,
+    cleanInstall: true, installedBinExecuted: true, officialSdkClient: '2.3.1', protocol, tools, entrypoints, examples, documents, batchUsage: true, resources: true,
     runtimeNetworkBlocked: true, stdoutProtocolOnly: true, corruptDataFailsClosed: true,
     mapsCatalogues: MAPS_VERSIONS, webCatalogue: WEB_VERSION, reactCatalogue: REACT_VERSION, vueCatalogue: VUE_VERSION, allSixTools: true,
     nativeCatalogue: NATIVE_VERSION, nativeAllFiveTools: true,

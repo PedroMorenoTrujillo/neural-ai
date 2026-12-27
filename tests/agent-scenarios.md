@@ -1,6 +1,6 @@
 # Real agent evaluations — not yet executed
 
-These prompts are an evaluation protocol, not a claim that Codex or Claude Code passed. Run each in a clean Angular 22 application with the installed skill and @neural-ui/core 2.0.4. Use actual Codex and Claude Code sessions separately. Record the agent/version/date, exact prompt, discovered skill, references loaded, generated diff, strict build, browser result and failures. Do not enable paid API dependencies as a prerequisite for consumers.
+These prompts are an evaluation protocol, not a claim that Codex or Claude Code passed. Run each in a clean Angular 22 application with the installed skill and the reviewed @neural-ui/core version in package.json. Use actual Codex and Claude Code sessions separately. Record the agent/version/date, exact prompt, discovered skill, references loaded, generated diff, strict build, browser result and failures. Do not enable paid API dependencies as a prerequisite for consumers.
 
 | Scenario | Prompt | Observable acceptance criteria |
 | --- | --- | --- |

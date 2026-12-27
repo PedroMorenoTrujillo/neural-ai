@@ -58,7 +58,7 @@ export function loadCatalog(library: Library = 'web'): Catalog {
 }
 
 export function components(catalog: Catalog, query = '', kind = 'all') {
-  const needle = query.toLowerCase();
+  const needle = query.trim().toLowerCase();
   const entries = Object.entries(catalog.api.entrypoints).filter(([entrypoint]) => catalog.api.package !== '@neural-ui/native' || entrypoint !== catalog.api.package);
   return entries.flatMap(([entrypoint, entry]) => entry.symbols.flatMap(symbol => {
     if (catalog.api.package === '@neural-ui/vue' && (symbol.kind === 'component' || symbol.kind === 'directive') && (kind === 'all' || kind === symbol.kind)) {
@@ -78,15 +78,16 @@ export function components(catalog: Catalog, query = '', kind = 'all') {
     }
     return [];
   }))
-    .filter(item => `${item.name} ${item.selector} ${item.entrypoint}`.toLowerCase().includes(needle))
-    .sort((a, b) => a.name.localeCompare(b.name));
+    .filter(item => `${item.name} ${item.selector ?? ''} ${item.entrypoint}`.toLowerCase().includes(needle))
+    .sort((a, b) => Number(b.name.toLowerCase() === needle) - Number(a.name.toLowerCase() === needle) || a.name.localeCompare(b.name));
 }
 
-export function search(catalog: Catalog, query: string, limit = 5) {
-  const words = [...new Set(query.toLowerCase().match(/[\p{L}\p{N}_-]+/gu) ?? [])];
-  if (!words.length) return [];
-  const scheme = catalogScheme(catalog);
-  return catalog.documents.flatMap(doc => {
+interface Section { id: string; source: string; heading: string; text: string; body: string }
+const sections = new WeakMap<Catalog, Section[]>();
+function index(catalog: Catalog) {
+  const cached = sections.get(catalog);
+  if (cached) return cached;
+  const rows = catalog.documents.flatMap(doc => {
     // Split on headings outside fenced code blocks, preserving complete examples.
     const chunks: { heading: string; text: string }[] = [];
     let heading = doc.id;
@@ -102,14 +103,36 @@ export function search(catalog: Catalog, query: string, limit = 5) {
       lines.push(line);
     }
     if (lines.length) chunks.push({ heading, text: lines.join('\n') });
-    return chunks.map(chunk => {
-      const body = chunk.text.toLowerCase();
-      const title = chunk.heading.toLowerCase();
-      const score = words.reduce((sum, word) => sum + (body.includes(word) ? 1 : 0) + (title.includes(word) ? 3 : 0), 0);
-      const positions = words.map(word => body.indexOf(word)).filter(index => index >= 0);
-      const start = Math.max(0, Math.min(...positions) - 160);
-      return { id: doc.id, source: doc.source, heading: chunk.heading, score,
-        uri: `${scheme}://docs/${doc.id}`, excerpt: chunk.text.slice(start, start + 1800) };
-    });
-  }).filter(hit => hit.score > 0).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, limit);
+    return chunks.map(chunk => ({ ...chunk, id: doc.id, source: doc.source, body: chunk.text.toLowerCase() }));
+  });
+  sections.set(catalog, rows);
+  return rows;
+}
+
+export function search(catalog: Catalog, query: string, limit = 5) {
+  const phrase = query.trim().toLowerCase();
+  const path = /^@[\w-]+\/[\w./-]+$/.test(phrase);
+  if (path && !Object.hasOwn(catalog.api.entrypoints, phrase)) return [];
+  const words = [...new Set(phrase.match(/[\p{L}\p{N}_-]+/gu) ?? [])];
+  if (!words.length) return [];
+  const scheme = catalogScheme(catalog);
+  // Only path characters reach this expression. A subpath or hyphenated
+  // component must not satisfy a request for its parent or prefix.
+  const exactPath = path ? new RegExp(phrase.replaceAll('.', '\\.') + '(?![\\w./-])') : undefined;
+  return index(catalog).flatMap(({ id, source, heading, body, text }) => {
+    const exact = exactPath ? body.search(exactPath) : body.indexOf(phrase);
+    if (path && exact === -1) return [];
+    const title = heading.toLowerCase();
+    let score = exact >= 0 ? 8 : 0;
+    let first = Infinity;
+    for (const word of words) {
+      const pos = body.indexOf(word);
+      if (pos !== -1) { score++; first = Math.min(first, pos); }
+      if (title.includes(word)) score += 3;
+    }
+    if (!score) return [];
+    if (title === phrase || title.startsWith(phrase + ' ')) score += 12;
+    const start = Math.max(0, (exact >= 0 ? exact : first) - 120);
+    return [{ id, source, heading, score, uri: scheme + '://docs/' + id, excerpt: text.slice(start, start + 900) }];
+  }).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, limit);
 }

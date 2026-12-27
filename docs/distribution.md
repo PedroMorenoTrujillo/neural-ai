@@ -1,16 +1,14 @@
 # Distribución pública de Neural AI
 
-## Versión Web actual: 0.1.2
+## Instalación desde el repositorio
 
-La skill Web 0.1.2 usa **@neural-ui/core 2.0.4** y MCP **0.2.2** sirve ese catálogo junto al de Native. Para instalar la skill Web actual:
+La rama predeterminada contiene las siete skills. Selecciona la que corresponde a la dependencia de tu aplicación. Para Angular web ejecuta
 
 ```sh
-npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree/v0.1.2/skills/neural-ui --skill neural-ui --agent codex claude-code --copy --yes
+npx --yes skills add https://github.com/PedroMorenoTrujillo/neural-ai --skill neural-ui --agent codex claude-code --copy --yes
 ```
 
-Las instrucciones de copia manual están en el [README](../README.md#instalar-en-codex) y los resultados actualizados en [verificación](verification.md#actualización-web-011-y-mcp-021). Native mantiene su release independiente `neural-native-v0.1.0`. Las versiones publicadas anteriormente conservan sus etiquetas originales; no se sustituyen sus contratos por otros más recientes.
-
-La prueba de instalación limpia sigue la versión de `package.json`. Antes de publicar una etiqueta puede ejecutarse contra el árbol de trabajo con `npm run test:clean-install -- --local`; el modo normal instala desde la etiqueta GitHub correspondiente. Ambos modos compilan una aplicación Angular independiente y ejecutan sus interacciones en navegador.
+Consulta [las versiones y la instalación manual](../README.md) y [las pruebas](verification.md). Para evaluar una rama que aún no tiene etiqueta usa `npm run test:clean-install -- --local`. La instalación desde una etiqueta requiere que exista esa versión en GitHub.
 
 ## Registro histórico de distribución Web 0.1.0
 
@@ -35,12 +33,12 @@ Skillstore permite un envío anónimo y lo declara en su formulario. Se envió l
 
 El estado estructurado está en [channels.json](../evidence/distribution/channels.json). Las condiciones de los sitios pueden cambiar; este informe registra lo observado durante esta ejecución.
 
-## Instalación comprobada mediante Skills.sh
+## Instalación mediante Skills.sh
 
-Desde el directorio de una aplicación, sin instalar globalmente el CLI:
+Comando vigente desde el directorio de una aplicación. Los resultados históricos de esta sección corresponden a la etiqueta 0.1.0.
 
 ```sh
-npx --yes skills@1.7.2 add https://github.com/PedroMorenoTrujillo/neural-ai/tree/v0.1.0/skills/neural-ui --skill neural-ui --agent codex claude-code --copy --yes
+npx --yes skills add https://github.com/PedroMorenoTrujillo/neural-ai --skill neural-ui --agent codex claude-code --copy --yes
 ```
 
 El CLI instala la carpeta en .agents/skills/neural-ui para Codex y .claude/skills/neural-ui para Claude Code. skills-lock.json registra source, ref v0.1.0 y skillPath. Las dos instalaciones incluyen referencias y ejemplos y conservan contenidos idénticos.

@@ -1,8 +1,8 @@
 # MCP local de Neural AI
 
-## Versión actual 0.10.0
+## Candidato 0.11.0
 
-Usa `npx --yes neural-ui-mcp`. Los catálogos corresponden a Neural UI Core 2.5.9, Neural UI React 1.0.3, Neural UI Vue 1.0.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.1, Charts Angular 1.2.0 Charts React y Vue 1.1.0, Maps Core/Web/Angular 1.0.1 y Maps React/Vue 1.0.0. Selecciona `maps-react` o `maps-vue` para los adaptadores de mapas; sus ejemplos son `map-react` y `map-vue`, con validación estática de props, callbacks e imports del motor. El transporte sigue siendo stdio local y no ejecuta código de las peticiones. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
+El comando `npx --yes neural-ui-mcp` instala la versión publicada en npm. Para probar esta rama antes de publicarla, sigue las instrucciones del tarball local en la guía del paquete. Los catálogos corresponden a Neural UI Core 2.6.0, Neural UI React 1.1.0, Neural UI Vue 1.1.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.3, Charts Angular 1.2.0, Charts React y Vue 1.1.0, Maps Core 1.0.1, Web/Angular 1.0.3 y React/Vue 1.0.2. Selecciona `maps-react` o `maps-vue` para los adaptadores de mapas; sus ejemplos son `map-react` y `map-vue`, con validación estática de props, callbacks e imports del motor. El transporte sigue siendo stdio local y no ejecuta código de las peticiones. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
 
 En Vue, usa `library: "vue"` para los componentes de `@neural-ui/vue` y `library: "charts-vue"` para el adaptador de gráficas. Consulta `get_example` con `id: "forms"`, envía el contenido a `validate_usage` como `Form.vue` y compílalo con `vue-tsc`. El análisis estático comprueba las importaciones, las propiedades obligatorias y la correspondencia entre los modelos y los eventos declarados. Los enlaces dinámicos requieren una comprobación en la aplicación.
 
@@ -10,9 +10,9 @@ En Web, `get_api` devuelve todas las sobrecargas de `emptyDateValue` en la misma
 
 ## Historial de versiones
 
-MCP 0.4.0 añade Charts Web 1.2.2, Angular 1.1.1 y React 1.0.0 con catálogos independientes. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
+MCP 0.5.0 incorporó Charts Vue 1.0.0 mediante el catálogo `charts-vue`.
 
-MCP 0.5.0 incorpora Charts Vue 1.0.0 mediante el catálogo `charts-vue`. Para usarlo, instala `neural-ui-mcp@0.5.0` y selecciona `library: "charts-vue"` en la consulta.
+MCP 0.4.0 añade Charts Web 1.2.2, Angular 1.1.1 y React 1.0.0 con catálogos independientes. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
 
 MCP 0.3.0 incorpora **@neural-charts/native 0.1.0-beta.3** bajo `library: "charts-native"`. La verificación deriva su catálogo de las declaraciones de npm y compila los ejemplos de la skill con plantillas Angular estrictas. [Instalación y herramientas](../packages/mcp/README.md)
 
@@ -28,7 +28,7 @@ El commit del tag debe estar incluido en `main`. Solo el propietario puede inici
 
 MCP 0.2.2 actualiza el catálogo Web a **@neural-ui/core 2.0.4** y conserva Native **0.1.0-beta.2**. Mantiene las cinco herramientas, los recursos y la selección explícita de biblioteca. Las llamadas que indiquen Web 2.0.3 o 2.0.1 se rechazan; conserva respectivamente MCP 0.2.1 o 0.2.0 para esos baselines anteriores.
 
-En esa release, la instalación usaba `npx --yes neural-ui-mcp@0.2.2`. La skill Web 0.1.2 y el MCP compartían las referencias regeneradas desde el paquete distribuido; Native conservaba sus referencias verificadas. Consulta la [instalación actual](../packages/mcp/README.md) y los [resultados de verificación](verification.md).
+En esa release, la instalación usaba `neural-ui-mcp@0.2.2`. La skill Web 0.1.2 y el MCP compartían las referencias regeneradas desde el paquete distribuido; Native conservaba sus referencias verificadas. Consulta la [instalación actual](../packages/mcp/README.md) y los [resultados de verificación](verification.md).
 
 ## Registro de la publicación Web original: 0.1.0
 

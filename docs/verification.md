@@ -1,8 +1,27 @@
 # Verificación de Neural AI
 
+## Candidato MCP 0.11.0 y siete skills
+
+La referencia de partida fue el servidor 0.10.0 instalado desde npm. El candidato se empaquetó en local y se instaló en otro directorio con caché vacía y peers estrictos. Consulta [el inventario comprobado](../evidence/mcp/package-verification.json) y [la auditoría de dependencias](../evidence/mcp/security-audit.json).
+
+| Comprobación por stdio | npm 0.10.0 | Candidato |
+| --- | ---: | ---: |
+| Campos con descripción y ejemplo, incluidos los de cada archivo | 0/26 | 28/28 |
+| Tamaño de la lista de herramientas en bytes JSON | 8.735 | 12.594 |
+| Primera respuesta de exportaciones de Maps Web en bytes | 40.714 | 1.724 |
+| Primera respuesta de exportaciones de Vue UI en bytes | 30.930 | 1.265 |
+| Diagnóstico de 1.100 imports desconocidos en bytes | 61.736 | 479 |
+
+Las medidas de respuesta cuentan el texto UTF-8 de la herramienta una vez. El servidor también entrega datos estructurados. La reducción de los listados se consigue mediante páginas de 25 entradas. Los consumidores que necesitan el listado completo deben seguir `nextOffset` hasta `null`. Cada símbolo solicitado por nombre conserva su contrato completo. El resultado de validación incluye el número de errores y avisos, incluso cuando muestra solo los primeros cinco de cada categoría.
+
+La verificación del paquete compara todos los recursos con sus fuentes y comprueba que cada ejemplo se puede recuperar y analizar en su catálogo. Las compilaciones TypeScript, Angular y Vue y las pruebas de navegador se ejecutan aparte. Para reproducirlas usa `npm run verify`, `npm run verify:native`, `npm run verify:react`, `npm run verify:vue`, `npm run verify:charts-web`, `npm run verify:maps` y `npm run verify:mcp`. Antes de crear las etiquetas usa `npm run test:clean-install -- --local`.
+
+Con Codex CLI 0.180.0 se comprobó el descubrimiento de las siete skills, la enumeración de herramientas y recursos y la consulta de MapHandle y de un ejemplo de Maps React mediante app-server. Se usó un directorio de prueba independiente. Queda por evaluar la elección automática de skill y la generación de aplicaciones por modelos. No se realizaron pruebas en dispositivos físicos.
+
+
 ## Neural Maps React y Vue · skill Maps 0.2.0 · MCP 0.10.0
 
-La candidata utiliza Core, Web y Angular 1.0.1 y React y Vue 1.0.0, instalados desde el registro npm con resolución estricta de dependencias. Los cinco catálogos se contrastan con las declaraciones y las exportaciones reales. Sus cinco ejemplos compilan con TypeScript estricto, plantillas Angular estrictas y Vue SFC. Los ejemplos React y Vue renderizan SVG antes del montaje en servidor; Chromium verifica el montaje, la selección, el restablecimiento y la limpieza tras desmontar.
+La versión 0.10.0 utilizaba Core, Web y Angular 1.0.1 y React y Vue 1.0.0, instalados desde el registro npm con resolución estricta de dependencias. Los cinco catálogos se contrastan con las declaraciones y las exportaciones reales. Sus cinco ejemplos compilan con TypeScript estricto, plantillas Angular estrictas y Vue SFC. Los ejemplos React y Vue renderizan SVG antes del montaje en servidor; Chromium verifica el montaje, la selección, el restablecimiento y la limpieza tras desmontar.
 
 La verificación del servidor MCP incluye 25 pruebas, transporte stdio, validación de consumos por ámbito y paquete aislado sin acceso a red en ejecución. La auditoría de dependencias de producción no comunica vulnerabilidades conocidas. La publicación seguirá la política de revisión y publicación autorizada del repositorio.
 
