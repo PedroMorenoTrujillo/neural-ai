@@ -4,6 +4,33 @@ Skills oficiales de **Neural UI v2 Web**, **Neural UI React**, **Neural UI Vue**
 
 Skills especializadas, referencias bajo demanda y ejemplos compilables. El [servidor MCP local opcional](packages/mcp/README.md) se distribuye como [neural-ui-mcp en npm](https://www.npmjs.com/package/neural-ui-mcp) y mantiene catálogos separados. Las skills se instalan desde GitHub y el proyecto consumidor instala su librería y sus peers.
 
+## Instalación rápida / Quick start
+
+Usa Node.js 22.22.3 o posterior para el MCP. Desde la raíz del proyecto, ejecuta únicamente la línea de la skill que necesitas. Elige tu agente en el instalador. La skill y el servidor se pueden usar por separado.
+
+Use Node.js 22.22.3 or later for MCP. In the project directory, run the command for your skill and choose your agent. The server and skills work independently.
+
+```sh
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-ui
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-ui-react
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-ui-vue
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-native
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-charts-web
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-charts-native
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-maps
+```
+
+Para conectar el servidor local opcional, elige una línea según tu cliente. / Choose one command to connect your client to the optional local server.
+
+```sh
+codex mcp add neural-ui -- npx --yes neural-ui-mcp
+claude mcp add --transport stdio neural-ui -- npx --yes neural-ui-mcp
+```
+
+Consulta los [14 catálogos y versiones](packages/mcp/README.md#herramientas) y los [parámetros y límites](docs/mcp.md#contrato-de-las-seis-herramientas). El catálogo predeterminado es `web` para Angular. Selecciona siempre la biblioteca de tu proyecto. El análisis es estático. Compila y prueba tu aplicación por separado.
+
+See the [English setup guide](packages/mcp/README.md#english). The default catalogue is Angular UI (`web`). Select the matching `library`, check the installed package version, then compile and test your application separately.
+
 ## Neural Maps · Core 1.0.1 · Web / Angular 1.0.3 · React / Vue 1.0.2
 
 La skill Neural Maps **0.2.1** y MCP **0.11.0** incluyen cinco catálogos independientes. Elige `library` con la versión instalada de tu proyecto, no solo el framework; si omites la biblioteca se mantiene Neural UI Angular. Los comandos de npm seleccionan la versión vigente. Las versiones de esta tabla son las que valida el catálogo.
@@ -48,7 +75,7 @@ node packages/mcp/dist/cli.js
 La [skill neural-ui-vue 0.1.1](skills/neural-ui-vue/SKILL.md) utiliza `@neural-ui/vue@1.1.0`. Incluye los contratos de componentes, directivas y tipos públicos de Vue. Prueba los ejemplos de [formulario](skills/neural-ui-vue/examples/forms.vue) y [tooltip](skills/neural-ui-vue/examples/overlays.vue) con `npm run verify:vue` después de instalar las dependencias y Chromium.
 
 ```sh
-npx --yes skills add https://github.com/PedroMorenoTrujillo/neural-ai --skill neural-ui-vue --agent codex claude-code --copy --yes
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-ui-vue --agent codex claude-code --copy --yes
 ```
 
 For Vue 3.5 projects install [@neural-ui/vue](https://www.npmjs.com/package/@neural-ui/vue), import its stylesheet once and choose `library: "vue"` in the [MCP server](packages/mcp/README.md#english). Use `charts-vue` for the separate chart adapter. Each catalogue contains the public declarations for its pinned npm package.
@@ -58,7 +85,7 @@ For Vue 3.5 projects install [@neural-ui/vue](https://www.npmjs.com/package/@neu
 La [skill neural-ui-react 0.1.2](skills/neural-ui-react/SKILL.md) documenta `@neural-ui/react@1.1.0` con ejemplos TSX de formularios, tablas, diálogos y temas. Usa `library: "react"` para estos componentes y `library: "charts-react"` para gráficas.
 
 ```sh
-npx --yes skills add https://github.com/PedroMorenoTrujillo/neural-ai --skill neural-ui-react --agent codex claude-code --copy --yes
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-ui-react --agent codex claude-code --copy --yes
 ```
 
 Para comprobar la correspondencia con npm, compilar los ejemplos y probarlos en el navegador, ejecuta `npm run verify:react` después de instalar las dependencias y Chromium.
@@ -68,7 +95,7 @@ Para comprobar la correspondencia con npm, compilar los ejemplos y probarlos en 
 La [skill Neural Charts Web 0.2.2](skills/neural-charts-web/SKILL.md) incluye ejemplos comprobados para Charts Web 1.5.3, Charts Angular 1.2.0, Charts React 1.1.0 y Charts Vue 1.1.0. Selecciona `charts-web`, `charts-angular`, `charts-react` o `charts-vue` en el MCP según el paquete que use tu aplicación.
 
 ```sh
-npx --yes skills add https://github.com/PedroMorenoTrujillo/neural-ai --skill neural-charts-web --agent codex claude-code --copy --yes
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-charts-web --agent codex claude-code --copy --yes
 ```
 
 ## Neural Charts Native
@@ -76,7 +103,7 @@ npx --yes skills add https://github.com/PedroMorenoTrujillo/neural-ai --skill ne
 La [skill neural-charts-native](skills/neural-charts-native/SKILL.md) cubre datos y opciones tipados, personalización, mapas de calor, paneles coordinados, navegación por niveles y accesibilidad. Sus siete ejemplos se comprueban con plantillas Angular estrictas. [Documentación y demos](https://charts-native.neuralui.org/)
 
 ```sh
-npx --yes skills add https://github.com/PedroMorenoTrujillo/neural-ai --skill neural-charts-native --agent codex claude-code --copy --yes
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-charts-native --agent codex claude-code --copy --yes
 ```
 
 También puedes descargar la skill desde [GitHub Releases](https://github.com/PedroMorenoTrujillo/neural-ai/releases) y copiar su carpeta completa a `.agents/skills` o `.claude/skills`. En el MCP selecciona `library: "charts-native"`.
@@ -96,7 +123,7 @@ La skill [neural-native](skills/neural-native/SKILL.md) tiene su propia versión
 Para instalar Native desde la rama predeterminada, ejecuta desde tu aplicación:
 
 ```sh
-npx --yes skills add https://github.com/PedroMorenoTrujillo/neural-ai --skill neural-native --agent codex claude-code --copy --yes
+npx skills add PedroMorenoTrujillo/neural-ai --skill neural-native --agent codex claude-code --copy --yes
 ```
 
 También puedes descargar el archivo de la release o copiar **toda** la carpeta `skills/neural-native` a `.agents/skills/neural-native` (Codex) o `.claude/skills/neural-native` (Claude Code), sin sobrescribir una copia existente. Invócala con `$neural-native` o `/neural-native` según el cliente. El paquete es autocontenido; el MCP es opcional.
@@ -137,7 +164,7 @@ test ! -e .claude/skills/neural-ui && cp -R neural-ai-skills/skills/neural-ui .c
 
 Para instalación personal usa `~/.claude/skills/neural-ui`. Abre una sesión y ejecuta `/neural-ui` con la tarea, o pide una implementación de Neural UI v2 para activar la selección por descripción.
 
-Otros agentes que implementen Agent Skills pueden cargar la misma carpeta desde su ubicación de skills. El formato portable está validado; cada agente conserva sus propias reglas de descubrimiento. No se han ejecutado aún evaluaciones de generación en sesiones independientes de Codex ni Claude Code. El [protocolo de evaluación](tests/agent-scenarios.md) registra lo pendiente.
+Otros agentes que implementen Agent Skills pueden cargar la misma carpeta desde su ubicación de skills. El formato portable está validado; cada agente conserva sus propias reglas de descubrimiento. Se ha comprobado la selección de las siete skills con Codex. La generación completa de aplicaciones y las pruebas con Claude Code quedan pendientes. El [protocolo de evaluación](tests/agent-scenarios.md) registra lo pendiente.
 
 Ubicaciones y formato contrastados con [Codex](https://developers.openai.com/codex/skills/), [Claude Code](https://code.claude.com/docs/en/skills) y [Agent Skills](https://agentskills.io/specification) el 15 de octubre de 2026.
 

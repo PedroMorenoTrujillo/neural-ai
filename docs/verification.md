@@ -1,6 +1,10 @@
 # Verificación de Neural AI
 
-## Candidato MCP 0.11.0 y siete skills
+## MCP 0.11.0 y siete skills
+
+Tras la publicación, se descargó el tarball de npm y se comparó byte a byte con el candidato. Coincidieron el SHA-256 de la [release](https://github.com/PedroMorenoTrujillo/neural-ai/releases/tag/mcp-v0.11.0) y la integridad SHA-512 del registro. La instalación limpia desde npm permitió consultar 347 puntos de entrada y cotejar 596 documentos y 42 ejemplos por stdio. También se descargaron los siete archivos de skills y se comprobó su contenido frente a una instalación nueva del repositorio público con el CLI de skills.
+
+### Comparación previa a la publicación
 
 La referencia de partida fue el servidor 0.10.0 instalado desde npm. El candidato se empaquetó en local y se instaló en otro directorio con caché vacía y peers estrictos. Consulta [el inventario comprobado](../evidence/mcp/package-verification.json) y [la auditoría de dependencias](../evidence/mcp/security-audit.json).
 

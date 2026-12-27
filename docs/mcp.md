@@ -1,12 +1,27 @@
 # MCP local de Neural AI
 
-## Candidato 0.11.0
+## Versión publicada 0.11.0
 
-El comando `npx --yes neural-ui-mcp` instala la versión publicada en npm. Para probar esta rama antes de publicarla, sigue las instrucciones del tarball local en la guía del paquete. Los catálogos corresponden a Neural UI Core 2.6.0, Neural UI React 1.1.0, Neural UI Vue 1.1.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.3, Charts Angular 1.2.0, Charts React y Vue 1.1.0, Maps Core 1.0.1, Web/Angular 1.0.3 y React/Vue 1.0.2. Selecciona `maps-react` o `maps-vue` para los adaptadores de mapas; sus ejemplos son `map-react` y `map-vue`, con validación estática de props, callbacks e imports del motor. El transporte sigue siendo stdio local y no ejecuta código de las peticiones. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
+El comando `npx --yes neural-ui-mcp` instala la versión publicada en npm. La [release verificada](https://github.com/PedroMorenoTrujillo/neural-ai/releases/tag/mcp-v0.11.0) conserva el tarball y el manifiesto. Su SHA-256 es `3709dd418c7189e2c7a427f6e072fcd6e663242ba998981b57e17aac38f4dfae`. Los catálogos corresponden a Neural UI Core 2.6.0, Neural UI React 1.1.0, Neural UI Vue 1.1.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.3, Charts Angular 1.2.0, Charts React y Vue 1.1.0, Maps Core 1.0.1, Web/Angular 1.0.3 y React/Vue 1.0.2. Selecciona `maps-react` o `maps-vue` para los adaptadores de mapas; sus ejemplos son `map-react` y `map-vue`, con validación estática de props, callbacks e imports del motor. El transporte sigue siendo stdio local y no ejecuta código de las peticiones. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
 
 En Vue, usa `library: "vue"` para los componentes de `@neural-ui/vue` y `library: "charts-vue"` para el adaptador de gráficas. Consulta `get_example` con `id: "forms"`, envía el contenido a `validate_usage` como `Form.vue` y compílalo con `vue-tsc`. El análisis estático comprueba las importaciones, las propiedades obligatorias y la correspondencia entre los modelos y los eventos declarados. Los enlaces dinámicos requieren una comprobación en la aplicación.
 
 En Web, `get_api` devuelve todas las sobrecargas de `emptyDateValue` en la misma declaración. Consulta `@neural-ui/core/date-input` con ese símbolo para elegir el valor inicial de cada modo. Las firmas de selección y menús usan los nombres públicos de los tipos.
+
+## Contrato de las seis herramientas
+
+Todas admiten `library` (por defecto `web`) y `version` opcionales. La versión debe coincidir con el [catálogo del paquete](../packages/mcp/README.md#herramientas). Consulta `tools/list` para obtener los esquemas exactos y sus ejemplos. Lee solo una representación de la respuesta, el objeto `structuredContent` o el texto JSON equivalente.
+
+| Herramienta | Parámetros y comportamiento |
+| --- | --- |
+| `list_components` | `query` opcional de hasta 200 caracteres y `kind` entre `all`, `component` y `directive`. El valor inicial de `offset` es 0 y el de `limit` es 25. Suma el número de elementos recibidos a `offset` hasta alcanzar `total`. |
+| `get_api` | Usa el import público exacto en `entrypoint` y, opcionalmente, el nombre exacto en `symbol`, ambos de hasta 160 caracteres. Sin símbolo ni paginación devuelve todos los exports. Para paginar, solicita `limit` y usa `nextOffset` como `offset` hasta que sea `null`. Con solo `offset` devuelve páginas de 25. Un símbolo exacto devuelve su contrato completo. |
+| `search_documentation` | `query` de 1 a 200 caracteres y `limit` de 1 a 10, por defecto 5. Abre el URI resultante con `resources/read`. |
+| `get_example` | Usa el `id` del ejemplo del catálogo elegido. Por ejemplo, `{"library":"vue","id":"forms"}` para Vue UI o `{"library":"maps-vue","id":"map-vue"}` para Maps. |
+| `validate_usage` | Envía `source` y un nombre base `filename` con extensión .ts, .tsx o .vue. El nombre predeterminado es `example.ts`. Los diagnósticos son completos por defecto. Si superan 256 KiB, divide el código o activa `compact: true`. |
+| `validate_usage_batch` | Envía `files` con 1 a 16 objetos que incluyan `filename` y `source` para una sola biblioteca y versión. Hasta 256 KiB de código en total. Devuelve resultados resumidos en orden. |
+
+Ambas herramientas de paginación admiten `offset` entre 0 y 10 000 y `limit` entre 1 y 50. Cada fuente está limitada a 64 KiB UTF-8. Los resúmenes conservan los recuentos y hasta cinco errores y cinco avisos por archivo, de hasta 240 caracteres cada uno. Comprueba `templatesChecked` cuando corresponda. `compilationChecked: false` indica que debes ejecutar el compilador y las pruebas del proyecto. Envía únicamente ejemplos sin secretos.
 
 ## Historial de versiones
 
@@ -51,11 +66,11 @@ tests/mcp/                 # unidades, seguridad y cliente real stdio
 evidence/mcp/              # resultados y preparación de distribución
 ```
 
-El extractor existente `scripts/api.mjs` añade el tipo Angular de cada símbolo a `evidence/api.json`. El build exige que ese snapshot coincida con el paquete 2.0.1 instalado. Usa el mismo catálogo de entrypoints admitidos por Neural; los internos siguen excluidos. No carga el runtime de Neural ni requiere que el consumidor tenga Angular instalado para consultar documentación.
+El extractor existente `scripts/api.mjs` añade el tipo Angular de cada símbolo a `evidence/api.json`. El build exige que ese snapshot coincida con el paquete Core 2.6.0 instalado. Usa el mismo catálogo de entrypoints admitidos por Neural; los internos siguen excluidos. No carga el runtime de Neural ni requiere que el consumidor tenga Angular instalado para consultar documentación.
 
-El catálogo empaquetado copia automáticamente las 107 referencias y cinco ejemplos de la Skill. El validador se mantiene únicamente en `shared/usage-validator.mjs`; el build lo copia sin alterar a la distribución y las pruebas verifican igualdad. El catálogo generado y los archivos compilados no se mantienen en Git. Los tipos públicos, su hash y las declaraciones se conservan en las respuestas. No se usa el README como sustituto de los contratos públicos.
+El catálogo empaquetado copia automáticamente 596 documentos y 42 ejemplos de los 14 catálogos. El validador se mantiene únicamente en `shared/usage-validator.mjs`; el build lo copia sin alterar a la distribución y las pruebas verifican igualdad. El catálogo generado y los archivos compilados no se mantienen en Git. Los tipos públicos, su hash y las declaraciones se conservan en las respuestas. No se usa el README como sustituto de los contratos públicos.
 
-No se ha cambiado ningún archivo bajo `skills/` respecto a `v0.1.0`, ni la etiqueta o release de la Skill. MCP y Skill tienen ciclos de publicación independientes.
+Cada skill y el MCP tienen versiones y etiquetas independientes.
 
 ## Protocolo y dependencias
 
@@ -74,21 +89,20 @@ npm run verify
 npm run test:clean-install
 npm run check:links
 npm run check:sources
-npm run test:mcp:registry
-git diff v0.1.0 --exit-code -- skills/neural-ui
+npm run test:mcp:registry:current
 ```
 
 La suite MCP comprueba:
 
 - Igualdad con fuentes canónicas, descubrimiento por declaraciones y búsqueda determinista con fragmentos acotados.
 - Sintaxis, exports inexistentes, entrypoints privados, Neural Native, bindings, alias de imports, inputs requeridos, directivas y propiedad de Signal Forms; también bindings DOM válidos para evitar falsos positivos.
-- Un **cliente real del SDK oficial** lanza un proceso independiente por stdio, negocia explícitamente **2026-07-28**, lista y ejecuta las cinco herramientas y lee recursos. Un segundo cliente JSON-RPC verifica compatibilidad **2025-11-25**.
+- Un **cliente real del SDK oficial** lanza un proceso independiente por stdio, negocia explícitamente **2026-07-28**, lista y ejecuta las seis herramientas y lee recursos. Un segundo cliente JSON-RPC verifica compatibilidad **2025-11-25**.
 - stdout inicialmente vacío y después exclusivamente JSON-RPC; no ejecución del código recibido, límites UTF-8, versión incorrecta, argumentos extra, rutas y URI no admitidos. Errores recuperables y cierre por EOF/SIGTERM.
 - `npm pack`, inspección de archivos, instalación en un directorio temporal externo al repositorio y arranque desde el binario instalado. Ejecuta herramientas y recursos con red bloqueada por instrumentación de Node. El paquete falla de forma cerrada si se corrompe su catálogo.
 
 El tarball y SHA-256 quedan en `dist/mcp/`. Los detalles del artefacto probado están en [package-verification.json](../evidence/mcp/package-verification.json). La instalación de dependencias requiere red; la ejecución del MCP no la requiere.
 
-Resultado local y [CI aprobada](https://github.com/PedroMorenoTrujillo/neural-ai/actions/runs/38813067488): **11 pruebas MCP, 11 pruebas originales, ocho escenarios Chromium y dos del consumidor limpio aprobados**; build Angular/SSR y procedencia aprobados. La [auditoría de dependencias](../evidence/mcp/security-audit.json) registra cero vulnerabilidades conocidas al comprobarla. [Evidencia remota y hashes](../evidence/mcp/ci.json). El tarball verificado en Linux está en la sección Artifacts de esa ejecución, se conserva siete días e incluye SHA256SUMS; GitHub requiere iniciar sesión para descargarlo. Su contenido tar descomprimido es idéntico al local; la compresión gzip produce un hash de archivo diferente según el runtime.
+Resultado histórico de 0.1.0 y [CI original](https://github.com/PedroMorenoTrujillo/neural-ai/actions/runs/38813067488): **11 pruebas MCP, 11 pruebas originales, ocho escenarios Chromium y dos del consumidor limpio aprobados**; build Angular/SSR y procedencia aprobados. La [auditoría de dependencias](../evidence/mcp/security-audit.json) registra cero vulnerabilidades conocidas al comprobarla. [Evidencia remota y hashes](../evidence/mcp/ci.json). El tarball verificado en Linux está en la sección Artifacts de esa ejecución, se conserva siete días e incluye SHA256SUMS; GitHub requiere iniciar sesión para descargarlo. Su contenido tar descomprimido es idéntico al local; la compresión gzip produce un hash de archivo diferente según el runtime.
 
 La suite Angular original vuelve a compilar los cinco ejemplos con comprobación estricta de templates y SSR y ejecuta ocho escenarios Chromium: Signal Forms, Select, tabla, navegación, overlay/foco, tokens/tema, SSR/hidratación y viewport estrecho. El consumidor Angular independiente instalado desde GitHub tiene dos pruebas adicionales. Estos escenarios verifican los ejemplos que entrega el MCP; no significan que `validate_usage` compile el código del usuario.
 
@@ -100,17 +114,11 @@ Las pruebas son controles concretos, no una auditoría externa ni una garantía 
 
 `validate_usage` es análisis estático parcial de texto: no resuelve expresiones, tipos, scopes/NgModules, herencia o templates externos/computados. No sustituye el compilador ni las pruebas. La detección de eventos DOM usa una lista limitada; directivas personalizadas pueden necesitar revisión. No se afirma compatibilidad validada de todos los componentes o de otras versiones de Neural.
 
-Las pruebas de protocolo con el SDK están ejecutadas. **No se han ejecutado sesiones de agentes Codex o Claude Code conectados al MCP**; sus instrucciones de configuración están contrastadas con sus documentos oficiales. Las evaluaciones con esos hosts quedan pendientes y no se declaran superadas.
+Se comprobó la instalación limpia de 0.11.0 desde npm, el cliente del SDK, Codex CLI y el arranque sin conexión después de la instalación. No se ejecutó Claude Code. Consulta la [guía de configuración](../packages/mcp/README.md#conectar-codex-y-claude-code) y las [pruebas de compatibilidad](verification.md).
 
-## CI y publicación posterior
+## CI y publicación
 
-GitHub Actions mantiene un único job Linux estándar, permisos de lectura, sin cron y timeout de 20 minutos. Instala ambos lockfiles, verifica Skill, MCP, tarball, seguridad, consumidor Angular, enlaces y procedencia. Guarda el tarball verificado como artefacto durante siete días. No publica nada ni usa credenciales npm. No configura runners de pago ni infraestructura.
-
-La publicación 0.1.0 se realizó desde el tarball verificado, sin recompilarlo. npm aplicó su procesamiento previo antes de hacerlo instalable; se comprobó después la integridad SHA-256/SHA-512 y una instalación sin autenticación. `npm run test:mcp:registry` repite esa comprobación contra la versión publicada, incluido npx desde un directorio y caché nuevos. La CI también ejecuta esta prueba pública, sin tokens. Los informes anteriores con `publishedToNpm: false` describen el estado antes de esta publicación; `publication.json` registra el resultado posterior. El README incluido en el tarball conserva la descripción del momento de preparación; las instrucciones vigentes están en este repositorio.
-
-Para publicaciones posteriores: incrementar la versión, repetir la suite, autenticar la cuenta npm con permiso de publicación, revisar el tarball identificado por SHA-256 y obtener autorización expresa para publicarlo. La cuenta/2FA y políticas del registro pueden exigir intervención humana. No se debe sustituir el tarball validado por un build sin verificar ni intentar sobrescribir 0.1.0. No hay obligación de contratar ningún plan.
-
-Quedan pendientes las sesiones de integración con los hosts. La Skill 0.1.0 continúa instalándose desde su etiqueta original.
+El [flujo de publicación](automatic-releases.md) verifica las PR y vuelve a comprobar el árbol integrado. La ejecución autorizada de `verify.yml` en `main` conserva las releases existentes y crea las etiquetas nuevas. Para el MCP, `publish-mcp.yml` verifica el artefacto, publica mediante npm Trusted Publishing con OIDC y comprueba la instalación pública. El registro de servidores MCP es un trámite independiente.
 
 ## Ampliación Native 0.2.0
 
