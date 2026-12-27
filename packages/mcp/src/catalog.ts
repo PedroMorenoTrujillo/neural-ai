@@ -133,6 +133,6 @@ export function search(catalog: Catalog, query: string, limit = 5) {
     if (!score) return [];
     if (title === phrase || title.startsWith(phrase + ' ')) score += 12;
     const start = Math.max(0, (exact >= 0 ? exact : first) - 120);
-    return [{ id, source, heading, score, uri: scheme + '://docs/' + id, excerpt: text.slice(start, start + 900) }];
+    return [{ id, source, heading, score, uri: scheme + '://docs/' + id, excerpt: text.slice(start, start + 1800) }];
   }).sort((a, b) => b.score - a.score || a.id.localeCompare(b.id)).slice(0, limit);
 }

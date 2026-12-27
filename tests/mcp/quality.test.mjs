@@ -31,7 +31,7 @@ session('stdio publishes meaningful guidance and examples down to batch fields',
       .map(([key, prop]) => [key, prop.examples[0]]));
     const response = await request(tool.name, args);
     assert.ok(!response.isError, JSON.stringify(response.content));
-    assert.equal(response.structuredContent.package, '@neural-ui/core');
+    assert.deepEqual(Object.keys(response.structuredContent).sort(), ['data', 'version']);
     assert.deepEqual(JSON.parse(response.content[0].text), response.structuredContent);
   }
 });
@@ -75,7 +75,7 @@ test('search rejects invented paths, ranks exact names and ignores absent select
   assert.deepEqual(search(web, '@neural-ui/core/CompletelyImaginary'), []);
   const hits = search(web, '@neural-ui/core/button');
   assert.equal(hits[0].id, 'references/api/button');
-  assert.ok(hits.every(x => x.excerpt.includes('@neural-ui/core/button') && x.excerpt.length <= 900));
+  assert.ok(hits.every(x => x.excerpt.includes('@neural-ui/core/button') && x.excerpt.length <= 1800));
   assert.equal(components(loadCatalog('react'), ' button ')[0].name, 'Button');
   assert.deepEqual(components(loadCatalog('vue'), 'undefined'), []);
 });
@@ -114,7 +114,7 @@ session('single and batch diagnostics are bounded with original counts', async (
   for (const batch of [false, true]) {
     const response = batch
       ? await request('validate_usage_batch', { files: [{ filename: 'a.ts', source }] })
-      : await request('validate_usage', { source });
+      : await request('validate_usage', { source, compact: true });
     const { data } = response.structuredContent;
     assert.equal(data.compilationChecked, false);
     const report = batch ? data.files[0] : data;

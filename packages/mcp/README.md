@@ -80,10 +80,12 @@ Sintaxis contrastada con [Codex MCP](https://developers.openai.com/codex/mcp/) y
 | `get_api` | `entrypoint`, `symbol?`, `offset?`, `limit?` | Exports o contrato completo, hash y ubicación de tipos |
 | `search_documentation` | `query`, `limit?` | Búsqueda local, hasta 10 fragmentos y URI de la referencia completa |
 | `get_example` | `id` del ejemplo en el catálogo seleccionado | Fuente del ejemplo validado |
-| `validate_usage` | `source`, `filename?` | Errores y advertencias estáticas; `compilationChecked: false` |
+| `validate_usage` | `source`, `filename?`, `compact?` | Errores y advertencias estáticas; `compilationChecked: false` |
 | `validate_usage_batch` | `files: [{ filename, source }]` | Resumen y diagnósticos acotados por archivo, en orden de entrada |
 
-`get_api` sin símbolo devuelve 25 exportaciones por página de forma predeterminada. Usa `limit` de 1 a 50 y pasa `nextOffset` como `offset` hasta que sea `null`. Con un símbolo exacto devuelve el contrato completo. Los resultados incluyen `package`, `version` y `data` en `structuredContent` y en el texto JSON. Consume una sola representación.
+Sin `symbol`, `get_api` conserva el listado completo de 0.10.0 si omites `limit` y `offset`. Para ahorrar contexto, pide `limit: 25` y pasa `nextOffset` como `offset` hasta recibir `null`. Se admiten de 1 a 50 elementos por página. Enviar solo `offset` activa páginas de 25. Una consulta por símbolo exacto conserva el contrato completo. Los resultados mantienen `version` y `data` en `structuredContent` y en el texto JSON. Consume una sola representación.
+
+Cada catálogo representa una versión concreta. Si el cliente fija otra versión, recibe un error explícito. Verifica el paquete instalado antes de actualizar el selector de versión.
 
 En cada llamada, `version` es opcional y debe coincidir con el catálogo seleccionado. `web` sigue siendo el catálogo predeterminado.
 
@@ -166,7 +168,7 @@ Usa `validate_usage_batch` para comprobar entre 1 y 16 fuentes de una misma bibl
 {"library":"web","version":"2.6.0","files":[{"filename":"save.ts","source":"import { NeuButtonComponent } from '@neural-ui/core/button';"},{"filename":"other.ts","source":"import { NeuGone } from '@neural-ui/core/button';"}]}
 ```
 
-El resultado incluye los totales y el estado de cada archivo (`valid`, `invalid` o `not-analyzed`). Se devuelven hasta cinco errores y cinco avisos por archivo, acotados a 240 caracteres cada uno, junto al recuento completo. El mismo límite se aplica a `validate_usage`. Revisa `errorCount`, `warningCount` y `templatesChecked`. Cero plantillas inspeccionadas no demuestra que la vista sea correcta. No envíes secretos ni código sensible. Como en la validación individual, esto no comprueba la compilación ni sustituye las pruebas.
+El lote conserva los totales y el estado de cada archivo (`valid`, `invalid` o `not-analyzed`). Devuelve hasta cinco errores y cinco avisos por archivo, con un máximo de 240 caracteres cada uno. En `validate_usage` activa ese resumen con `compact: true` para obtener `errorCount` y `warningCount`. Sin esa opción recibes todos los diagnósticos. Si los mensajes serializados superan 256 KiB se devuelve un error explícito. Divide la entrada o pide el resumen. Revisa `templatesChecked` y compila en la aplicación. No envíes secretos.
 
 ## Neural Charts Native
 
@@ -201,7 +203,7 @@ Los tres ejemplos también se distribuyen con la skill Neural Charts Web en [Git
 
 Neural UI MCP provides local, read-only API references, documentation search, examples and static validation for Angular, React, Vue, Neural Native, Neural Charts Web, Charts Native and Neural Maps. For Vue components choose `library: "vue"` at `1.1.0`. For the chart adapter choose `charts-vue`. The Vue catalogue indexes named exports from `@neural-ui/vue`. Use `get_example` with `forms` or `overlays`, then validate the SFC with `vue-tsc` in your application.
 
-For export lists, request the next page with the returned `nextOffset` until it is null. For an exact contract, supply a case-sensitive symbol. Validation returns at most five errors and five warnings per file with full counts. Keep secrets out of source text. Run the project compiler and tests separately.
+Calls without pagination still return all exports. For a smaller response pass `limit: 25` and follow `nextOffset` until null. An exact symbol returns its full contract. Single-source validation keeps full diagnostics by default and rejects reports over 256 KiB with a recovery message. Pass `compact: true` for the same bounded counts and message samples used in batch mode. Keep secrets out of source text. Run the project compiler and tests separately.
 
 For React UI components use `library: "react"` with `version: "1.1.0"`. Use `charts-react` for charts. For example, call `get_api` with the following arguments.
 

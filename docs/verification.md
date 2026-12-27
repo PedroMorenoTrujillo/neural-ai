@@ -4,19 +4,21 @@
 
 La referencia de partida fue el servidor 0.10.0 instalado desde npm. El candidato se empaquetó en local y se instaló en otro directorio con caché vacía y peers estrictos. Consulta [el inventario comprobado](../evidence/mcp/package-verification.json) y [la auditoría de dependencias](../evidence/mcp/security-audit.json).
 
-| Comprobación por stdio | npm 0.10.0 | Candidato |
-| --- | ---: | ---: |
-| Campos con descripción y ejemplo, incluidos los de cada archivo | 0/26 | 28/28 |
-| Tamaño de la lista de herramientas en bytes JSON | 8.735 | 12.594 |
-| Primera respuesta de exportaciones de Maps Web en bytes | 40.714 | 1.724 |
-| Primera respuesta de exportaciones de Vue UI en bytes | 30.930 | 1.265 |
-| Diagnóstico de 1.100 imports desconocidos en bytes | 61.736 | 479 |
+| Comprobación por stdio | npm 0.10.0 | 0.11.0 por defecto | 0.11.0 con opción explícita |
+| --- | ---: | ---: | ---: |
+| Campos con descripción y ejemplo | 0/26 | 29/29 | — |
+| Lista de herramientas en bytes JSON | 8.735 | 12.539 | — |
+| Exportaciones de Maps Web en bytes | 40.714 | 40.714 | 1.695 |
+| Exportaciones de Vue UI en bytes | 30.930 | 30.974 | 1.238 |
+| Diagnóstico de 1.100 imports desconocidos en bytes | 61.736 | 61.736 | 451 |
 
-Las medidas de respuesta cuentan el texto UTF-8 de la herramienta una vez. El servidor también entrega datos estructurados. La reducción de los listados se consigue mediante páginas de 25 entradas. Los consumidores que necesitan el listado completo deben seguir `nextOffset` hasta `null`. Cada símbolo solicitado por nombre conserva su contrato completo. El resultado de validación incluye el número de errores y avisos, incluso cuando muestra solo los primeros cinco de cada categoría.
+Cada medida cuenta una sola representación en UTF-8. Para la última columna se pidió la primera página con `limit: 25` o el resumen con `compact: true`. Las llamadas sin esos campos conservan el formato de 0.10.0. Los diagnósticos individuales que superan 256 KiB devuelven un error explícito con instrucciones para dividir la entrada o solicitar el resumen. El lote mantiene sus límites anteriores.
+
+Se ejecutaron los consumidores de referencia extraídos de 5d0dfae indicando la versión del catálogo correspondiente. Las seis herramientas conservaron las claves predeterminadas de los resultados. Los seis catálogos sin cambios admitieron su versión anterior. Los ocho actualizados rechazaron solicitudes fijadas a versiones antiguas. Para comprobar la paginación, [las pruebas de compatibilidad](../tests/mcp/compatibility.test.mjs) reconstruyen todas las exportaciones en orden y las comparan con cada una de las 347 entradas del paquete.
 
 La verificación del paquete compara todos los recursos con sus fuentes y comprueba que cada ejemplo se puede recuperar y analizar en su catálogo. Las compilaciones TypeScript, Angular y Vue y las pruebas de navegador se ejecutan aparte. Para reproducirlas usa `npm run verify`, `npm run verify:native`, `npm run verify:react`, `npm run verify:vue`, `npm run verify:charts-web`, `npm run verify:maps` y `npm run verify:mcp`. Antes de crear las etiquetas usa `npm run test:clean-install -- --local`.
 
-Con Codex CLI 0.180.0 se comprobó el descubrimiento de las siete skills, la enumeración de herramientas y recursos y la consulta de MapHandle y de un ejemplo de Maps React mediante app-server. Se usó un directorio de prueba independiente. Queda por evaluar la elección automática de skill y la generación de aplicaciones por modelos. No se realizaron pruebas en dispositivos físicos.
+Con Codex CLI 0.180.0 se comprobó el descubrimiento de las siete skills, la enumeración de herramientas y recursos y la consulta de MapHandle y de un ejemplo de Maps React mediante app-server. Se usó un directorio de prueba independiente. Se comprobó además [la elección por intención en Codex](../tests/agent-scenarios.md). Quedan pendientes las sesiones de Claude Code y la generación de aplicaciones completas. No se realizaron pruebas en dispositivos físicos.
 
 
 ## Neural Maps React y Vue · skill Maps 0.2.0 · MCP 0.10.0

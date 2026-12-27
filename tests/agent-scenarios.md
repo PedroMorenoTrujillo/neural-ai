@@ -1,4 +1,15 @@
-# Real agent evaluations — not yet executed
+# Skill selection and application checks
+
+## Intent probes in Codex
+
+[Inputs and observations](skill-intent.json) record eight short tasks in separate ephemeral Codex CLI sessions. Extract all seven skill archives to a disposable project's .agents/skills directory. Give the project the dependencies listed for the case. Send only the task and the common suffix with the dependency object substituted. Keep the expected skill, checks and observations out of the prompt. Use the existing ChatGPT session and read-only mode. Do not supply an API key.
+
+Check the SKILL.md paths and relevant references read by the client, then check the API in the answer against the installed package. A correct answer alone is insufficient to establish selection. The other six skills are negative controls in each positive case. Svelte uses no Neural skill. Token counts are per observed turn and include client context. Cached input is a subset of input.
+
+Direct paths were captured on the first run for Vue UI, React UI, Charts Native and Maps. For Angular UI, Native UI and Charts Web the first trace was inconclusive. The recorded positive examples for those three are repeat observations with more detailed tool evidence. An intermediate Native trace also lacked a path and one capture failed on a system directory. This small sample is not a first-pass success rate.
+
+## Full application generation protocol, pending
+
 
 These prompts are an evaluation protocol, not a claim that Codex or Claude Code passed. Run each in a clean Angular 22 application with the installed skill and the reviewed @neural-ui/core version in package.json. Use actual Codex and Claude Code sessions separately. Record the agent/version/date, exact prompt, discovered skill, references loaded, generated diff, strict build, browser result and failures. Do not enable paid API dependencies as a prerequisite for consumers.
 

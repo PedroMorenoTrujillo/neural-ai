@@ -66,7 +66,8 @@ try {
       library === 'react' || library === 'vue' ? 'neural-ui-' + library : 'neural-' + library;
     for (const [entrypoint, contract] of Object.entries(catalog.api.entrypoints)) {
       const info = await call(client, 'get_api', { ...scope, entrypoint });
-      assert.equal(info.total, contract.symbols.length);
+      assert.deepEqual(info.exports.map(item => item.name), contract.symbols.map(item => item.name));
+      assert.equal(info.nextOffset, undefined);
       assert.equal(info.sha256, contract.sha256);
       entrypoints++;
     }

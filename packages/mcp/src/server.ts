@@ -12,7 +12,7 @@ const scope = {
   version: versions.optional().meta({ description: 'Exact package version for this library. Omit to use its bundled version.', examples: [LIBRARY_VERSIONS.web] }),
 };
 const offsetField = z.number().int().min(0).max(10000).default(0).meta({ description: 'Zero-based index of the first match to return.', examples: [0] });
-const limitField = z.number().int().min(1).max(50).default(25).meta({ description: 'Maximum matches on this page. Continue at nextOffset when present.', examples: [10] });
+const limitField = z.number().int().min(1).max(50).default(25).meta({ description: 'Maximum matches to return. Continue at offset plus the number returned until total.', examples: [10] });
 function page<T>(items: T[], offset: number, limit: number) {
   return { total: items.length, offset, nextOffset: offset + limit < items.length ? offset + limit : null };
 }
@@ -34,9 +34,9 @@ function summarizeDiagnostics(messages: string[]) {
     message.length <= MAX_DIAGNOSTIC_LENGTH ? message : message.slice(0, MAX_DIAGNOSTIC_LENGTH - 1) + '…');
 }
 
-const outputSchema = z.object({ package: z.string(), version: versions, data: z.unknown() });
+const outputSchema = z.object({ version: versions, data: z.unknown() });
 function result(catalog: Catalog, data: unknown) {
-  const payload = { package: catalog.api.package, version: catalog.api.version, data };
+  const payload = { version: catalog.api.version, data };
   return { content: [{ type: 'text' as const, text: JSON.stringify(payload) }], structuredContent: payload };
 }
 function missing(message: string) {
@@ -71,13 +71,14 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
     outputSchema, annotations,
   }, async ({ library, version, query, kind, offset, limit }) => selected(library, version, catalog => {
     const items = components(catalog, query, kind);
-    return result(catalog, { ...page(items, offset, limit), items: items.slice(offset, offset + limit) });
+    return result(catalog, { total: items.length, offset, items: items.slice(offset, offset + limit) });
   }));
   server.registerTool('get_api', {
-    description: 'Read public exports or an exact symbol contract, including inherited Native inputs/outputs and typed template contexts. Entrypoints must belong to the selected library.',
+    description: 'Read an exact public contract or list exports. Prefer limit: 25 for discovery. Omit offset and limit to retrieve the full list.',
     inputSchema: z.object({ ...scope, entrypoint: z.string().trim().min(1).max(160).meta({ description: 'Exact public import path belonging to library.', examples: ['@neural-ui/core/button'] }),
       symbol: z.string().trim().min(1).max(160).optional().meta({ description: 'Exact case-sensitive exported name. Omit for a page of exports.', examples: ['NeuButtonComponent'] }),
-      offset: offsetField, limit: limitField }).strict(),
+      offset: z.number().int().min(0).max(10000).optional().meta({ description: 'Start a page at this zero-based index. Omit both paging fields for all exports.', examples: [0] }),
+      limit: z.number().int().min(1).max(50).optional().meta({ description: 'Page size. Offset alone requests 25. Continue with nextOffset until null. Ignored for exact symbols.', examples: [25] }) }).strict(),
     outputSchema, annotations,
   }, async ({ library, version, entrypoint, symbol, offset, limit }) => selected(library, version, catalog => {
     if (!Object.hasOwn(catalog.api.entrypoints, entrypoint)) {
@@ -86,7 +87,18 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
         (owner ? 'Select library ' + owner[0] + '.' : 'Available paths include ' + Object.keys(catalog.api.entrypoints).slice(0, 4).join(', ')));
     }
     const entry = catalog.api.entrypoints[entrypoint]!;
-    if (!symbol) return result(catalog, { entrypoint, types: entry.types, sha256: entry.sha256, ...page(entry.symbols, offset, limit), exports: entry.symbols.slice(offset, offset + limit).map(item => ({ name: item.name, kind: item.kind, selector: item.selector })) });
+    if (!symbol) {
+      // Older clients treat exports as the complete inventory. Page only on request.
+      const paged = offset !== undefined || limit !== undefined;
+      const start = offset ?? 0;
+      const size = limit ?? 25;
+      const symbols = paged ? entry.symbols.slice(start, start + size) : entry.symbols;
+      return result(catalog, {
+        entrypoint, types: entry.types, sha256: entry.sha256,
+        ...(paged ? page(entry.symbols, start, size) : {}),
+        exports: symbols.map(({ name, kind, selector }) => ({ name, kind, selector })),
+      });
+    }
     const contract = entry.symbols.find(item => item.name === symbol);
     return contract ? result(catalog, { entrypoint, types: entry.types, sha256: entry.sha256, contract }) : missing('Unknown public symbol at this entrypoint. ' +
       (entry.symbols.find(s => s.name.toLowerCase() === symbol.toLowerCase())?.name ?? 'Omit symbol to list exports.'));
@@ -107,13 +119,25 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
   }));
   server.registerTool('validate_usage', {
     description: 'Parse TypeScript, Vue SFC imports and named models, React JSX props and literal inline Angular templates against the selected public API. Detects unknown imports, inputs/outputs, missing required inputs and conflicting form owners. Native rejects Web Neural imports/DOM controls. Does not type-check, compile or execute code; run Angular and device checks separately.',
-    inputSchema: z.object({ ...scope, source: sourceSchema, filename: filenameSchema.default('example.ts').meta(fileLabel) }).strict(),
+    inputSchema: z.object({ ...scope, source: sourceSchema, filename: filenameSchema.default('example.ts').meta(fileLabel),
+      compact: z.boolean().optional().meta({ description: 'Prefer true for up to five errors and five warnings with counts. Omit for full diagnostics.', examples: [true] }) }).strict(),
     outputSchema, annotations,
-  }, async ({ library, version, source, filename }) => selected(library, version, catalog => {
+  }, async ({ library, version, source, filename, compact }) => selected(library, version, catalog => {
     if (Buffer.byteLength(source, 'utf8') > MAX_SOURCE_BYTES) return missing('Source exceeds the 64 KiB UTF-8 limit');
     try {
       const report = analyzeSource(source, catalog.api, filename, /^@neural-maps\/(angular|react|vue)$/.test(catalog.api.package) ? catalogs['maps-web'].api : undefined);
-      return result(catalog, { valid: report.errors.length === 0, scope: 'static-inline-source', compilationChecked: false, ...report,
+      const summary = { valid: report.errors.length === 0, scope: 'static-inline-source', compilationChecked: false };
+      if (!compact) {
+        // Do not silently truncate a legacy report. Count incrementally so repeated
+        // source fragments cannot force an oversized serialized response.
+        let bytes = 0;
+        for (const group of [report.errors, report.warnings]) for (const message of group) {
+          bytes += Buffer.byteLength(JSON.stringify(message), 'utf8') + 1;
+          if (bytes > 256 * 1024) return missing('Full diagnostics exceed 256 KiB. Retry with compact: true or split the source.');
+        }
+        return result(catalog, { ...summary, ...report });
+      }
+      return result(catalog, { ...summary, templatesChecked: report.templatesChecked,
         errorCount: report.errors.length, warningCount: report.warnings.length,
         errors: summarizeDiagnostics(report.errors), warnings: summarizeDiagnostics(report.warnings) });
     } catch {
