@@ -1,4 +1,4 @@
-# NeuCalendar · Vue UI 1.1.0
+# NeuCalendar · Vue UI 1.1.1
 
 `import { NeuCalendar } from "@neural-ui/vue"`
 

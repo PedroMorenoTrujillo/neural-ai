@@ -1,4 +1,4 @@
-# AvatarGroup · React 1.1.0
+# AvatarGroup · React 1.1.1
 
 `import { AvatarGroup } from "@neural-ui/react/avatar-group";`
 

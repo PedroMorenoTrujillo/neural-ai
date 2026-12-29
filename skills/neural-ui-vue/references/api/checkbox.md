@@ -1,4 +1,4 @@
-# NeuCheckbox · Vue UI 1.1.0
+# NeuCheckbox · Vue UI 1.1.1
 
 `import { NeuCheckbox } from "@neural-ui/vue"`
 

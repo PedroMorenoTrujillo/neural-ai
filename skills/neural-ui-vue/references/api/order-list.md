@@ -1,4 +1,4 @@
-# NeuOrderList · Vue UI 1.1.0
+# NeuOrderList · Vue UI 1.1.1
 
 `import { NeuOrderList } from "@neural-ui/vue"`
 

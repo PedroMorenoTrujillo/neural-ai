@@ -1,4 +1,4 @@
-# NeuChip · Vue UI 1.1.0
+# NeuChip · Vue UI 1.1.1
 
 `import { NeuChip } from "@neural-ui/vue"`
 

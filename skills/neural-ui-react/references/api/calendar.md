@@ -1,4 +1,4 @@
-# Calendar · React 1.1.0
+# Calendar · React 1.1.1
 
 `import { Calendar } from "@neural-ui/react/calendar";`
 

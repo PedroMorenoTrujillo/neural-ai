@@ -1,4 +1,4 @@
-# PickList · React 1.1.0
+# PickList · React 1.1.1
 
 `import { PickList } from "@neural-ui/react/pick-list";`
 

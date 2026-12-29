@@ -1,4 +1,4 @@
-# NeuEmptyState · Vue UI 1.1.0
+# NeuEmptyState · Vue UI 1.1.1
 
 `import { NeuEmptyState } from "@neural-ui/vue"`
 

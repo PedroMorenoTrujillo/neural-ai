@@ -4,14 +4,14 @@ description: Build or migrate Angular 22 screens using Neural UI v2 (@neural-ui/
 license: MIT
 metadata:
   author: PedroMorenoTrujillo
-  version: "0.1.17"
-  neural-ui-version: "2.6.0"
-  compatibility: Angular 22 and @neural-ui/core 2.6.0. Portable Agent Skills instructions for Codex, Claude Code and compatible agents. No MCP or paid AI service required by this skill.
+  version: "0.1.18"
+  neural-ui-version: "2.6.1"
+  compatibility: Angular 22 and @neural-ui/core 2.6.1. Portable Agent Skills instructions for Codex, Claude Code and compatible agents. No MCP or paid AI service required by this skill.
 ---
 
 # Neural UI v2
 
-Implement against the installed package's public contracts. This skill's verified baseline is **@neural-ui/core 2.6.0 with Angular 22**. Read package.json and the lockfile first. If versions differ, inspect the installed exports and declarations and report the gap; do not silently apply another version's API or change dependencies without task authorization.
+Implement against the installed package's public contracts. This skill's verified baseline is **@neural-ui/core 2.6.1 with Angular 22**. Read package.json and the lockfile first. If versions differ, inspect the installed exports and declarations and report the gap; do not silently apply another version's API or change dependencies without task authorization.
 
 ## Working rules
 

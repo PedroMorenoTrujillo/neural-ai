@@ -1,4 +1,4 @@
-# Dialog · React 1.1.0
+# Dialog · React 1.1.1
 
 `import { Dialog } from "@neural-ui/react/dialog";`
 

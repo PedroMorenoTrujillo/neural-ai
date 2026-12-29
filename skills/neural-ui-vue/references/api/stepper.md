@@ -1,4 +1,4 @@
-# NeuStepper · Vue UI 1.1.0
+# NeuStepper · Vue UI 1.1.1
 
 `import { NeuStepper } from "@neural-ui/vue"`
 

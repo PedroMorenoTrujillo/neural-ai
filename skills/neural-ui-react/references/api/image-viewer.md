@@ -1,4 +1,4 @@
-# ImageViewer · React 1.1.0
+# ImageViewer · React 1.1.1
 
 `import { ImageViewer } from "@neural-ui/react/image-viewer";`
 

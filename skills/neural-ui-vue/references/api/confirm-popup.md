@@ -1,4 +1,4 @@
-# NeuConfirmPopup · Vue UI 1.1.0
+# NeuConfirmPopup · Vue UI 1.1.1
 
 `import { NeuConfirmPopup } from "@neural-ui/vue"`
 

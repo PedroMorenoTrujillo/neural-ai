@@ -1,4 +1,4 @@
-# Tree · React 1.1.0
+# Tree · React 1.1.1
 
 `import { Tree } from "@neural-ui/react/tree";`
 

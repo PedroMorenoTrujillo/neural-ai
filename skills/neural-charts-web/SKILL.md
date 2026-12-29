@@ -4,8 +4,8 @@ description: Create or debug Neural Charts in a browser with @neural-charts/web,
 license: MIT
 metadata:
   author: PedroMorenoTrujillo
-  version: "0.2.2"
-  charts-web-version: "1.5.3"
+  version: "0.2.3"
+  charts-web-version: "1.5.4"
   charts-angular-version: "1.2.0"
   charts-react-version: "1.1.0"
   charts-vue-version: "1.1.0"
@@ -13,7 +13,7 @@ metadata:
 
 # Neural Charts for browsers
 
-Read the application's package manifest and lockfile. Select the adapter for the application and confirm its public contract before generating code. This skill is verified against Charts Web 1.5.3, Charts Angular 1.2.0, Charts React 1.1.0 and Charts Vue 1.1.0.
+Read the application's package manifest and lockfile. Select the adapter for the application and confirm its public contract before generating code. This skill is verified against Charts Web 1.5.4, Charts Angular 1.2.0, Charts React 1.1.0 and Charts Vue 1.1.0.
 
 | Application | Reference | Complete example | MCP library |
 | --- | --- | --- | --- |

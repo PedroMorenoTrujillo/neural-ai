@@ -1,4 +1,4 @@
-# DashboardGrid · React 1.1.0
+# DashboardGrid · React 1.1.1
 
 `import { DashboardGrid } from "@neural-ui/react/dashboard-grid";`
 

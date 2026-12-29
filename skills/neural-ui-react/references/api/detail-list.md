@@ -1,4 +1,4 @@
-# DetailList · React 1.1.0
+# DetailList · React 1.1.1
 
 `import { DetailList } from "@neural-ui/react/detail-list";`
 

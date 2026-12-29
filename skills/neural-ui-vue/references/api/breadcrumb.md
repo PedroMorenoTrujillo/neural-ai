@@ -1,4 +1,4 @@
-# NeuBreadcrumb · Vue UI 1.1.0
+# NeuBreadcrumb · Vue UI 1.1.1
 
 `import { NeuBreadcrumb } from "@neural-ui/vue"`
 

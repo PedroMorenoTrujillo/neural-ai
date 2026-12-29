@@ -1,4 +1,4 @@
-# SavedViews · React 1.1.0
+# SavedViews · React 1.1.1
 
 `import { SavedViews } from "@neural-ui/react/saved-views";`
 

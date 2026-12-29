@@ -1,4 +1,4 @@
-# NeuCompare · Vue UI 1.1.0
+# NeuCompare · Vue UI 1.1.1
 
 `import { NeuCompare } from "@neural-ui/vue"`
 

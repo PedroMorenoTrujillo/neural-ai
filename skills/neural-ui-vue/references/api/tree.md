@@ -1,4 +1,4 @@
-# NeuTree · Vue UI 1.1.0
+# NeuTree · Vue UI 1.1.1
 
 `import { NeuTree } from "@neural-ui/vue"`
 

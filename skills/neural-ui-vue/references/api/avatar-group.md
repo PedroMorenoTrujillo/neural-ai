@@ -1,4 +1,4 @@
-# NeuAvatarGroup · Vue UI 1.1.0
+# NeuAvatarGroup · Vue UI 1.1.1
 
 `import { NeuAvatarGroup } from "@neural-ui/vue"`
 

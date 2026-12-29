@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, lstatSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { WEB_SKILL_VERSION, VUE_SKILL_VERSION, REACT_SKILL_VERSION, NATIVE_SKILL_VERSION, CHARTS_SKILL_VERSION, CHARTS_WEB_SKILL_VERSION, MAPS_SKILL_VERSION, MCP_VERSION } from './release-state.mjs';
+import { REACT_NATIVE_SKILL_VERSION, WEB_SKILL_VERSION, VUE_SKILL_VERSION, REACT_SKILL_VERSION, NATIVE_SKILL_VERSION, CHARTS_SKILL_VERSION, CHARTS_WEB_SKILL_VERSION, MAPS_SKILL_VERSION, MCP_VERSION } from './release-state.mjs';
 import { OWNER, REPOSITORY } from './release-authorization.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -43,6 +43,7 @@ for (const [skill, version, name, output] of [
   ['neural-maps', MAPS_SKILL_VERSION, `neural-maps-v${MAPS_SKILL_VERSION}`, 'dist/maps-skill'],
   ['neural-ui-vue', VUE_SKILL_VERSION, 'neural-ui-vue-v'+VUE_SKILL_VERSION, 'dist/vue-skill'],
   ['neural-ui-react', REACT_SKILL_VERSION, `neural-ui-react-v${REACT_SKILL_VERSION}`, 'dist/react-skill'],
+  ['neural-react-native', REACT_NATIVE_SKILL_VERSION, 'neural-react-native-v'+REACT_NATIVE_SKILL_VERSION, 'dist/react-native-skill'],
   ['neural-native', NATIVE_SKILL_VERSION, `neural-native-v${NATIVE_SKILL_VERSION}`, 'dist/native-skill'],
   ['neural-charts-native', CHARTS_SKILL_VERSION, `neural-charts-native-v${CHARTS_SKILL_VERSION}`, 'dist/charts-native-skill'],
   ['neural-charts-web', CHARTS_WEB_SKILL_VERSION, `neural-charts-web-v${CHARTS_WEB_SKILL_VERSION}`, 'dist/charts-web-skill'],

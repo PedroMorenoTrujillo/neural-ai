@@ -1,4 +1,4 @@
-# NeuSpeedDial · Vue UI 1.1.0
+# NeuSpeedDial · Vue UI 1.1.1
 
 `import { NeuSpeedDial } from "@neural-ui/vue"`
 

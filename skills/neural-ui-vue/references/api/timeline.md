@@ -1,4 +1,4 @@
-# NeuTimeline · Vue UI 1.1.0
+# NeuTimeline · Vue UI 1.1.1
 
 `import { NeuTimeline } from "@neural-ui/vue"`
 

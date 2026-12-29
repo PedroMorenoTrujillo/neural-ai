@@ -1,4 +1,4 @@
-# SplitButton · React 1.1.0
+# SplitButton · React 1.1.1
 
 `import { SplitButton } from "@neural-ui/react/split-button";`
 

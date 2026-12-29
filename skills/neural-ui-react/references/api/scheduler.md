@@ -1,4 +1,4 @@
-# Scheduler · React 1.1.0
+# Scheduler · React 1.1.1
 
 `import { Scheduler } from "@neural-ui/react/scheduler";`
 

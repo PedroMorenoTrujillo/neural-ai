@@ -8,7 +8,7 @@ export const VERSION = MCP_VERSION;
 const versions = z.enum([...new Set(Object.values(LIBRARY_VERSIONS))]);
 const libraries = z.enum(Object.keys(LIBRARY_VERSIONS) as Library[]);
 const scope = {
-  library: libraries.default('web').meta({ description: 'Choose the product and framework. web = Angular UI, react/vue = UI, native = Native UI. Prefix Charts or Maps adapters with charts- or maps-.', examples: ['web', 'maps-react'] }),
+  library: libraries.default('web').meta({ description: 'Choose the product and framework. web = Angular UI, react/vue = web UI, native = Angular Native, react-native = React Native / Expo TSX. Prefix Charts or Maps adapters with charts- or maps-.', examples: ['web', 'maps-react'] }),
   version: versions.optional().meta({ description: 'Exact package version for this library. Omit to use its bundled version.', examples: [LIBRARY_VERSIONS.web] }),
 };
 const offsetField = z.number().int().min(0).max(10000).default(0).meta({ description: 'Zero-based index of the first match to return.', examples: [0] });
@@ -45,7 +45,7 @@ function missing(message: string) {
 
 export function createServer(web: Catalog = loadCatalog(), native: Catalog = loadCatalog('native'), chartsNative: Catalog = loadCatalog('charts-native')): McpServer {
   const catalogs = {
-    web, react: loadCatalog('react'), vue: loadCatalog('vue'), native, 'charts-native': chartsNative,
+    web, react: loadCatalog('react'), vue: loadCatalog('vue'), 'react-native': loadCatalog('react-native'), native, 'charts-native': chartsNative,
     'maps-web': loadCatalog('maps-web'),
     'maps-angular': loadCatalog('maps-angular'),
     'maps-react': loadCatalog('maps-react'),
@@ -100,8 +100,10 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
       });
     }
     const contract = entry.symbols.find(item => item.name === symbol);
-    return contract ? result(catalog, { entrypoint, types: entry.types, sha256: entry.sha256, contract }) : missing('Unknown public symbol at this entrypoint. ' +
-      (entry.symbols.find(s => s.name.toLowerCase() === symbol.toLowerCase())?.name ?? 'Omit symbol to list exports.'));
+    return contract ? result(catalog, { entrypoint, types: entry.types, sha256: entry.sha256, contract,
+      ...(library === 'react-native' && symbol === 'NeuTokens' ? { tokens: catalog.api.tokens } : {}) }) : missing('Unknown public symbol at this entrypoint. ' +
+      (entry.symbols.find(s => s.name.toLowerCase() === symbol.toLowerCase())?.name ??
+        (library === 'react-native' ? entry.symbols.find(s => s.kind === 'component' && s.name.slice(3).toLowerCase() === symbol.replace(/Component$/, '').replace(/^Neu/, '').toLowerCase())?.name : undefined) ?? 'Omit symbol to list exports.'));
   }));
   server.registerTool('search_documentation', {
     description: 'Search bundled references for the selected library, returning bounded excerpts and resource URIs. No network requests or user-supplied paths.',
@@ -109,16 +111,18 @@ export function createServer(web: Catalog = loadCatalog(), native: Catalog = loa
       limit: z.number().int().min(1).max(10).default(5).meta({ description: 'Maximum number of ranked excerpts.', examples: [3] }) }).strict(),
     outputSchema, annotations,
   }, async ({ library, version, query, limit }) => selected(library, version, catalog => result(catalog, { results: search(catalog, query, limit) })));
+  const exampleIds = [...new Set(Object.values(catalogs).flatMap(c =>
+    c.examples.map(e => e.id.slice('examples/'.length))))];
   server.registerTool('get_example', {
-    description: 'Retrieve a complete example for the selected library, such as forms for vue or react, navigator for charts-native or line-vue for charts-vue. Use map-web, map-core, map-angular, map-react or map-vue for Maps. Example source is returned as data.',
-    inputSchema: z.object({ ...scope, id: z.enum(['forms', 'table', 'collections', 'navigation', 'overlays', 'theme', 'haptics', 'section-list', 'breadcrumb', 'pagination', 'detail-list', 'command-palette', 'scheduler', 'kanban', 'dashboard-grid', 'line', 'customization', 'heatmap', 'panels', 'drilldown', 'navigator', 'stellar', 'line-web', 'line-angular', 'line-react', 'line-vue', 'map-core', 'map-web', 'map-angular', 'map-react', 'map-vue']).meta({ description: 'Bundled example ID for the selected library. Use map-<adapter> for Maps and line-<adapter> for browser Charts.', examples: ['forms'] }) }).strict(),
+    description: 'Retrieve a complete example for the selected library, such as forms for react-native, vue or react, navigator for charts-native or line-vue for charts-vue. Use map-web, map-core, map-angular, map-react or map-vue for Maps. Example source is returned as data.',
+    inputSchema: z.object({ ...scope, id: z.enum(exampleIds).meta({ description: 'Bundled example ID for the selected library. Use a component slug such as number-input for react-native, map-<adapter> for Maps and line-<adapter> for browser Charts.', examples: ['forms'] }) }).strict(),
     outputSchema, annotations,
   }, async ({ library, version, id }) => selected(library, version, catalog => {
     const example = catalog.examples.find(item => item.id === `examples/${id}`);
     return example ? result(catalog, example) : missing('Example unavailable for this library. Choose ' + catalog.examples.map(item => item.id.slice('examples/'.length)).join(', '));
   }));
   server.registerTool('validate_usage', {
-    description: 'Parse TypeScript, Vue SFC imports and named models, React JSX props and literal inline Angular templates against the selected public API. Detects unknown imports, inputs/outputs, missing required inputs and conflicting form owners. Native rejects Web Neural imports/DOM controls. Does not type-check, compile or execute code; run Angular and device checks separately.',
+    description: 'Parse TypeScript, Vue SFC imports and named models, React JSX props and literal inline Angular templates against the selected public API. Detects unknown imports, inputs/outputs, missing required inputs and conflicting form owners. Angular Native and React Native use distinct imports and reject web controls. Does not type-check, compile or execute code; run Angular and device checks separately.',
     inputSchema: z.object({ ...scope, source: sourceSchema, filename: filenameSchema.default('example.ts').meta(fileLabel),
       compact: z.boolean().optional().meta({ description: 'Prefer true for up to five errors and five warnings with counts. Omit for full diagnostics.', examples: [true] }) }).strict(),
     outputSchema, annotations,

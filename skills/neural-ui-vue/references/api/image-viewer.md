@@ -1,4 +1,4 @@
-# vNeuImageViewer · Vue UI 1.1.0
+# vNeuImageViewer · Vue UI 1.1.1
 
 `import { vNeuImageViewer } from "@neural-ui/vue"`
 

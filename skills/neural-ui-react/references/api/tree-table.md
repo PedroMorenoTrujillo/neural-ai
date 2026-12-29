@@ -1,4 +1,4 @@
-# TreeTable · React 1.1.0
+# TreeTable · React 1.1.1
 
 `import { TreeTable } from "@neural-ui/react/tree-table";`
 

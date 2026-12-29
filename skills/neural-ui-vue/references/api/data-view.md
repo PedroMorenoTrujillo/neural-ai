@@ -1,4 +1,4 @@
-# NeuDataView · Vue UI 1.1.0
+# NeuDataView · Vue UI 1.1.1
 
 `import { NeuDataView } from "@neural-ui/vue"`
 

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pedromorenotrujillo/neural-ui-mcp",
   "title": "Neural UI MCP",
-  "description": "Angular, React, Vue UI, Native, Maps and Charts APIs, docs, examples and static validation.",
-  "version": "0.11.0",
+  "description": "Angular, React, Vue, Angular Native, React Native, Maps and Charts APIs, examples and checks.",
+  "version": "0.12.0",
   "repository": {
     "url": "https://github.com/PedroMorenoTrujillo/neural-ai",
     "source": "github",
@@ -14,7 +14,7 @@
     {
       "registryType": "npm",
       "identifier": "neural-ui-mcp",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "transport": {
         "type": "stdio"
       }

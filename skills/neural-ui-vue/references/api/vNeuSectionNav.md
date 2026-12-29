@@ -1,4 +1,4 @@
-# vNeuSectionNav · Vue UI 1.1.0
+# vNeuSectionNav · Vue UI 1.1.1
 
 `import { vNeuSectionNav } from "@neural-ui/vue"`
 

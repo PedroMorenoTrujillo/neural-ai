@@ -1,4 +1,4 @@
-# Timeline · React 1.1.0
+# Timeline · React 1.1.1
 
 `import { Timeline } from "@neural-ui/react/timeline";`
 

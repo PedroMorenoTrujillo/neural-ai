@@ -1,4 +1,4 @@
-# NeuWatermark · Vue UI 1.1.0
+# NeuWatermark · Vue UI 1.1.1
 
 `import { NeuWatermark } from "@neural-ui/vue"`
 

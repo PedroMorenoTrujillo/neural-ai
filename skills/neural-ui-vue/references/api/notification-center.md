@@ -1,4 +1,4 @@
-# NeuNotificationCenter · Vue UI 1.1.0
+# NeuNotificationCenter · Vue UI 1.1.1
 
 `import { NeuNotificationCenter } from "@neural-ui/vue"`
 

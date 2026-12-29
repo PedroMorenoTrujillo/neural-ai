@@ -1,4 +1,4 @@
-# NeuNumberInput · Vue UI 1.1.0
+# NeuNumberInput · Vue UI 1.1.1
 
 `import { NeuNumberInput } from "@neural-ui/vue"`
 

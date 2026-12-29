@@ -1,4 +1,4 @@
-# NeuCascadeSelect · Vue UI 1.1.0
+# NeuCascadeSelect · Vue UI 1.1.1
 
 `import { NeuCascadeSelect } from "@neural-ui/vue"`
 

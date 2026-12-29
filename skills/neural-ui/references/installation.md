@@ -1,6 +1,6 @@
 # Installation and configuration
 
-Baseline: @neural-ui/core **2.6.0**, Angular/CDK **22**. Inspect the application's existing versions before installing. Check the resolved peer ranges against the existing Angular major before accepting the lockfile.
+Baseline: @neural-ui/core **2.6.1**, Angular/CDK **22**. Inspect the application's existing versions before installing. Check the resolved peer ranges against the existing Angular major before accepting the lockfile.
 
 In an existing Angular 22 application:
 

@@ -1,4 +1,4 @@
-# Password · React 1.1.0
+# Password · React 1.1.1
 
 `import { Password } from "@neural-ui/react/password";`
 

@@ -1,4 +1,4 @@
-# NeuDashboardGrid · Vue UI 1.1.0
+# NeuDashboardGrid · Vue UI 1.1.1
 
 `import { NeuDashboardGrid } from "@neural-ui/vue"`
 

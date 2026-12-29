@@ -1,4 +1,4 @@
-# Splitter · React 1.1.0
+# Splitter · React 1.1.1
 
 `import { Splitter } from "@neural-ui/react/splitter";`
 

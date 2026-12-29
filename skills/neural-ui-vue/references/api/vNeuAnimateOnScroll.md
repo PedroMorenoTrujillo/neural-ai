@@ -1,4 +1,4 @@
-# vNeuAnimateOnScroll · Vue UI 1.1.0
+# vNeuAnimateOnScroll · Vue UI 1.1.1
 
 `import { vNeuAnimateOnScroll } from "@neural-ui/vue"`
 

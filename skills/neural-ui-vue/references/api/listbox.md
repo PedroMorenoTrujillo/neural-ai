@@ -1,4 +1,4 @@
-# NeuListbox · Vue UI 1.1.0
+# NeuListbox · Vue UI 1.1.1
 
 `import { NeuListbox } from "@neural-ui/vue"`
 

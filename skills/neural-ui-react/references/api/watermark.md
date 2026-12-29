@@ -1,4 +1,4 @@
-# Watermark · React 1.1.0
+# Watermark · React 1.1.1
 
 `import { Watermark } from "@neural-ui/react/watermark";`
 

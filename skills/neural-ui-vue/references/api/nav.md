@@ -1,4 +1,4 @@
-# NeuNav · Vue UI 1.1.0
+# NeuNav · Vue UI 1.1.1
 
 `import { NeuNav } from "@neural-ui/vue"`
 

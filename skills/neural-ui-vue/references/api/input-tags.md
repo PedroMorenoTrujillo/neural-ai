@@ -1,4 +1,4 @@
-# NeuInputTags · Vue UI 1.1.0
+# NeuInputTags · Vue UI 1.1.1
 
 `import { NeuInputTags } from "@neural-ui/vue"`
 

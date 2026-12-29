@@ -1,4 +1,4 @@
-# CompareIndicator · React 1.1.0
+# CompareIndicator · React 1.1.1
 
 `import { CompareIndicator } from "@neural-ui/react/compare-indicator";`
 

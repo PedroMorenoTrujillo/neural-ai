@@ -1,4 +1,4 @@
-# NeuDataImporter · Vue UI 1.1.0
+# NeuDataImporter · Vue UI 1.1.1
 
 `import { NeuDataImporter } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# NeuPdfViewer · Vue UI 1.1.0
+# NeuPdfViewer · Vue UI 1.1.1
 
 `import { NeuPdfViewer } from "@neural-ui/vue"`
 

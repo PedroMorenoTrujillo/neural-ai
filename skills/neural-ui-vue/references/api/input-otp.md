@@ -1,4 +1,4 @@
-# NeuInputOTP · Vue UI 1.1.0
+# NeuInputOTP · Vue UI 1.1.1
 
 `import { NeuInputOTP } from "@neural-ui/vue"`
 

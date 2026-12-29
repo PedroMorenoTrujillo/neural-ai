@@ -1,4 +1,4 @@
-# Tooltip · React 1.1.0
+# Tooltip · React 1.1.1
 
 `import { Tooltip } from "@neural-ui/react/tooltip";`
 

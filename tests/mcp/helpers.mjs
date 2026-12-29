@@ -1,4 +1,4 @@
-import { MAPS_VERSIONS, WEB_VERSION, REACT_VERSION, VUE_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from '../../scripts/release-state.mjs';
+import { MAPS_VERSIONS, WEB_VERSION, REACT_NATIVE_VERSION, REACT_VERSION, VUE_VERSION, NATIVE_VERSION, CHARTS_VERSION, CHARTS_BROWSER_VERSIONS } from '../../scripts/release-state.mjs';
 import assert from 'node:assert/strict';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
@@ -28,7 +28,7 @@ export async function connect(path = cli, options = {}) {
 export async function call(client, name, args) {
   const response = await client.callTool({ name, arguments: args });
   assert.equal(response.isError, undefined, JSON.stringify(response.content));
-  const versions = { web: WEB_VERSION, react: REACT_VERSION, vue: VUE_VERSION, native: NATIVE_VERSION, 'charts-native': CHARTS_VERSION };
+  const versions = { web: WEB_VERSION, react: REACT_VERSION, 'react-native': REACT_NATIVE_VERSION, vue: VUE_VERSION, native: NATIVE_VERSION, 'charts-native': CHARTS_VERSION };
   assert.equal(response.structuredContent.version, args?.version ?? versions[args?.library ?? 'web']);
   assert.deepEqual(JSON.parse(response.content[0].text), response.structuredContent);
   return response.structuredContent.data;
@@ -268,4 +268,50 @@ export async function assertMaps(client) {
       assert.equal(batch.compilationChecked,false);
     }
   }
+}
+
+export async function assertReactNative(client) {
+  const scope = { library: 'react-native', version: REACT_NATIVE_VERSION };
+  const entrypoint = '@neural-ui/react-native';
+  const ask = (tool, args) => call(client, tool, { ...scope, ...args });
+  const result = await ask('list_components', { limit: 50 });
+  const last = await ask('list_components', { offset: 50 });
+  assert.equal(result.total, 73);
+  assert.equal(new Set([...result.items,...last.items].map(x => x.name)).size, 73);
+  const named = await ask('list_components', {query:'NeuButton'});
+  assert.equal(named.items[0].entrypoint, entrypoint+'/button');
+  for (const path of [entrypoint,entrypoint+'/button']) {
+    const {contract} = await ask('get_api',{entrypoint:path,symbol:'NeuButton'});
+    assert.ok(contract.callbacks.includes('onPressed'));
+    const props = contract.variants[0].props;
+    assert.equal(props.find(p=>p.name==='label').required,true);
+    assert.equal(props.find(p=>p.name==='variant').default,"'solid'");
+    assert.match(props.find(p=>p.name==='onPressed').type,/GestureResponderEvent/);
+    const button = "import { NeuButton as Save } from '"+path+"'; export const app = <Save label=\"Save\" onPressed={() => {}} />;";
+    for (const [source,valid] of [[button,true],[button.replace('label="Save"',''),false],[button.replace('onPressed','onPress'),false]]) {
+      const report = await ask('validate_usage',{source,filename:'save.tsx'});
+      assert.equal(report.valid,valid,JSON.stringify(report.errors));
+    }
+  }
+  const {tokens} = await ask('get_api',{entrypoint,symbol:'NeuTokens'});
+  assert.equal(tokens.length,30);
+  assert.equal(tokens.find(t=>t.name==='metricLine').dark,'fontSize × 2.375');
+  const docs = await ask('search_documentation',{query:'NeuButton'});
+  assert.ok(docs.results.some(r=>r.uri==='neural-react-native://docs/references/api/button'));
+  const files = [];
+  for(const id of ['forms','button','number-input','theme','haptics']) {
+    const {text} = await ask('get_example',{id});
+    files.push({filename:id+'.tsx',source:text});
+  }
+  assert.equal((await ask('validate_usage_batch',{files})).valid,true);
+  for(const [library,path] of [['react',entrypoint],['native',entrypoint],['react-native','@neural-ui/native'],['react-native','@neural-ui/react']]) {
+    const bad=await client.callTool({name:'get_api',arguments:{library,entrypoint:path}});
+    assert.ok(bad.isError);
+    assert.match(bad.content[0].text,/Select library/);
+    const report=await call(client,'validate_usage',{library,filename:'wrong.tsx', source:"import { NeuButton } from '"+path+"';"});
+    assert.equal(report.valid,false);
+  }
+  const hint = await client.callTool({name:'get_api',arguments:{...scope,entrypoint,symbol:'Button'}});
+  assert.equal(hint.isError,true);
+  assert.match(hint.content[0].text,/NeuButton/);
 }

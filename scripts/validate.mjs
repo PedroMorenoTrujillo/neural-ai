@@ -65,7 +65,7 @@ export function validateRepository() {
   const skillDir = path.join(root,'skills/neural-ui');
   const skill = fs.readFileSync(path.join(skillDir,'SKILL.md'),'utf8');
   errors.push(...validateSkill(skill));
-  for (const name of ['neural-ui-react', 'neural-ui-vue']) {
+  for (const name of ['neural-ui-react', 'neural-ui-vue', 'neural-react-native']) {
     const source = fs.readFileSync(path.join(root, 'skills', name, 'SKILL.md'), 'utf8');
     errors.push(...validateSkill(source, name).map(error => name + ': ' + error));
   }

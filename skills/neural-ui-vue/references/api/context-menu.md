@@ -1,4 +1,4 @@
-# vNeuContextMenu · Vue UI 1.1.0
+# vNeuContextMenu · Vue UI 1.1.1
 
 `import { vNeuContextMenu } from "@neural-ui/vue"`
 

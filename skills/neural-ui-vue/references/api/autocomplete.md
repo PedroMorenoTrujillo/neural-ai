@@ -1,4 +1,4 @@
-# NeuAutocomplete · Vue UI 1.1.0
+# NeuAutocomplete · Vue UI 1.1.1
 
 `import { NeuAutocomplete } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# Chip · React 1.1.0
+# Chip · React 1.1.1
 
 `import { Chip } from "@neural-ui/react/chip";`
 

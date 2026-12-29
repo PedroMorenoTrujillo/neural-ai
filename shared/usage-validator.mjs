@@ -5,12 +5,16 @@ import { BindingType, CssSelector, DomElementSchemaRegistry, SelectorMatcher, pa
 // Shared by repository verification and the MCP. Parses strings only: no resolver,
 // compilation, filesystem access, eval, imports of submitted code, or execution.
 // Inspect imported JSX components without evaluating expressions or resolving files.
-function inspectReact(source, available, errors, warnings, maps = false, typeOnly = new Set()) {
+function inspectReact(source, available, errors, warnings, maps = false, typeOnly = new Set(), nativeApi) {
   let templatesChecked = 0;
   function visit(node) {
     if (ts.isJsxSelfClosingElement(node) || ts.isJsxOpeningElement(node)) {
       const tag = node.tagName.getText(source);
       const component = available.get(tag);
+      if (nativeApi && /^[a-z]/.test(tag) && !tag.includes('.'))
+        errors.push('Web DOM element is not a native primitive: ' + tag);
+      if (nativeApi && !component && !typeOnly.has(tag) && nativeApi.entrypoints[nativeApi.package].symbols.some(s => s.kind === 'component' && s.name === tag))
+        errors.push('Missing React Native import: ' + tag);
       if (typeOnly.has(tag)) errors.push('Type-only import used as JSX component: ' + tag);
       if (maps && ['NeuralMap','Map'].includes(tag) && !component) errors.push('Missing React Maps component import: ' + tag);
       if (component?.kind === 'component') {
@@ -26,9 +30,26 @@ function inspectReact(source, available, errors, warnings, maps = false, typeOnl
         if (spread) warnings.push(tag + ': spread props require TypeScript verification');
         const variants = component.variants;
         for (const key of props) {
-          if (key === 'key' || /^(aria|data)-/.test(key)) continue;
+          if (key === 'key' || (!nativeApi && /^(aria|data)-/.test(key))) continue;
           if (!variants.some(v => v.open || v.inherited.includes(key) || v.props.some(p => p.name === key)))
             errors.push('Unknown React prop: ' + tag + '.' + key);
+        }
+        if (nativeApi && !spread && variants.length > 1 && !variants.some(v => v.props.every(p => p.type === 'never' ? !props.has(p.name) : !p.required || props.has(p.name))))
+          errors.push(tag + ': choose one valid prop combination, such as cards or defaultCards');
+        if (nativeApi) for (const attr of node.attributes.properties) {
+          if (!ts.isJsxAttribute(attr)) continue;
+          const key = attr.name.getText(source);
+          const init = attr.initializer;
+          const value = init && ts.isJsxExpression(init) ? init.expression : init;
+          if (component.callbacks?.includes(key) && (!value || ts.isStringLiteral(value)))
+            errors.push(tag + '.' + key + ' expects a callback');
+          if (key === 'tokens' && value && ts.isObjectLiteralExpression(value) && ['NeuTheme','NeuThemeScope'].includes(component.name)) {
+            for (const field of value.properties) {
+              if (!field.name || ts.isComputedPropertyName(field.name)) continue;
+              const token = field.name.text;
+              if (!nativeApi.tokens.some(t => t.name === token)) errors.push('Unknown NeuTokens key: ' + token);
+            }
+          }
         }
         if (!spread && variants.length) for (const p of variants[0].props) {
           if (p.required && !props.has(p.name) && variants.every(v => v.props.some(q => q.name === p.name && q.required)))
@@ -127,7 +148,8 @@ export function analyzeSource(text, api, filename = 'example.ts', relatedApi) {
   const warnings = [];
   let templatesChecked = 0;
   const maps = api.package.startsWith('@neural-maps/');
-  const react = api.package === '@neural-ui/react' || api.package === '@neural-maps/react' || api.package === '@neural-charts/react';
+  const rn = api.package === '@neural-ui/react-native';
+  const react = rn || api.package === '@neural-ui/react' || api.package === '@neural-maps/react' || api.package === '@neural-charts/react';
   const vue = api.package === '@neural-ui/vue' || api.package === '@neural-maps/vue' || api.package === '@neural-charts/vue';
   const sfc = vue ? readVue(text,errors,warnings) : undefined;
   if (!vue && filename.endsWith('.vue')) errors.push('Select the matching Vue library for Vue SFC files');
@@ -152,7 +174,15 @@ export function analyzeSource(text, api, filename = 'example.ts', relatedApi) {
     if (!vue && /^@neural-ui\/vue(?:\/|$)/.test(specifier)) errors.push('Select library vue for: '+specifier);
     if ((react || vue) && Array.isArray(api.assets) && api.assets.includes(specifier)) return null;
     if (react && /^@neural-ui\/core(?:\/|$)/.test(specifier)) errors.push('Angular import in React: ' + specifier);
-    if (!isNative && /neural.*native|neural-native/.test(specifier)) errors.push(`Neural Native import forbidden: ${specifier}`);
+    if (!rn && /^@neural-ui\/react-native(?:\/|$)/.test(specifier)) {
+      errors.push('Select library react-native for: ' + specifier);
+      return null;
+    }
+    if (rn && (/^@(?:ng-native|angular|neural-charts|neural-maps)\//.test(specifier) || /^@neural-ui\/(?:native|react|vue)(?:\/|$)/.test(specifier) || /\.css$/.test(specifier) || /^react-dom(?:\/|$)/.test(specifier))) {
+      errors.push('Incompatible React Native import: ' + specifier);
+      return null;
+    }
+    if (!rn && !isNative && /neural.*native|neural-native/.test(specifier)) errors.push(`Neural Native import forbidden: ${specifier}`);
     if (isNative && (specifier === '@neural-ui/core' || specifier.startsWith('@neural-ui/core/'))) errors.push(`Neural Web import forbidden in Native: ${specifier}`);
     if (maps && specifier.startsWith('@neural-maps/') && specifier !== api.package && !specifier.startsWith(api.package + '/')) {
       if (relatedApi?.package === '@neural-maps/web' && (specifier === relatedApi.package || specifier.startsWith(relatedApi.package + '/'))) {
@@ -201,7 +231,7 @@ export function analyzeSource(text, api, filename = 'example.ts', relatedApi) {
     if (!sfc.template && checkedImports) warnings.push('No inline Vue template inspected. Check render functions with vue-tsc.');
     return inspectVue(sfc.template,available,errors,warnings,api.package,typeOnly);
   }
-  if (react) return inspectReact(source, available, errors, warnings, maps, typeOnly);
+  if (react) return inspectReact(source, available, errors, warnings, maps, typeOnly, rn ? api : undefined);
   const matcher = new SelectorMatcher();
   const dom = new DomElementSchemaRegistry();
   for (const contract of available.values()) if (contract.selector) matcher.addSelectables(CssSelector.parse(contract.selector),contract);

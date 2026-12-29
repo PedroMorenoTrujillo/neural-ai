@@ -1,4 +1,4 @@
-# Vue UI 1.1.0
+# Vue UI 1.1.1
 
 Import named exports from `@neural-ui/vue` and load `@neural-ui/vue/style.css` once.
 

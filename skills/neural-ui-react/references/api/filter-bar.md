@@ -1,4 +1,4 @@
-# FilterBar · React 1.1.0
+# FilterBar · React 1.1.1
 
 `import { FilterBar } from "@neural-ui/react/filter-bar";`
 
