@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "package": "@neural-ui/core",
-  "version": "2.6.0",
+  "version": "2.6.1",
   "entrypoints": {
     "@neural-ui/core": {
       "types": "./types/neural-ui-core.d.ts",
@@ -8106,7 +8106,7 @@
     },
     "@neural-ui/core/number-input": {
       "types": "./types/neural-ui-core-number-input.d.ts",
-      "sha256": "77b63ec99f210bb48aa44bc4f0ff143cf13e27f69bfdc8ff2bcc16a22a7e8278",
+      "sha256": "855c875f879c3f9552424132845e52b571fca16cf122fd6288ba0bad5a96dadd",
       "symbols": [
         {
           "name": "NeuNumberInputComponent",

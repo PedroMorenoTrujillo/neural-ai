@@ -1,4 +1,4 @@
-# NeuBadge · Vue UI 1.1.0
+# NeuBadge · Vue UI 1.1.1
 
 `import { NeuBadge } from "@neural-ui/vue"`
 

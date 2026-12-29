@@ -1,4 +1,4 @@
-# Sidebar · React 1.1.0
+# Sidebar · React 1.1.1
 
 `import { Sidebar } from "@neural-ui/react/sidebar";`
 

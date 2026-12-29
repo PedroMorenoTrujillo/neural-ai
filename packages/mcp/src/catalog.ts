@@ -30,6 +30,7 @@ const catalogSources = {
   web: { file: '', package: '@neural-ui/core', scheme: 'neural-ui' },
   vue: { file: 'vue-', package: '@neural-ui/vue', scheme: 'neural-ui-vue' },
   react: { file: 'react-', package: '@neural-ui/react', scheme: 'neural-ui-react' },
+  'react-native': { file: 'react-native-', package: '@neural-ui/react-native', scheme: 'neural-react-native' },
   native: { file: 'native-', package: '@neural-ui/native', scheme: 'neural-native' },
   'charts-native': { file: 'charts-native-', package: '@neural-charts/native', scheme: 'neural-charts-native' },
   'charts-web': { file: 'charts-web-', package: '@neural-charts/web', scheme: 'neural-charts-web' },
@@ -64,7 +65,8 @@ export function components(catalog: Catalog, query = '', kind = 'all') {
     if (catalog.api.package === '@neural-ui/vue' && (symbol.kind === 'component' || symbol.kind === 'directive') && (kind === 'all' || kind === symbol.kind)) {
       return [{entrypoint, name:symbol.name, kind:symbol.kind as 'component' | 'directive', selector:undefined}];
     }
-    if (catalog.api.package === '@neural-ui/react' && entrypoint !== catalog.api.package && symbol.kind === 'component' && kind !== 'directive') {
+    if ((catalog.api.package === '@neural-ui/react' ||
+      (catalog.api.package === '@neural-ui/react-native' && !['NeuTheme','NeuThemeScope','NeuHapticsProvider','NeuTabPanel','NeuDashboardTile'].includes(symbol.name))) && entrypoint !== catalog.api.package && symbol.kind === 'component' && kind !== 'directive') {
       return [{ entrypoint, name: symbol.name, kind: 'component' as const, selector: undefined }];
     }
     if (symbol.angularKind && (kind === 'all' || symbol.angularKind === kind)) {

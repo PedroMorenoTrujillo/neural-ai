@@ -1,4 +1,4 @@
-# vNeuPopover · Vue UI 1.1.0
+# vNeuPopover · Vue UI 1.1.1
 
 `import { vNeuPopover } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# NeuSlider · Vue UI 1.1.0
+# NeuSlider · Vue UI 1.1.1
 
 `import { NeuSlider } from "@neural-ui/vue"`
 

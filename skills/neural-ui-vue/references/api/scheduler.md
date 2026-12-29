@@ -1,4 +1,4 @@
-# NeuScheduler · Vue UI 1.1.0
+# NeuScheduler · Vue UI 1.1.1
 
 `import { NeuScheduler } from "@neural-ui/vue"`
 

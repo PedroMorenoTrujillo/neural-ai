@@ -1,4 +1,4 @@
-# TreeSelect · React 1.1.0
+# TreeSelect · React 1.1.1
 
 `import { TreeSelect } from "@neural-ui/react/tree-select";`
 

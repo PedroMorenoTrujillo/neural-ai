@@ -1,4 +1,4 @@
-# NeuScrollArea · Vue UI 1.1.0
+# NeuScrollArea · Vue UI 1.1.1
 
 `import { NeuScrollArea } from "@neural-ui/vue"`
 

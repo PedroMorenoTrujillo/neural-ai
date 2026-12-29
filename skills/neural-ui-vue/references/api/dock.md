@@ -1,4 +1,4 @@
-# NeuDock · Vue UI 1.1.0
+# NeuDock · Vue UI 1.1.1
 
 `import { NeuDock } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# NeuDivider · Vue UI 1.1.0
+# NeuDivider · Vue UI 1.1.1
 
 `import { NeuDivider } from "@neural-ui/vue"`
 

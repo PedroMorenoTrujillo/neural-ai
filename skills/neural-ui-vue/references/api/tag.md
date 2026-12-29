@@ -1,4 +1,4 @@
-# NeuTag · Vue UI 1.1.0
+# NeuTag · Vue UI 1.1.1
 
 `import { NeuTag } from "@neural-ui/vue"`
 

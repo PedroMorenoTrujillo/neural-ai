@@ -1,4 +1,4 @@
-# Compare · React 1.1.0
+# Compare · React 1.1.1
 
 `import { Compare } from "@neural-ui/react/compare";`
 

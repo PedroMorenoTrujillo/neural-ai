@@ -5,8 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact, assertVue, assertMaps } from '../tests/mcp/helpers.mjs';
-import { CHARTS_BROWSER_VERSIONS, CHARTS_VERSION, MAPS_VERSIONS, NATIVE_VERSION, VUE_VERSION, REACT_VERSION, WEB_VERSION } from './release-state.mjs';
+import { connect, call, assertConsumer, assertBatchConsumer, assertChartsNative, assertChartsBrowser, assertReact, assertReactNative, assertVue, assertMaps } from '../tests/mcp/helpers.mjs';
+import { CHARTS_BROWSER_VERSIONS, CHARTS_VERSION, MAPS_VERSIONS, NATIVE_VERSION, VUE_VERSION, REACT_NATIVE_VERSION, REACT_VERSION, WEB_VERSION } from './release-state.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const target = join(root, 'dist/mcp');
@@ -19,7 +19,7 @@ for (const file of packed.files) {
   assert.ok(/^(dist\/|data\/|README\.md$|LICENSE$|package\.json$)/.test(file.path), `Unexpected packed file: ${file.path}`);
   assert.ok(!/node_modules|\.env|package-lock/.test(file.path));
 }
-for (const path of ['dist/cli.js', 'dist/server.js', 'dist/server.d.ts', 'dist/usage-validator.mjs', 'data/catalog.json', 'data/sha256', 'data/react-catalog.json', 'data/react-sha256', 'data/vue-catalog.json', 'data/vue-sha256', 'data/native-catalog.json', 'data/native-sha256', 'data/charts-native-catalog.json', 'data/charts-native-sha256', ...Object.keys({...CHARTS_BROWSER_VERSIONS,...MAPS_VERSIONS}).flatMap(name => [`data/${name}-catalog.json`, `data/${name}-sha256`]), 'README.md', 'LICENSE']) {
+for (const path of ['dist/cli.js', 'dist/server.js', 'dist/server.d.ts', 'dist/usage-validator.mjs', 'data/catalog.json', 'data/sha256', 'data/react-native-catalog.json', 'data/react-native-sha256', 'data/react-catalog.json', 'data/react-sha256', 'data/vue-catalog.json', 'data/vue-sha256', 'data/native-catalog.json', 'data/native-sha256', 'data/charts-native-catalog.json', 'data/charts-native-sha256', ...Object.keys({...CHARTS_BROWSER_VERSIONS,...MAPS_VERSIONS}).flatMap(name => [`data/${name}-catalog.json`, `data/${name}-sha256`]), 'README.md', 'LICENSE']) {
   assert.ok(packed.files.some(file => file.path === path), `Missing ${path}`);
 }
 const archive = join(target, packed.filename);
@@ -55,7 +55,7 @@ try {
   assert.equal(uris.size, resources.length);
   let entrypoints = 0, examples = 0, documents = 0;
   const webCatalog = JSON.parse(readFileSync(join(installed, 'data/catalog.json'), 'utf8'));
-  const versions = { web: WEB_VERSION, react: REACT_VERSION, vue: VUE_VERSION, native: NATIVE_VERSION,
+  const versions = { web: WEB_VERSION, react: REACT_VERSION, 'react-native': REACT_NATIVE_VERSION, vue: VUE_VERSION, native: NATIVE_VERSION,
     'charts-native': CHARTS_VERSION, ...CHARTS_BROWSER_VERSIONS, ...MAPS_VERSIONS };
   for (const [library, version] of Object.entries(versions)) {
     const catalog = library === 'web' ? webCatalog :
@@ -105,6 +105,7 @@ try {
   await assertChartsNative(client);
   await assertChartsBrowser(client);
   await assertReact(client);
+  await assertReactNative(client);
   await assertVue(client);
   await assertMaps(client);
   assert.equal(connection.stderr(), '');
@@ -125,7 +126,7 @@ try {
     cleanInstall: true, installedBinExecuted: true, officialSdkClient: '2.3.1', protocol, tools, entrypoints, examples, documents, batchUsage: true, resources: true,
     runtimeNetworkBlocked: true, stdoutProtocolOnly: true, corruptDataFailsClosed: true,
     mapsCatalogues: MAPS_VERSIONS, webCatalogue: WEB_VERSION, reactCatalogue: REACT_VERSION, vueCatalogue: VUE_VERSION, allSixTools: true,
-    nativeCatalogue: NATIVE_VERSION, nativeAllFiveTools: true,
+    reactNativeCatalogue: REACT_NATIVE_VERSION, nativeCatalogue: NATIVE_VERSION, nativeAllFiveTools: true,
     publishedToNpm: false, hostAgentSessionsTested: [] };
   writeFileSync(join(root, 'evidence/mcp/package-verification.json'), JSON.stringify(report, null, 2) + '\n');
   console.log(`Packed package verified: ${packed.filename}; ${packed.files.length} files, ${packed.unpackedSize} bytes; isolated client + network denial + integrity tests passed`);

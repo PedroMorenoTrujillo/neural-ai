@@ -1,4 +1,4 @@
-# CommandPalette · React 1.1.0
+# CommandPalette · React 1.1.1
 
 `import { CommandPalette } from "@neural-ui/react/command-palette";`
 

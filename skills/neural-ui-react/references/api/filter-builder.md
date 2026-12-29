@@ -1,4 +1,4 @@
-# FilterBuilder · React 1.1.0
+# FilterBuilder · React 1.1.1
 
 `import { FilterBuilder } from "@neural-ui/react/filter-builder";`
 

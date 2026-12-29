@@ -1,4 +1,4 @@
-# DateTimeRangeInput · React 1.1.0
+# DateTimeRangeInput · React 1.1.1
 
 `import { DateTimeRangeInput } from "@neural-ui/react/date-time-range-input";`
 

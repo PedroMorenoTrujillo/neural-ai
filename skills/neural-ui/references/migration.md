@@ -1,6 +1,6 @@
 # Migration from v1 to the verified v2 baseline
 
-Treat old application code as migration input, never as evidence of the v2 API. Inventory existing imports, template bindings, models and state owners. Keep the migration scoped to the application's intended release. This skill targets 2.6.0. Confirm Angular 22 peers before editing templates.
+Treat old application code as migration input, never as evidence of the v2 API. Inventory existing imports, template bindings, models and state owners. Keep the migration scoped to the application's intended release. This skill targets 2.6.1. Confirm Angular 22 peers before editing templates.
 
 Replace CVA bindings on Neural controls with Signal Forms or the individual control's explicit model contract. Rebuild validation and reset behavior deliberately; do not simply rename ngModel to value while retaining a second state owner. See [forms](forms.md).
 

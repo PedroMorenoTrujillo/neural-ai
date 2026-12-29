@@ -1,4 +1,4 @@
-# Charts Web 1.5.3
+# Charts Web 1.5.4
 
 Install with `npm install @neural-charts/web`. It includes Charts Core 0.3.2 as a dependency. The main entrypoint exports `createChart`, `ChartData`, `ChartOptions`, `planWebChart`, `describeChartData` and the export utilities.
 

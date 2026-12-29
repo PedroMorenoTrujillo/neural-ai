@@ -1,4 +1,4 @@
-# NeuPickList · Vue UI 1.1.0
+# NeuPickList · Vue UI 1.1.1
 
 `import { NeuPickList } from "@neural-ui/vue"`
 

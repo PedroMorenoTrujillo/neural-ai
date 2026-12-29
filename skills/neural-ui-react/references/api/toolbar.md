@@ -1,4 +1,4 @@
-# Toolbar · React 1.1.0
+# Toolbar · React 1.1.1
 
 `import { Toolbar } from "@neural-ui/react/toolbar";`
 

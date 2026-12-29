@@ -1,4 +1,4 @@
-# Slider · React 1.1.0
+# Slider · React 1.1.1
 
 `import { Slider } from "@neural-ui/react/slider";`
 

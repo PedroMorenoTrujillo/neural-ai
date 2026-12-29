@@ -1,4 +1,4 @@
-# vNeuBlockUI · Vue UI 1.1.0
+# vNeuBlockUI · Vue UI 1.1.1
 
 `import { vNeuBlockUI } from "@neural-ui/vue"`
 

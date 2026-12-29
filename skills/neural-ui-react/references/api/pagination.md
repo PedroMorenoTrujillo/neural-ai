@@ -1,4 +1,4 @@
-# Pagination · React 1.1.0
+# Pagination · React 1.1.1
 
 `import { Pagination } from "@neural-ui/react/pagination";`
 

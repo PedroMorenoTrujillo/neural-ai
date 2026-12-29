@@ -1,4 +1,4 @@
-# FileManager · React 1.1.0
+# FileManager · React 1.1.1
 
 `import { FileManager } from "@neural-ui/react/file-manager";`
 

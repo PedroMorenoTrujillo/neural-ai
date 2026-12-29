@@ -1,4 +1,4 @@
-# RadioGroup · React 1.1.0
+# RadioGroup · React 1.1.1
 
 `import { RadioGroup } from "@neural-ui/react/radio-group";`
 

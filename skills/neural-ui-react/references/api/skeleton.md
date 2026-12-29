@@ -1,4 +1,4 @@
-# Skeleton · React 1.1.0
+# Skeleton · React 1.1.1
 
 `import { Skeleton } from "@neural-ui/react/skeleton";`
 

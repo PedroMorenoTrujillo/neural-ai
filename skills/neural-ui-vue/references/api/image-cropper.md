@@ -1,4 +1,4 @@
-# NeuImageCropper · Vue UI 1.1.0
+# NeuImageCropper · Vue UI 1.1.1
 
 `import { NeuImageCropper } from "@neural-ui/vue"`
 

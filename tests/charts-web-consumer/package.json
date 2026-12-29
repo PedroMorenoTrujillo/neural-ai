@@ -11,7 +11,7 @@
     "@neural-charts/angular": "1.2.0",
     "@neural-charts/react": "1.1.0",
     "@neural-charts/vue": "1.1.0",
-    "@neural-charts/web": "1.5.3",
+    "@neural-charts/web": "1.5.4",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "rxjs": "7.8.2",

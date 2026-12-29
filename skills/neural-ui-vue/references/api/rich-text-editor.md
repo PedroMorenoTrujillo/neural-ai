@@ -1,4 +1,4 @@
-# NeuRichTextEditor · Vue UI 1.1.0
+# NeuRichTextEditor · Vue UI 1.1.1
 
 `import { NeuRichTextEditor } from "@neural-ui/vue"`
 

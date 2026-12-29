@@ -1,4 +1,4 @@
-# NeuBottomSheet · Vue UI 1.1.0
+# NeuBottomSheet · Vue UI 1.1.1
 
 `import { NeuBottomSheet } from "@neural-ui/vue"`
 

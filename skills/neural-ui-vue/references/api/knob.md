@@ -1,4 +1,4 @@
-# NeuKnob · Vue UI 1.1.0
+# NeuKnob · Vue UI 1.1.1
 
 `import { NeuKnob } from "@neural-ui/vue"`
 

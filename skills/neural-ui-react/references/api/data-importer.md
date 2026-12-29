@@ -1,4 +1,4 @@
-# DataImporter · React 1.1.0
+# DataImporter · React 1.1.1
 
 `import { DataImporter } from "@neural-ui/react/data-importer";`
 

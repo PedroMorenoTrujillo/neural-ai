@@ -1,4 +1,4 @@
-# Mention · React 1.1.0
+# Mention · React 1.1.1
 
 `import { Mention } from "@neural-ui/react/mention";`
 

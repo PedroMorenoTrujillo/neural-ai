@@ -1,4 +1,4 @@
-# StatsCard · React 1.1.0
+# StatsCard · React 1.1.1
 
 `import { StatsCard } from "@neural-ui/react/stats-card";`
 

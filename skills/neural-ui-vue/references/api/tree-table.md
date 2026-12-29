@@ -1,4 +1,4 @@
-# NeuTreeTable · Vue UI 1.1.0
+# NeuTreeTable · Vue UI 1.1.1
 
 `import { NeuTreeTable } from "@neural-ui/vue"`
 

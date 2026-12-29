@@ -1,4 +1,4 @@
-# NeuAccordion · Vue UI 1.1.0
+# NeuAccordion · Vue UI 1.1.1
 
 `import { NeuAccordion } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# NeuButtonGroup · Vue UI 1.1.0
+# NeuButtonGroup · Vue UI 1.1.1
 
 `import { NeuButtonGroup } from "@neural-ui/vue"`
 

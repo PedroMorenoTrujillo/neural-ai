@@ -1,4 +1,4 @@
-# RichTextEditor · React 1.1.0
+# RichTextEditor · React 1.1.1
 
 `import { RichTextEditor } from "@neural-ui/react/rich-text-editor";`
 

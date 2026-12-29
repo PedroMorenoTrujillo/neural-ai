@@ -1,4 +1,4 @@
-# Select · React 1.1.0
+# Select · React 1.1.1
 
 `import { Select } from "@neural-ui/react/select";`
 

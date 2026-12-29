@@ -1,4 +1,4 @@
-# CodeBlock · React 1.1.0
+# CodeBlock · React 1.1.1
 
 `import { CodeBlock } from "@neural-ui/react/code-block";`
 

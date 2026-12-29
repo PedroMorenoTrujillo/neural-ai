@@ -1,4 +1,4 @@
-# Table · React 1.1.0
+# Table · React 1.1.1
 
 `import { Table } from "@neural-ui/react/table";`
 

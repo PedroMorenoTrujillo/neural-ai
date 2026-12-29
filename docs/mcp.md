@@ -1,6 +1,10 @@
 # MCP local de Neural AI
 
-## Versión publicada 0.11.0
+## MCP 0.12.0
+
+El catálogo React Native incluye 73 componentes, 77 puntos de entrada, 30 tokens tipados y 76 ejemplos TSX. Usa `library: "react-native"`. Consulta el [inventario de los 15 catálogos](../packages/mcp/README.md#herramientas).
+
+## Historial de 0.11.0
 
 El comando `npx --yes neural-ui-mcp` instala la versión publicada en npm. La [release verificada](https://github.com/PedroMorenoTrujillo/neural-ai/releases/tag/mcp-v0.11.0) conserva el tarball y el manifiesto. Su SHA-256 es `3709dd418c7189e2c7a427f6e072fcd6e663242ba998981b57e17aac38f4dfae`. Los catálogos corresponden a Neural UI Core 2.6.0, Neural UI React 1.1.0, Neural UI Vue 1.1.0, Neural Native 0.1.0-beta.24, Charts Native 0.1.0-beta.26, Charts Web 1.5.3, Charts Angular 1.2.0, Charts React y Vue 1.1.0, Maps Core 1.0.1, Web/Angular 1.0.3 y React/Vue 1.0.2. Selecciona `maps-react` o `maps-vue` para los adaptadores de mapas; sus ejemplos son `map-react` y `map-vue`, con validación estática de props, callbacks e imports del motor. El transporte sigue siendo stdio local y no ejecuta código de las peticiones. Consulta la [guía de instalación y selección de catálogo](../packages/mcp/README.md).
 
@@ -66,9 +70,9 @@ tests/mcp/                 # unidades, seguridad y cliente real stdio
 evidence/mcp/              # resultados y preparación de distribución
 ```
 
-El extractor existente `scripts/api.mjs` añade el tipo Angular de cada símbolo a `evidence/api.json`. El build exige que ese snapshot coincida con el paquete Core 2.6.0 instalado. Usa el mismo catálogo de entrypoints admitidos por Neural; los internos siguen excluidos. No carga el runtime de Neural ni requiere que el consumidor tenga Angular instalado para consultar documentación.
+El extractor existente `scripts/api.mjs` añade el tipo Angular de cada símbolo a `evidence/api.json`. El build exige que ese snapshot coincida con el paquete Core 2.6.1 instalado. Usa el mismo catálogo de entrypoints admitidos por Neural; los internos siguen excluidos. No carga el runtime de Neural ni requiere que el consumidor tenga Angular instalado para consultar documentación.
 
-El catálogo empaquetado copia automáticamente 596 documentos y 42 ejemplos de los 14 catálogos. El validador se mantiene únicamente en `shared/usage-validator.mjs`; el build lo copia sin alterar a la distribución y las pruebas verifican igualdad. El catálogo generado y los archivos compilados no se mantienen en Git. Los tipos públicos, su hash y las declaraciones se conservan en las respuestas. No se usa el README como sustituto de los contratos públicos.
+El catálogo empaquetado copia automáticamente los documentos y ejemplos de los 15 catálogos. El validador se mantiene únicamente en `shared/usage-validator.mjs`; el build lo copia sin alterar a la distribución y las pruebas verifican igualdad. El catálogo generado y los archivos compilados no se mantienen en Git. Los tipos públicos, su hash y las declaraciones se conservan en las respuestas. No se usa el README como sustituto de los contratos públicos.
 
 Cada skill y el MCP tienen versiones y etiquetas independientes.
 

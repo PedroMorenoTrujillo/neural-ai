@@ -1,4 +1,4 @@
-# NeuQrCode · Vue UI 1.1.0
+# NeuQrCode · Vue UI 1.1.1
 
 `import { NeuQrCode } from "@neural-ui/vue"`
 

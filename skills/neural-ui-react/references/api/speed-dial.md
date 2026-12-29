@@ -1,4 +1,4 @@
-# SpeedDial · React 1.1.0
+# SpeedDial · React 1.1.1
 
 `import { SpeedDial } from "@neural-ui/react/speed-dial";`
 

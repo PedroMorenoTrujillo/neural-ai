@@ -1,4 +1,4 @@
-# NeuSignaturePad · Vue UI 1.1.0
+# NeuSignaturePad · Vue UI 1.1.1
 
 `import { NeuSignaturePad } from "@neural-ui/vue"`
 

@@ -1,4 +1,4 @@
-# NeuStatsCard · Vue UI 1.1.0
+# NeuStatsCard · Vue UI 1.1.1
 
 `import { NeuStatsCard } from "@neural-ui/vue"`
 

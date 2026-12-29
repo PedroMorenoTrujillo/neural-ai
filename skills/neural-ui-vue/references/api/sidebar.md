@@ -1,4 +1,4 @@
-# NeuSidebar · Vue UI 1.1.0
+# NeuSidebar · Vue UI 1.1.1
 
 `import { NeuSidebar } from "@neural-ui/vue"`
 
